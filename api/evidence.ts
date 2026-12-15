@@ -3,7 +3,7 @@ import {
   MAX_CLAIM_LENGTH,
   searchPubMedEvidence,
   type EvidenceSearchResponse,
-} from "../src/lib/pubmed-search";
+} from "../src/lib/pubmed-search.js";
 
 const MAX_BODY_BYTES = 4 * 1024;
 const REQUESTS_PER_MINUTE = 6;

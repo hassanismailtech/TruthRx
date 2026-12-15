@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 import Index from "@/pages/Index";
+
+const renderHome = () => render(<MemoryRouter><Index /></MemoryRouter>);
 
 const record = {
   pmid: "12345",
@@ -22,7 +25,7 @@ describe("TruthRx evidence-search experience", () => {
       results: [record],
     }));
     vi.stubGlobal("fetch", fetchMock);
-    render(<Index />);
+    renderHome();
 
     fireEvent.change(screen.getByLabelText(/what public claim/i), {
       target: { value: "malaria vaccine efficacy in children" },
@@ -43,7 +46,7 @@ describe("TruthRx evidence-search experience", () => {
       count: 0,
       results: [],
     })));
-    render(<Index />);
+    renderHome();
     fireEvent.change(screen.getByLabelText(/what public claim/i), { target: { value: "a rare public health claim" } });
     fireEvent.click(screen.getByRole("button", { name: "Search evidence" }));
 
@@ -56,7 +59,7 @@ describe("TruthRx evidence-search experience", () => {
       error: "service_not_configured",
       message: "Evidence search is temporarily unavailable while the service is configured.",
     }, { status: 503 })));
-    render(<Index />);
+    renderHome();
     fireEvent.change(screen.getByLabelText(/what public claim/i), { target: { value: "public health claim" } });
     fireEvent.click(screen.getByRole("button", { name: "Search evidence" }));
 

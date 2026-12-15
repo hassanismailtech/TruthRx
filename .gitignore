@@ -47,3 +47,6 @@ Thumbs.db
 
 # Founder research and working material; available locally, never committed
 /private/
+.vercel/
+.env.local
+.env.*.local

@@ -1,90 +1,154 @@
-# TruthRx website architecture and content requirements
+# TruthRx public website architecture
 
-**Status:** Draft; confirm after selecting the product wedge  
-**Version:** 0.1
+**Status:** Implementation baseline; public legal and contact copy has release gates
+**Version:** 1.0
+**Updated:** 2026-12-15
+**Canonical host:** `https://www.truthrx.tech`
 
-This document defines a first-pass public information architecture and release requirements. It does not claim that the listed pages or services are implemented.
+This document is the page, route, navigation, SEO, policy, attribution, and publication map for the public TruthRx website. It describes only the current bounded PubMed evidence-search product. It does not imply that roadmap ideas, human review, alerts, AI, additional databases, or organization workflows are implemented.
 
-## 1. Proposed public sitemap
+## 1. Sitemap and route status
 
-| Route | Purpose | Publication condition |
-|---|---|---|
-| `/` | Explain TruthRx, the audience served, the workflow, and the primary next step | Use only claims supported by the finalized product definition |
-| `/methodology` | Explain evidence review, source handling, dates, reviewer roles, and uncertainty states | Publish after the method is operational and reviewable |
-| `/sources` | Describe source selection, access limits, and attribution | Publish after source policy and permissions are decided |
-| `/limitations` | State what the product cannot conclude or safely handle | Publish before any public claim workflow |
-| `/corrections` | Explain how to challenge or correct a published record | Publish only with an owner and monitored channel |
-| `/privacy` | Describe collected data, use, retention, processors, cookies, and rights requests | Legal/privacy review; must match actual system behavior |
-| `/terms` | Define service boundaries, permitted use, content rights, and disclaimers | Legal review; must match actual product and jurisdiction |
-| `/accessibility` | State accessibility contact and known conformance status | Publish after review; do not claim certification without evidence |
-| `/contact` | Provide a monitored general contact route | Publish only after the route is tested and an owner is assigned |
-| `/for-organizations` | Explain an organizational workflow and pilot request | Add only if discovery confirms this audience and offer |
-| `/claims/{slug}` | A public, reviewable claim record | Add only if a public claim product is selected and each record passes human review |
+| Route | Public purpose | Indexing | Release condition |
+|---|---|---|---|
+| `/` | TruthRx introduction and public claim-to-PubMed search | Index | Describe current PubMed-only retrieval; show no verdict or AI claim |
+| `/methodology` | Explain the request, retrieval, result, and review boundary | Index | State that no AI inference, human review, quality rating, or verdict occurs |
+| `/sources` | Explain PubMed/NCBI records, attribution, and access limits | Index | Identify PubMed as the only connected source |
+| `/limitations` | Explain product, source, health, and privacy limits | Index | Publish before inviting claim searches |
+| `/about` | Explain project origin, current prototype, and founder | Index | Do not imply endorsement or partnership from the founder's ambassador role |
+| `/contact` | Provide a real, usable founder/project contact route | Index | Use a verified channel; do not display a placeholder or promise a response SLA |
+| `/corrections` | Explain how concerns about TruthRx content can be raised | Index | No form or monitoring promise until a channel and owner are assigned |
+| `/privacy` | Describe actual data flow, processors, retention, and choices | Index | Must match deployed behavior and receive appropriate legal/privacy review |
+| `/terms` | State service boundary, permitted use, content rights, and disclaimer | Index | Legal review before describing as final terms |
+| `/accessibility` | State accessibility target, review state, and contact path | Index | Do not claim WCAG conformance or certification before audit |
+| `/alerts` | Legacy route explaining no live alert product is available | `noindex`; omit from sitemap | Never display mock or unsourced outbreak cards; link visitors to official sources and `/sources` |
+| `*` | Branded not-found response | `noindex` | Provide links to search, Method, and Sources |
 
-Do not add login, dashboards, browser extensions, video analysis, monitoring, or public claim pages to the navigation until they are selected, implemented, and safe to use.
+These routes are not part of the public sitemap until selected and implemented: `/for-organizations`, `/claims/{slug}`, sign-in/workspace routes, APIs, browser extensions, video analysis, and monitoring. Do not create a page that implies their availability.
 
-## 2. Navigation and page relationships
+## 2. Navigation architecture
 
-For the first public site, keep the header limited to the home page, methodology, sources, limitations, and a single primary action. Put privacy, terms, accessibility, corrections, and contact links in the footer. If a team product is validated, add a focused organization page and a separate authenticated workspace rather than mixing workspace controls into the marketing site.
+### Header
 
-The public page hierarchy should answer, in order:
+- Brand mark + TruthRx wordmark → `/`.
+- Primary routes: `Method` → `/methodology`; `Sources` → `/sources`; `About` → `/about`.
+- Main action: `Search a claim` → `/#search`.
+- On narrow screens, replace inline links with a keyboard-operable menu. Maintain current-route state using `aria-current="page"`.
+- Do not show login, pricing, docs, product dropdowns, alerts ticker, or an unimplemented beta/waitlist action.
 
-1. What problem and audience does the product address?
-2. What does it do today?
-3. How are evidence and review handled?
-4. What can it not determine?
-5. How can a visitor contact the team or request a correction?
+### Footer
 
-## 3. Search and discovery requirements
+Four clear groups:
 
-- Serve meaningful page content in crawlable HTML; do not make search engines depend on client-only rendering for core page text.
-- Give every indexable route a unique title, description, canonical URL, and social preview metadata.
-- Generate `sitemap.xml` only from approved, public, canonical routes and public records.
-- Keep `robots.txt` accurate for the deployed environment. Do not rely on `robots.txt` to protect private data.
-- Exclude account pages, drafts, search queries, user-submitted text, private claim records, and error routes from indexing and sitemaps.
-- Do not generate thin pages for every claim, keyword, or location. A public record must contain original review work, traceable evidence, date, limitations, and an accountable reviewer.
-- Use structured data only when it accurately describes the visible content. Do not add medical ratings, review stars, or health-result schema to imply clinical validation.
-- Use descriptive image alternatives, semantic headings, descriptive link text, and fast-loading assets.
-- Add localized URLs and `hreflang` only when translations are maintained and reviewed, not machine-generated placeholders.
-- Treat SEO as discoverability for useful, trustworthy material; do not promise rankings or use sensational health claims for traffic.
+1. Product description and a concise “search, not a verdict” boundary.
+2. Product routes: Search, Method, Sources, Limitations.
+3. Trust routes: Privacy, Terms, Accessibility, Corrections.
+4. Project routes: About, Contact, and verified public profiles if approved.
 
-## 4. Claims and health-content rules
+Add source attribution next to returned records and a full NCBI/PubMed attribution on `/sources`. Do not use institutional seals or present source organizations as partners.
 
-Every product or marketing claim must be accurate, attributable where appropriate, and limited to functionality that exists. Show dates and scope for evidence. Distinguish a source's conclusion from TruthRx's reviewer interpretation. Make “unknown” and conflicting evidence visible.
+## 3. Page content contract
 
-Never:
+### Home
 
-- claim the system diagnoses, treats, prevents, or gives personalized medical advice;
-- state that a claim is definitively true or false when evidence is limited, mixed, or context-specific;
-- publish model-generated health conclusions without an accountable human reviewer;
-- publish fabricated accuracy, coverage, time-saving, adoption, customer, or impact numbers;
-- imply partnership, endorsement, certification, or access to private data without documented authorization;
-- present a search rank, model confidence, or source count as proof that a claim is true.
+Required order: product statement → working search → what the result contains → retrieval path → boundary/limitations → privacy summary → complete footer. Make the search action visible without requiring scroll. The hero must include both value and limit in plain language.
 
-## 5. Public policy pages and internal review material
+### Method
 
-The **website** may publish methodology, sources, limitations, correction instructions, privacy notice, terms, accessibility information, and contact details. These are public-facing commitments and must describe actual behavior.
+Describe the live sequence: public claim text is validated; the server sends a bounded query to NCBI E-utilities; PubMed records are returned as bibliographic metadata; visitors open and review the original records. State that search ranking is not a relevance judgment by TruthRx and that the product does not appraise a study or the claim.
 
-The following should remain **private** unless explicitly approved for publication: interview notes, contact lists, outreach drafts, unpublished claims, customer research, vendor assessments, security details, legal advice, incident records, and draft risk reviews. Store these under the ignored `private/` directory, never in public route content or the tracked `docs/` folder by default.
+### Sources
 
-Keep the approved public specifications in `docs/`. Do not place a lawyer's advice or confidential partner information in public documentation.
+Show `Connected now` for PubMed/NCBI only. Describe source ownership, record types, direct record links, and possible gaps. Use a separate “Not connected in this prototype” label if naming potential future sources is necessary. Do not include a list of institutional logos or imply permission, endorsement, or integration.
 
-## 6. Privacy and contact requirements
+### Limitations
 
-- Do not add analytics, ad pixels, cookies, account tracking, or third-party chat until there is an approved purpose, disclosure, retention rule, and consent approach where required.
-- A privacy notice must identify the data collected, purposes, retention, processors (including AI providers), cross-border transfers where relevant, user choices, and a functioning privacy contact.
-- A contact or correction form must collect only the fields needed for its stated purpose, explain how the submission is handled, and avoid requesting medical or patient details.
-- Publish only a real contact address or form that is monitored. Do not publish a personal email, phone number, or placeholder as though it were an active support channel.
-- Set ownership, response expectations, escalation, and deletion procedures before opening a public submission route.
+Cover at least: no truth/falsity verdict; no medical advice; no diagnosis or treatment; no study-quality assessment; no consensus calculation; PubMed-only coverage; query and ranking limits; source availability and date; no personal or patient information; no saved search history or user account.
 
-## 7. Release checks
+### About
 
-Before publishing a public website, confirm that:
+Give a concise origin story and current build status. Identify any founder details as founder biography. A student ambassador title is an individual role, not an organizational affiliation or endorsement of TruthRx. Do not publish the cohort photo until its reuse permission and credit are confirmed.
 
-- each route matches the product actually available;
-- visible claims and evidence have been reviewed and dated;
-- privacy, terms, contact, and correction content match system behavior and have appropriate review;
-- crawlable pages, canonical links, sitemap, robots rules, and metadata are correct for production;
-- private data and draft routes are not exposed through HTML, APIs, source maps, or indexing;
-- mobile layout, keyboard operation, screen-reader labels, contrast, and reduced-motion behavior are checked;
-- the deployed domain, analytics, forms, and processors are the intended TruthRx services.
+### Contact and corrections
+
+Use only a real channel that the founder can receive. The TruthRx domain email alias is not yet configured, so no `@truthrx.tech` address may be published until confirmed. No fake backend contact form, “we usually reply in 24 hours,” or customer-support language. Do not ask visitors for health, patient, or private claim details. Corrections must say there are no published TruthRx claim verdicts today.
+
+### Privacy and terms
+
+Privacy content must document the claim request path, hosting provider, NCBI request, transient abuse limiting, lack of application database/accounts/analytics, and provider-side processing/retention to the extent verified from authoritative provider policy. Do not promise zero retention for third parties. State last review date and owner.
+
+Terms must be reviewed for the relevant jurisdiction before being labeled final. They should describe an informational research prototype and disallow patient-specific submissions without implying that a disclaimer cures unsafe product behavior.
+
+### Accessibility
+
+State WCAG 2.2 AA as a target. Publish tested status, known barriers, date, and contact route only after checks. Do not claim certified or full conformance based only on automated tools.
+
+### Legacy alerts
+
+The previous prototype contained mock outbreak cards and ticker copy. Never port them. `/alerts` should either redirect to `/sources` or display “Live alerts are not available in this prototype,” marked `noindex`. It must not present sample events as current or real.
+
+## 4. Search engine and sharing rules
+
+- Canonical production host: `https://www.truthrx.tech`; apex redirects to this host.
+- Every indexable route gets a unique title, description, canonical URL, and Open Graph/Twitter metadata.
+- `sitemap.xml` contains only public canonical routes listed above that have been implemented and approved. Exclude `/alerts`, `*`, API routes, search text, and private material.
+- Search query text stays in the POST body; never place it in URL parameters, metadata, logs, or analytics.
+- `robots.txt` controls crawler behavior only; it is not an access control mechanism.
+- Add structured data only when it describes visible content accurately. Never use medical ratings, review stars, organization `sameAs` links that imply partnership, or health claim markup.
+- No search page per query, generated claim URL, or thin location page.
+- Social cards use TruthRx-owned text and visual assets. Do not use competitor screenshots or the founder cohort image without permission.
+
+## 5. Claims, safety, and source attribution
+
+Public copy must match the deployed product and have an accountable owner. Use verbs `search`, `retrieve`, `show`, and `inspect`. Avoid `verify`, `fact-check`, `detect misinformation`, `prove`, `AI-powered`, `trust score`, and “accurate in seconds” for current functionality.
+
+For each PubMed result, show its title, journal, publication date, available authors, and direct PubMed URL. Label the records as query matches. Keep TruthRx interpretation separate from source content; the current product contains no interpretation layer.
+
+Never invent live updates, product metrics, evidence classifications, accuracy, partner logos, endorsements, citations, testimonials, awards, or market validation. Do not present an empty result as evidence that a claim is false.
+
+## 6. Data flow, privacy, and operational boundaries
+
+Current search path:
+
+```text
+Visitor browser
+  └─ POST /api/evidence (claim text; same-origin; bounded body/rate)
+       └─ NCBI E-utilities / PubMed (bounded query and required contact configuration)
+            └─ bibliographic records and direct PubMed links
+```
+
+- No account, saved search, application database, uploaded file, advertising pixel, third-party analytics, or personalization is part of the current slice.
+- The runtime rate limiter keeps transient IP-related state in process memory; do not describe it as permanent storage or as a durable per-user limit.
+- Claims must not contain symptoms, diagnoses, patient details, direct identifiers, private messages, or confidential information.
+- Do not claim the service logs no data until the hosting platform configuration and policies have been reviewed. Explain provider processing in the public privacy notice.
+- Do not publish an interactive contact/correction form until a secure destination, retention, response owner, and deletion process are implemented.
+
+## 7. Public and private material
+
+Keep public technical/product specifications under `docs/`. Keep screenshots, competitor research, source comparison, market sizing, interview notes, outreach records, application drafts, confidential legal advice, incident details, unpublished claims, and customer data in ignored `private/` or an approved private system. Never import private screenshots or notes into public assets or Git.
+
+## 8. SEO and policy metadata checklist
+
+For each route:
+
+- H1 matches the route's actual purpose and appears once.
+- Title is unique, specific, and avoids unsupported medical claims.
+- Description summarizes the current experience; it does not promise an assessment.
+- Canonical URL uses the `www` production host.
+- Open Graph image is owned by TruthRx, correctly sized, and does not show private research.
+- Robots and sitemap state match route status.
+- Links to source policies open safely and have descriptive labels.
+- Policy pages show last updated/reviewed dates and do not claim legal review that did not happen.
+
+## 9. Release checklist
+
+- [ ] Every linked route loads directly on Vercel and refreshes without a client-router 404.
+- [ ] Header menu, active route, skip link, footer groups, source links, and contact links work by keyboard and touch.
+- [ ] Home route submits only public claim text and displays honest loading, empty, error, and result states.
+- [ ] `/methodology`, `/sources`, and `/limitations` agree with code and API behavior.
+- [ ] `/alerts` contains no fake/live alert content and is excluded from sitemap.
+- [ ] Privacy/terms/contact/corrections text reflect real channels, configuration, vendors, and retention.
+- [ ] Sitemap, robots, canonical URLs, and per-route metadata are correct.
+- [ ] Private screenshots/research remain ignored, absent from `git ls-files`, and absent from production bundle.
+- [ ] Review mobile layout, keyboard navigation, screen-reader announcements, 200% zoom, contrast, and reduced motion.
+- [ ] Production branch remains `main`; merge reviewed changes to `main` and verify the deployed source commit.
