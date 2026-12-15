@@ -1,96 +1,74 @@
 # TruthRx technical product requirements
 
-**Status:** Current-slice contract approved; platform architecture and requirements remain a product discovery draft
-**Version:** 0.2
+**Status:** Approved implementation contract for the public health-claim intake slice; full platform architecture remains a discovery draft
+**Version:** 0.3
 **Owner:** TruthRx
 
-## 1. Purpose
+## 1. Product contract
 
-Define the current implementation contract and the requirements to resolve for the larger TruthRx platform. The live implementation is one vertical slice: public claim text to PubMed records with source metadata, no automated verdict, and no persistence. This narrow slice is not the intended ceiling of the product. The longer-term thesis is a source-agnostic evidence and review layer with claim provenance, dated sources, human assessments, corrections, and integration surfaces such as APIs, MCP tools, browser workflows, and organization systems. The customer segment, source permissions, architecture, economics, and workflow priorities remain unvalidated; do not treat roadmap hypotheses as shipped functionality.
+TruthRx is building evidence infrastructure that keeps public claims, source records, human assessments, and corrections connected. Health is the first domain. Future API, MCP, browser, social, newsroom, public-health, and other-domain integrations remain part of the platform thesis, not capabilities claimed as shipped.
 
-## 2. Current implementation baseline
+The current release is a working evidence-intake flow. A visitor can submit a short public health claim, search biomedical literature through Europe PMC, and inspect bibliographic records and original links. A visitor can also read a text PDF in their browser, select a passage, and use it as the claim. An optional AI Gateway action may suggest candidate claims from only the selected passage; it never determines truth, evidence quality, or medical action.
 
-The repository contains a React 18 and TypeScript frontend built with Vite and a Vercel Node.js Function at `POST /api/evidence`. The function validates a short public claim, calls NCBI E-utilities using server-side `NCBI_CONTACT_EMAIL`, and returns up to six normalized PubMed records. The current implementation has no database, accounts, saved history, analytics, model provider, verdict engine, or medical advice workflow. Until the contact email is configured in the server environment, the endpoint returns a configuration error without contacting NCBI.
+## 2. Current implementation requirements
 
-## 3. Platform boundary and decisions to validate
+1. **Public claim search:** accept 3–280 characters; send only claim text to the same-origin `/api/evidence` endpoint; return no more than eight normalized records.
+2. **Source trail:** include title, source/journal, publication date when available, author string, stable identifier where available, canonical source URL, and search time. Result rank is not an evidence assessment.
+3. **Local PDF intake:** browser-only PDF text extraction; 10 MB maximum, 30 pages maximum, and 40,000 extracted characters maximum. Do not upload, persist, or send the PDF to an AI provider. Reject malformed, encrypted, oversized, image-only, or unsupported files with a clear explanation.
+4. **Visitor-controlled passage:** the visitor selects text; may copy it into the claim field; must review/edit before searching.
+5. **Optional AI claim suggestions:** accept only a selected text excerpt of 30–4,000 characters. Use Vercel AI Gateway server-side, with `AI_GATEWAY_API_KEY`; model may be configured by server-side `TRUTHRX_AI_MODEL`. Return up to five structured candidate assertions, clearly identified as machine suggestions. Do not store the excerpt or log its contents. When no key is configured, return a clear unavailable response and do not contact a provider.
+6. **No automated conclusion:** never return or display true/false, misleading, confidence, consensus, study-quality, diagnostic, treatment, or personalized health conclusions.
+7. **No persistence:** no account, database, saved searches, public claim history, or analytics in this slice.
+8. **No arbitrary URL retrieval:** any optional source URL is a future feature. This release does not fetch user-supplied URLs, social posts, private messages, or documents from remote locations.
 
-The first product may be an organizational evidence-review workflow, a public claim explainer, or a community signal-and-response workflow. Select one based on observed user work and a reachable pilot owner before finalizing system boundaries.
+## 3. Service behavior
 
-If evidence review is selected, the conceptual path is:
+### Evidence endpoint
 
-```text
-Web client
-  -> application API
-      -> claim intake and normalization
-      -> permitted source and prior-check adapters
-      -> optional model-provider adapter
-      -> output schema and citation validation
-      -> persistence and review audit trail
-  -> reviewer-controlled evidence packet
-```
+- `POST /api/evidence` with JSON `{ "claim": string }`.
+- Same-origin only; validate method, media type, schema, and 4 KiB request body.
+- Apply best-effort in-memory abuse control of six searches per minute per request address; this is not a global quota.
+- Search the fixed Europe PMC REST search endpoint using URL-encoded query parameters, `format=json`, `resultType=lite`, and `pageSize=8`.
+- Use an eight-second timeout, cap the upstream response at 256 KiB, allowlist returned fields, and construct outgoing URLs only from validated stable identifiers.
+- Do not store claim text or expose upstream errors/stack traces. Return `Cache-Control: no-store`.
 
-This is a candidate product architecture, not an approved implementation design. Provider, hosting, storage, source access, API/MCP contract, and persistence choices remain open. Retrieval should be replaceable behind source adapters; every result must retain source identity, stable URL, dates, retrieval provenance, and rights/access notes. Any API or MCP tool must return evidence records and limitations, never an unsupported truth score. Browser and social integrations must be user-initiated, respect platform terms, and avoid private-group or patient-data collection.
+### AI suggestion endpoint
 
-## 4. Candidate data concepts
+- `POST /api/claim-suggestions` with JSON `{ "excerpt": string }`.
+- Same-origin only; maximum request body 8 KiB and excerpt 30–4,000 characters.
+- Require a server-side AI Gateway key. Apply best-effort in-memory limit of three requests/minute per request address, a 12-second provider timeout, and a 32 KiB response cap.
+- Send only the selected excerpt. Treat it as untrusted data; ask for structured candidate assertions, validate type and length, and never use the output as an assessment.
+- Do not log or persist the excerpt or model response. Provider processing follows the provider's own terms/settings; disclose this before the explicit AI action.
+- Default model: `openai/gpt-4.1-mini`; deployments can override with `TRUTHRX_AI_MODEL`. Keep model choice server-side.
 
-Validate these concepts with users and a domain reviewer before finalizing a schema:
+## 4. Privacy, safety, and legal boundaries
 
-- **Claim:** exact submitted wording, source URL if public, language, context, and intake time.
-- **Evidence source:** publisher, title, stable URL, publication/update date, retrieval time, and access/rights notes.
-- **Evidence item:** cited excerpt or relevant passage, relation to the claim, limitations, and retrieval provenance.
-- **Assessment:** reviewer-written interpretation, status, scope, and evidence cutoff date.
-- **Review event:** author, reviewer, timestamp, changes, approval, correction, or reopening.
+- Tell visitors that a claim search is transmitted to TruthRx and Europe PMC.
+- Explain that PDFs are processed locally and are not uploaded. Only text deliberately selected and submitted through the AI control is sent to Vercel AI Gateway, and only if configured.
+- Warn against patient details, symptoms, identifiable health information, private communications, and confidential material.
+- Bibliographic metadata is returned; do not reproduce abstracts or full-text passages without a rights review.
+- A literature match can be irrelevant, outdated, methodologically weak, or inapplicable. No-match does not mean no evidence exists.
+- Do not imply affiliation or endorsement by Europe PMC, EMBL-EBI, PubMed, NCBI, NIH, Nigeria Health Watch, WHO, publishers, or journals.
+- The published privacy notice must describe actual processing and acknowledge Vercel and Europe PMC service processing. AI disclosure applies only to the explicit AI action and configured provider.
 
-Do not store private messages, patient details, or personal data unless a validated use case requires it and a reviewed data-handling plan permits it.
+## 5. Acceptance and release checks
 
-## 5. Functional requirements for the selected MVP
+- Search returns normalized metadata and original links from Europe PMC without an NCBI contact email or model credential.
+- Empty, malformed, timeout, oversized, and upstream-error states never produce sample results or imply falsity.
+- PDF tests cover invalid signature, size and page bounds, extractable text, empty/image-only text, and parse failure. The PDF bytes are never included in network requests.
+- AI tests cover missing key (no provider call), short/long input, cross-origin request, malformed provider output, provider failure, and only selected excerpt transmission.
+- UI remains keyboard-operable, labels validation/status feedback, reflows at mobile widths, and respects reduced motion.
+- Production deploys only from `main`; verify Preview first and then verify the resulting production deployment and public API.
 
-Final requirements depend on discovery. Any selected workflow must:
+## 6. Deliberately deferred system requirements
 
-1. Preserve the original claim separately from normalized text, translation, and generated content.
-2. Show source identity, dates, URL, relevant excerpt, and retrieval time for each evidence item.
-3. Keep retrieved evidence distinct from generated suggestions and human judgments.
-4. Represent disagreement, stale sources, missing evidence, and “insufficient evidence” without forcing a binary verdict.
-5. Require accountable human approval before publishing a health assessment.
-6. Support corrections and preserve an audit trail for published assessments.
-7. Make the correction/contact route clear to readers.
+The full platform needs a separate system architecture and technical PRD after selecting a user, buyer, and workflow. Resolve claim/evidence/review state model, durable provenance, source rights, correction ownership, public/private boundaries, data residency and retention, identity and access, API and MCP scopes, extension permissions, social platform terms, multilingual evaluation, abuse controls, reliability, model evaluation, operating cost, and incident response. Future finance or non-health evidence use requires its own domain expert, safety case, sources, and validation. The current slice does not close or reject those directions.
 
-## 6. AI and retrieval constraints
+## 7. Technical references
 
-- Model use is optional and must be justified by a measured user task.
-- Keep model and search credentials server-side; do not ship secrets to browser bundles.
-- Treat model outputs as untrusted suggestions. Validate them against versioned schemas and validate citations against retrieved source records.
-- Do not fabricate citations, quote unsupported source text, or turn retrieval ranking into a claim truth score.
-- Define evaluation cases, reviewer criteria, failure thresholds, and monitoring before relying on automated claim matching or summaries.
-- Record model/provider and prompt/version metadata when required for reproducibility, subject to privacy and retention limits.
-- Decide data retention, region, vendor processing, and deletion behavior before selecting providers.
-
-## 7. Security, privacy, and reliability requirements
-
-- Minimize collection and retention of personal data.
-- Define access controls and audit logging if users, organizations, or private claim records are introduced.
-- Validate untrusted URLs and content; defend against injection, unsafe file handling, and server-side request forgery if URL retrieval is implemented.
-- Respect source copyrights, licenses, platform terms, and access restrictions.
-- Avoid logging claim content or user identifiers unless required and documented.
-- Provide backup, deletion, incident response, and service recovery requirements before production data is stored.
-- Publish privacy and terms content only after it matches actual processing and receives appropriate review.
-
-## 8. Deployment boundary
-
-The current TruthRx project is hosted on Vercel and uses a Vercel Node.js Function for the bounded PubMed search. Production is connected to GitHub `main` and served at `https://www.truthrx.tech`; `truthrx.vercel.app` is also a project alias. The NCBI contact environment variable remains unset, so upstream search requests fail closed until the founder configures a verified domain email. Do not place long-running or sensitive jobs in a client-only flow.
-
-## 9. Decisions required before implementation
-
-- First user, buyer, and workflow.
-- Public product versus authenticated team workspace boundary.
-- Supported claim categories, languages, geographies, and excluded use cases.
-- Source providers, permissions, freshness policy, and fallback behavior.
-- Whether AI is needed, which tasks it may perform, and the evaluation plan.
-- Data model, persistence, identity, access control, retention, deletion, and audit needs.
-- API shape, hosting responsibilities, monitoring, backup, and incident handling.
-- Publication, review, correction, and escalation ownership.
-- Measurable acceptance criteria for the first user workflow.
-
-## 10. Engineering gate
-
-The implementation contract and [ARCHITECTURE.md](ARCHITECTURE.md) currently govern the launch slice. Implement it to the acceptance cases in [TEST_PLAN.md](TEST_PLAN.md). Before building additional sources, API/MCP products, claim persistence, model-assisted extraction, multi-review, organizational tenancy, alerts, or browser/social extensions, finalize a system-level technical PRD and architecture against a selected user workflow, data lifecycle, source rights, safety cases, operating cost, and pilot evidence. This gate sequences engineering; it does not remove those integration surfaces from the product thesis.
+- [Europe PMC REST API](https://dev.europepmc.org/RestfulWebService)
+- [Vercel AI Gateway authentication](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+- [Vercel AI Gateway SDKs and APIs](https://vercel.com/docs/ai-gateway/sdks-and-apis)
+- [Mozilla PDF.js examples](https://mozilla.github.io/pdf.js/examples/index.html)
+- [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+- [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)

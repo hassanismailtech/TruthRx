@@ -1,15 +1,15 @@
 # TruthRx — product requirements draft
 
-**Version:** 0.2  
-**Status:** Discovery draft; no product segment selected  
-**Updated:** 2026-12-15  
+**Version:** 0.3
+**Status:** Product direction draft; buyer and initial customer workflow remain unvalidated
+**Updated:** 2026-12-15
 **Working product name:** TruthRx
 
 ## 1. Product summary
 
 TruthRx's long-term product thesis is evidence infrastructure for public health claims: a traceable layer that connects the original claim, source records, context, human assessments, corrections, and later updates. The intended path is to help health communicators investigate a claim, then support repeatable review and publication workflows for newsrooms, fact-checkers, NGOs, and public-health teams. APIs, MCP tools, browser and social workflows, and additional source adapters are potential delivery surfaces in that thesis; each requires product, safety, access, and customer validation before implementation.
 
-The live product is only the first vertical slice: a public claim can be searched against PubMed and the returned bibliographic records can be inspected. This source-search prototype is not the product definition or a validated buyer proposition. No market, adoption, or willingness-to-pay claim is established yet.
+The current implementation slice lets a visitor search Europe PMC for a public health claim, extract selectable text from a bounded PDF locally, and optionally request candidate claims from a selected passage through Vercel AI Gateway once configured. This slice is not the product definition or a validated buyer proposition. No market, adoption, or willingness-to-pay claim is established yet.
 
 TruthRx must distinguish evidence retrieval from judgment. It is not a diagnostic service, a substitute for a clinician, or an autonomous authority on truth.
 
@@ -25,7 +25,11 @@ People who review or respond to health claims may spend time locating earlier ch
 - Learn which user group has the clearest unmet need and a credible path to adoption.
 - Build trust through traceability, uncertainty, corrections, and human accountability.
 
-## 4. Release boundary and non-goals for the current slice
+## 4. Current slice and release boundaries
+
+The current slice includes public claim search, bounded Europe PMC literature retrieval, local PDF text extraction, visitor-selected passage reuse, and optional AI-generated candidate claims. It deliberately excludes truth verdicts, saved history, private social intake, remote URL fetching, and automated medical conclusions. Product and buyer discovery remains open.
+
+
 
 - Diagnosing users or providing personalized medical advice.
 - Recommending medication, dosage, or treatment.
@@ -92,13 +96,13 @@ This workflow is a testable option, not a final product choice.
 
 Select one after interviews:
 
-**A. Team evidence-review workbench**  
+**A. Team evidence-review workbench**
 Claim intake, prior-check search, evidence cards, reviewer notes/decisions, second review, and a shareable evidence packet.
 
-**B. Public claim explainer**  
+**B. Public claim explainer**
 A simple landing/search page that explains a submitted public claim with visible citations, limitations, and a clear “insufficient evidence” state.
 
-**C. Community signal and response workflow**  
+**C. Community signal and response workflow**
 A permitted way for a health organization to receive public claim reports, triage them, assign reviewers, and prepare responses.
 
 Do not combine all three until a shared user, workflow, and buyer are demonstrated. Preserve the larger infrastructure thesis while validating the first workflow; narrowing the first release does not mean narrowing the company's ambition.

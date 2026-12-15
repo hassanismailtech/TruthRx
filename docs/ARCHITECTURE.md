@@ -1,88 +1,85 @@
-# TruthRx launch-slice architecture
+# TruthRx current-slice architecture
 
-**Status:** Deployed launch-slice architecture; not the final TruthRx platform architecture
+**Status:** Approved implementation architecture for the current evidence-intake release
 **Decision date:** 2026-12-15
 
-## Goal
+## Goal and limits
 
-This architecture records the deployed first slice: enter a public-health claim and retrieve relevant PubMed records with traceable metadata. The system returns evidence candidates. It does not judge whether the claim is true, generate medical advice, or replace a reviewer. TruthRx's broader product thesis is a health-claim evidence layer spanning source adapters, claim provenance, human review, corrections, and eventually API/MCP and user-controlled browser or social workflows. Those platform components are not implemented by this diagram.
+This release turns public health claims and passages in a user-provided local PDF into a reviewable evidence search. Health is the initial domain inside the broader TruthRx evidence-infrastructure thesis. The application does not decide whether a claim is true, grade evidence, publish assessments, or give medical advice. API/MCP, browser, social, newsroom, and non-health integrations remain future platform work.
 
-## Context and components
-
-```text
-Browser (React/Vite)
-  └── POST /api/evidence { claim }
-        └── Vercel Node function
-              ├── validates bounded input
-              ├── calls fixed NCBI E-utilities endpoints
-              ├── validates and normalizes result metadata
-              └── returns source-linked evidence candidates
-                    └── Browser renders title, journal, date, authors, PubMed URL
-```
-
-No database, user accounts, claim history, model provider, analytics, arbitrary-URL fetch, or background worker is in this slice.
-
-## Module responsibilities
-
-### Web client
-
-- Collect one short, public claim; reject empty or oversized input before sending.
-- Warn users not to submit personal symptoms, patient details, private messages, or confidential information.
-- Show loading, result, no-result, configuration, timeout, and upstream-error states.
-- Label results as PubMed search matches; preserve source dates and direct links.
-- Never display a verdict, truth score, or generated conclusion.
-
-### Evidence endpoint
-
-- Accept only same-origin `POST /api/evidence` with JSON `{ "claim": "..." }`.
-- Validate content type, JSON shape, and 3–280 character claim length; cap request body at 4 KiB.
-- Use a fixed allowlisted NCBI hostname and fixed E-utilities paths; never fetch a user-provided URL.
-- Send `tool=truthrx` and a configured `NCBI_CONTACT_EMAIL` with upstream requests.
-- Search PubMed, retrieve at most six summaries, and return a normalized response schema.
-- Use a short timeout and a 256 KiB upstream response cap. Return generic errors without upstream stack traces or raw request content.
-- Do not persist request bodies or log claim text. Return `Cache-Control: no-store` until privacy and cache behavior are reviewed.
-- Apply a best-effort in-memory request limit using Vercel's request IP header. IP addresses are processed transiently for abuse control; this limit is per function instance and is not a global enforcement boundary.
-- If `NCBI_CONTACT_EMAIL` is unset or invalid, return a clear service-configuration error; do not send a placeholder address.
-
-### NCBI adapter
-
-- Encapsulate URL construction, rate policy, timeout, JSON parsing, and normalization in one module.
-- Include only the requested query, tool name, email, and bounded result count.
-- Preserve PubMed ID, title, journal, publication date, author names, and canonical record URL.
-- Treat NCBI as the source of bibliographic records, not as an endorsement of TruthRx or a claim assessment.
-
-## Runtime and deployment
-
-- Keep the existing React 18, TypeScript, and Vite client.
-- Use a Vercel Node function under `/api`; do not introduce a separate service for this slice.
-- Keep `NCBI_CONTACT_EMAIL` in Vercel server-side environment configuration only. Never expose it through `VITE_*` variables or the client bundle.
-- Keep Vercel aliases and custom domain routing within the existing `truthrx` Vercel project. Production is live at `https://www.truthrx.tech`; Production deploys must come from GitHub `main`.
-- The actual long-term domain, storage, user identity, and service-region choices remain subject to product discovery and privacy review.
-
-## Failure and recovery behavior
-
-- Invalid input: return a field-level 400 error.
-- Missing server configuration: return 503 without making an upstream request.
-- NCBI timeout/rate limit/unavailability: return 502/503 with a retry message and no fabricated fallback data.
-- No matches: return an explicit empty state; never substitute sample results.
-- Malformed upstream data: reject the response and report temporary unavailability.
-
-## Full-platform decisions deferred
-
-The first slice deliberately does not settle buyer, multi-review workflow, claim graph, AI use, source licensing beyond PubMed metadata use, persistence, authentication, organization tenancy, paid plans, public API/MCP contracts, monitoring ingestion, browser/video products, or long-term infrastructure. These are open platform decisions, not rejected product directions. Resolve them through discovery and a system-level architecture decision before extending this system.
-
-## Platform architecture direction (proposed; not approved for implementation)
+## Current runtime
 
 ```text
-Web app | documented API | MCP tools | user-controlled browser/social intake
-                         |
-                 Claim and provenance layer
-                         |
-        Source adapters + prior-check retrieval
-                         |
-     Evidence records, dates, context, rights metadata
-                         |
-       Human review, correction, publication history
+React / Vite browser
+  ├── Public claim text ──POST /api/evidence──> Vercel Node Function
+  │                                              └── fixed Europe PMC REST API
+  │                                                    └── bounded metadata + source links
+  ├── PDF bytes ──> PDF.js in browser ──> selectable text kept in browser
+  │                                      ├── visitor selects exact claim ─> /api/evidence
+  │                                      └── explicit AI action ─> /api/claim-suggestions
+  │                                                                    └── Vercel AI Gateway (optional)
+  └── Render source records and machine claim suggestions as separate states
 ```
 
-The hypothesis is that the durable product layer is the health-specific record of how a public claim was sourced, reviewed, corrected, and revisited—not a general-purpose crawler or search engine. This remains a differentiation hypothesis. Before implementation, validate user roles and workflow, canonical claim/evidence/review schema, public/private data boundaries, source access and licensing, model evaluation, identity and audit needs, API/MCP permissions, browser extension safety, localization, hosting, reliability, and cost. No AI provider, database, extension, or source beyond PubMed is represented as currently connected.
+No database, accounts, saved claim history, browser URL fetch, social crawler, scheduled monitor, or analytics are introduced.
+
+## Components
+
+### Browser
+
+- Collect a short public health claim, validate its length, and submit it only to the same-origin evidence API.
+- Read PDF files locally with PDF.js. Enforce a 10 MB file limit, 30 page limit, and 40,000 extracted-character limit. Present selectable text and clearly state that the file was not uploaded.
+- The visitor chooses a passage and either puts it in the claim field or explicitly submits that passage (up to 4,000 characters) for candidate-claim suggestions.
+- Keep results labeled by state: source records are provider data; candidate claims are AI suggestions. Never style a search match as a verdict.
+- Handle all progress/errors with accessible status messaging and keyboard-operable controls.
+
+### `POST /api/evidence`
+
+- Validate same-origin POST, JSON content type, body limit, and claim length.
+- Apply a best-effort per-instance rate limit; do not treat it as global abuse protection.
+- Query only `https://www.ebi.ac.uk/europepmc/webservices/rest/search` with URL-encoded query and a bounded page size.
+- Normalize up to eight metadata records. Build URLs only from validated PMID, PMCID, or DOI identifiers; never trust arbitrary URLs from the response.
+- Use a fixed timeout and response-size bound, omit persistent storage, avoid logging request content, and return no-store responses.
+- Do not include abstracts or full text. Rights and access conditions differ by record.
+
+### `POST /api/claim-suggestions`
+
+- Accept only a selected excerpt, not a PDF or an uploaded document. Enforce same-origin, 8 KiB request body, and a 30–4,000 character excerpt.
+- Require `AI_GATEWAY_API_KEY` on the server. Without it, return an explicit unavailable state and make no provider request.
+- Send only the visitor-selected passage to Vercel AI Gateway. Default to `openai/gpt-4.1-mini`, overridable via server-side `TRUTHRX_AI_MODEL`.
+- Request JSON containing up to five factual-claim candidates; bound the call at 12 seconds and response at 32 KiB, validate the output, and disclose that it is generated text.
+- Apply best-effort in-memory abuse control. No excerpt, prompt, or response is persisted or logged by TruthRx. Gateway/provider processing is subject to their respective service terms and settings.
+
+## Data flow and persistence
+
+Claim and excerpt text exist transiently in the browser and serverless request memory. Search sends claim text through TruthRx to Europe PMC. AI sends only explicitly selected excerpt text through TruthRx to Vercel AI Gateway when the feature is configured. PDF bytes and extracted text are not uploaded; visitor state is not saved across sessions. Vercel and upstream provider operational processing is governed by those services' policies. Do not claim that no third-party processing or logging occurs.
+
+The current metadata result record is intentionally small: provider ID, title, journal/source name, date, authors, canonical URL, and optional DOI/PMID/PMCID. It has no evidence relation, study-quality rating, review state, or truth label.
+
+## Failure behavior
+
+- Invalid input returns a field-appropriate 4xx response.
+- Europe PMC timeout, malformed response, or upstream failure returns a generic unavailable response; no mock data is substituted.
+- No results means only that this source returned no matching bibliographic records.
+- Missing Gateway credentials returns 503 without contacting an AI provider. Provider errors never fall back to invented claims.
+- Invalid, oversized, encrypted, too-long, or image-only PDFs receive a user-readable local error; no file is sent as a fallback.
+
+## Deployment
+
+The public site and API run in the existing Vercel project. Production must deploy from GitHub `main`. `AI_GATEWAY_API_KEY` and optional `TRUTHRX_AI_MODEL` are server-side Vercel environment variables; never use `VITE_` names for credentials. Europe PMC search does not require `NCBI_CONTACT_EMAIL`.
+
+## Full-platform architecture direction
+
+```text
+Web product | documented API | MCP tools | user-controlled browser/social intake
+                            |
+                claim + provenance record
+                            |
+             replaceable evidence adapters
+                            |
+     dated evidence, rights, context, and retrieval history
+                            |
+        accountable human review and corrections
+```
+
+This direction retains the user's wider ambition: integrations and evidence tooling beyond a PubMed lookup, with future applicability across health and potentially other consequential domains. The durable layer and differentiation are hypotheses, not validated market facts. Before adding durable claims, team workflows, public APIs/MCP, extension permissions, social intake, or another domain, complete workflow discovery and a system-level architecture covering source rights, privacy, retention, evaluation, cost, reliability, abuse control, and correction ownership.

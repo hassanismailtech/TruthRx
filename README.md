@@ -1,53 +1,55 @@
 # TruthRx
 
-TruthRx is a source-linked public-health evidence search prototype. The current implementation sends a short public claim to NCBI PubMed through a server-side Vercel Function and displays up to six bibliographic records. Search ranking is not a truth assessment; the application does not provide medical advice.
+TruthRx is building evidence infrastructure for public claims. This repository currently contains an unauthenticated health-claim research workflow: visitors search biomedical literature, inspect source records, and optionally extract selectable text from a PDF in their browser. Search results and AI suggestions are inputs for human review, not truth judgments or medical advice.
 
-## Current implementation
+## What works in this repository
 
-- React 18, TypeScript, and Vite web client.
-- `POST /api/evidence` validates a same-origin JSON request and calls NCBI E-utilities.
-- Results include a PubMed ID, title, journal, publication date, up to three author names, and a direct PubMed URL.
-- No accounts, saved history, database, analytics, automated verdicts, model provider, or client-side secrets.
-- `NCBI_CONTACT_EMAIL` is read only by the server function. Until configured, the endpoint returns a service-configuration response and does not call NCBI.
-- A transient, per-function-instance IP request limit provides best-effort abuse friction. It is not a global quota.
+- React 18, TypeScript, and Vite public website with product, source, methodology, privacy, terms, and accessibility routes.
+- `POST /api/evidence` validates a public claim and searches Europe PMC. It returns up to eight bibliographic metadata records with dates, identifiers, and links to original records.
+- PDF.js extracts selectable text in the browser from PDFs up to 10 MB and 30 pages. The PDF is not uploaded; extracted text is capped at 40,000 characters.
+- A visitor may select a passage and copy it into the claim field. An optional, explicit AI action sends only the selected excerpt (up to 4,000 characters) to Vercel AI Gateway to suggest candidate claims. It does not issue a verdict.
+- `POST /api/claim-suggestions` requires server-side `AI_GATEWAY_API_KEY`; no AI provider call is made until it is configured. `TRUTHRX_AI_MODEL` can override the default model.
+- No account, database, saved claim history, analytics, remote URL fetching, or PDF upload is implemented.
 
-## Architecture
+## Request architecture
 
 ```text
-src/main.tsx -> React app -> POST /api/evidence -> NCBI E-utilities -> PubMed records
+Browser claim ──> /api/evidence ──> Europe PMC REST API ──> source records
+Local PDF ──> PDF.js in browser ──> selected passage ──┬──> claim search
+                                                     └──> optional AI Gateway suggestions
 ```
 
-The server adapter validates and bounds the claim, uses fixed NCBI endpoints, caps upstream responses at 256 KiB, and returns a normalized response. See [the launch-slice architecture](docs/ARCHITECTURE.md), [security and accessibility requirements](docs/SECURITY_ACCESSIBILITY.md), and [verification plan](docs/TEST_PLAN.md).
+The AI key must remain server-side and must not use a `VITE_` variable. In Vercel, configure `AI_GATEWAY_API_KEY` in the desired environment. Production deploys only from GitHub `main`. See [architecture](docs/ARCHITECTURE.md), [technical requirements](docs/TECHNICAL_PRD.md), and [security and accessibility requirements](docs/SECURITY_ACCESSIBILITY.md).
 
 ## Local development
 
-Use Bun, which matches the repository's Vercel package-manager detection and checked-in text lockfile.
+Use Bun, the repository lockfile manager:
 
 ```bash
 bun install --frozen-lockfile
-npm run dev
+bun run dev
 ```
 
-Run checks before publishing:
+Run verification:
 
 ```bash
-npm test
-npm run lint
-npm run build
+bun run test
+bun run lint
+bun run build
 ```
 
-To exercise the live PubMed provider locally, configure `NCBI_CONTACT_EMAIL` in the server environment. Do not prefix it with `VITE_` or commit real values. The provider and API tests use an injected test contact and mocked upstream responses; they make no real NCBI requests.
+The app works locally and in production without an AI key; AI suggestions remain unavailable until the server-side Gateway credential is configured. The evidence source uses a public Europe PMC REST endpoint.
 
 ## Repository guide
 
-- `api/` — Vercel server functions.
-- `src/` — browser application and tests.
-- `docs/` — public product and engineering specifications, architecture, release tracker, and verification plan.
-- `AGENTS.md` — repository-specific engineering and publication rules.
-- `private/` — local-only assumptions and research; ignored by Git.
+- `api/` — Vercel Node.js functions.
+- `src/` — browser application, source adapters, and tests.
+- `docs/` — public product, design, architecture, security, verification, and release documents.
+- `AGENTS.md` — repository working agreements and publication boundaries.
+- `private/` — ignored local assumptions, research, outreach, and other working material.
 
-## Scope and assurance
+## Assurance scope
 
-The launch slice follows the relevant OWASP ASVS Level 1 controls as a checklist and targets WCAG 2.2 AA. These are verification targets, not certification or conformance claims. The supported product boundary and open decisions are documented in [the technical PRD](docs/TECHNICAL_PRD.md) and [project tracker](docs/PROJECT_TRACKER.md).
+OWASP ASVS 5.0.0 and WCAG 2.2 AA are implementation targets, not certification or conformance claims. Automated checks do not replace manual accessibility, privacy, source-rights, or security review. The full multi-source platform, API/MCP tools, review history, user teams, browser/social intake, and domain expansion are not implemented by this repository's current slice. They remain part of the product thesis and require staged architecture and workflow validation.
 
 The repository has no license grant. Public visibility does not itself grant permission to reuse the code.

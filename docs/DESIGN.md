@@ -11,7 +11,7 @@ This specification defines TruthRx's own visual language, shared components, pag
 
 ### Product idea
 
-TruthRx's product thesis is evidence infrastructure: preserve a public claim's wording and provenance, connect it to inspectable sources, and keep human review and corrections attached over time. Health is the starting domain; finance and other consequential domains are exploratory expansion questions that need their own sources, buyers, safeguards, and validation. The live product is only a PubMed search adapter, currently awaiting NCBI contact configuration.
+TruthRx's product thesis is evidence infrastructure: preserve a public claim's wording and provenance, connect it to inspectable sources, and keep human review and corrections attached over time. Health is the starting domain; finance and other consequential domains are exploratory expansion questions that need their own sources, buyers, safeguards, and validation. The current implementation supports Europe PMC literature search, local text-PDF extraction, and optional AI claim suggestions from explicitly selected text.
 
 ### Visual idea
 
@@ -22,7 +22,7 @@ Keep the original blue editorial voice, but give it more scale and energy: a lar
 ### What the site should communicate
 
 1. TruthRx is building a traceable evidence layer for public-health claims.
-2. The live product surface is a bounded PubMed adapter; production contact configuration is pending.
+2. The live product surface is a Europe PMC literature search, local text-PDF extraction, and optional AI claim suggestions from explicitly selected text.
 3. Evidence retrieval is distinct from human assessment; no verdict, study-quality grade, consensus score, or medical advice is produced.
 4. APIs, MCP tools, team review, correction history, browser/social intake, and finance or other domains are planned or exploratory—not shipped integrations or validated demand.
 
@@ -207,7 +207,7 @@ The footer is a full, structured close to the site, not a single muted line. Use
 3. Trust: Privacy, Terms, Accessibility, Corrections.
 4. Company: About, Contact, GitHub/LinkedIn only when those destinations are verified.
 
-Include NCBI/NCBI PubMed attribution wherever source records are displayed. Keep copyright year generated at build/render time. Do not display an unmonitored email or imply an active support team.
+Attribute Europe PMC/EMBL-EBI wherever source records are displayed; link out to PubMed where a record has a PMID. Keep copyright year generated at build/render time. Do not display an unmonitored email or imply an active support team.
 
 ## 11. Component specifications
 
@@ -234,7 +234,7 @@ Buttons use 14–16px horizontal padding, semibold DM Sans, 6px radius, and clea
 ### 11.3 Evidence result list
 
 - Result heading repeats the searched text with safe truncation; show the result count and source name.
-- Each result is a semantic list item with article title, journal, publication date, up to three available authors, and a direct PubMed link.
+- Each result is a semantic list item with article title, journal, publication date, up to three available authors, and a direct original-record link.
 - Distinguish publication date from search time. Do not fabricate abstract text, relevance scores, study quality, endorsement, or claim support labels.
 - The caveat below results says that records are search matches and require review in context.
 - Loading, empty, provider unavailable, malformed response, and success states have distinct text and `role="status"`/`role="alert"` behavior.
@@ -269,7 +269,7 @@ Shared grid, color, type, and navigation stay consistent; section order and page
 
 1. Header with clear `Method`, `Sources`, `About`, and `Search a claim` action.
 2. Hero: left-aligned editorial headline on the 42% axis; one concise product explanation; a right/under hero live search panel. On mobile, headline and description precede the panel.
-3. Prominent “What you get” product strip: PubMed record, date, journal, and outbound source link—shown as interface anatomy, not fabricated records.
+3. Prominent “What you get” product strip: literature record, date, journal, and outbound source link—shown as interface anatomy, not fabricated records.
 4. Evidence path diagram: claim entered → PubMed query → linked records → visitor reviews originals.
 5. Detailed explanation of current scope and the difference between discovery and assessment.
 6. Clearly visible limitations and privacy note.
@@ -277,11 +277,11 @@ Shared grid, color, type, and navigation stay consistent; section order and page
 
 ### Method `/methodology`
 
-Explain only today's retrieval process: text validation, bounded PubMed E-utilities search, metadata returned, and link to the original record. State what is not done: no AI inference, claim verdict, study appraisal, consensus computation, or human review. Use a request/data-flow diagram with the external service named and data boundaries labeled.
+Explain only today's retrieval process: text validation, bounded Europe PMC REST search, metadata returned, and link to the original record. State what is not done: no AI truth assessment or claim verdict; optional selected-text claim suggestions remain clearly marked as AI-generated, study appraisal, consensus computation, or human review. Use a request/data-flow diagram with the external service named and data boundaries labeled.
 
 ### Sources `/sources`
 
-Show PubMed/NCBI as the current connected source, describe what its bibliographic records contain and what they do not establish, and link to the source. Any other organizations or databases appear only in a separate `Not connected in this prototype` section if useful; never present them as active integrations or partners. Include attribution and retrieval limitations.
+Show Europe PMC/EMBL-EBI as the current connected literature service, describe what its bibliographic records contain and what they do not establish, and link to the source. Any other organizations or databases appear only in a separate `Not connected in this prototype` section if useful; never present them as active integrations or partners. Include attribution and retrieval limitations.
 
 ### Limitations `/limitations`
 
@@ -317,7 +317,7 @@ Do not render mock outbreak notices or a ticker. If a legacy route is retained, 
 - At desktop, use the 12-column grid and asymmetric two-column hero; keep the search panel large enough for a 280-character claim without compressing labels.
 - At tablet, stack hero content if the search panel would fall below 400px; keep nav links available without overflow.
 - At mobile, use a single column, 18px outer gutters, 48px minimum controls, 44px minimum touch targets, stacked metadata, and no horizontal scrolling.
-- Long PubMed titles wrap naturally; outbound-link labels remain visible and do not overflow.
+- Long literature titles wrap naturally; outbound-link labels remain visible and do not overflow.
 - Footer groups collapse into two columns then one. Maintain generous tap spacing and visible headings.
 - Test at 320, 375, 768, 1024, and 1440px widths, including browser zoom at 200%.
 
