@@ -5,13 +5,16 @@
 **Updated:** 2026-12-15
 **Canonical host:** `https://www.truthrx.tech`
 
-This document is the page, route, navigation, SEO, policy, attribution, and publication map for the public TruthRx website. It describes only the current bounded PubMed evidence-search product. It does not imply that roadmap ideas, human review, alerts, AI, additional databases, or organization workflows are implemented.
+This document is the page, route, navigation, SEO, policy, attribution, and publication map for the public TruthRx website. The site must present both the live launch slice and the wider evidence-infrastructure thesis, while labeling what is live, proposed, and unvalidated. Product pages must not imply that future connectors, AI, human review, APIs, MCP tools, browser/social workflows, or organization workflows are implemented.
 
 ## 1. Sitemap and route status
 
 | Route | Public purpose | Indexing | Release condition |
 |---|---|---|---|
 | `/` | TruthRx introduction and public claim-to-PubMed search | Index | Describe current PubMed-only retrieval; show no verdict or AI claim |
+| `/platform` | Explain the evidence-infrastructure thesis and staged product model | Index | Show current search separately from proposed claim history, human review, and corrections |
+| `/integrations` | Explain the intended API, MCP, source-adapter, and user-controlled browser/social direction | Index | Mark each integration `Planned` or `Under exploration`; no availability, compatibility, or provider claims |
+| `/teams` | Describe candidate newsroom, fact-checking, NGO, and public-health workflows | Index | Identify these as audiences to validate, not current customers or proven buyers |
 | `/methodology` | Explain the request, retrieval, result, and review boundary | Index | State that no AI inference, human review, quality rating, or verdict occurs |
 | `/sources` | Explain PubMed/NCBI records, attribution, and access limits | Index | Identify PubMed as the only connected source |
 | `/limitations` | Explain product, source, health, and privacy limits | Index | Publish before inviting claim searches |
@@ -24,26 +27,21 @@ This document is the page, route, navigation, SEO, policy, attribution, and publ
 | `/alerts` | Legacy route explaining no live alert product is available | `noindex`; omit from sitemap | Never display mock or unsourced outbreak cards; link visitors to official sources and `/sources` |
 | `*` | Branded not-found response | `noindex` | Provide links to search, Method, and Sources |
 
-These routes are not part of the public sitemap until selected and implemented: `/for-organizations`, `/claims/{slug}`, sign-in/workspace routes, APIs, browser extensions, video analysis, and monitoring. Do not create a page that implies their availability.
+Routes such as `/claims/{slug}`, sign-in/workspace pages, actual API reference, MCP tool documentation, browser extensions, video analysis, and monitoring are not public product routes until implemented and supported. The public `/integrations` page describes direction only and links to this distinction.
 
 ## 2. Navigation architecture
 
 ### Header
 
 - Brand mark + TruthRx wordmark → `/`.
-- Primary routes: `Method` → `/methodology`; `Sources` → `/sources`; `About` → `/about`.
+- Primary routes use accessible dropdowns: `Platform` → `/platform`, `/methodology`, `/sources`, `/limitations`; `For teams` → `/teams`; `Developers` → `/integrations` and the public GitHub repository. `About` links directly to `/about`.
 - Main action: `Search a claim` → `/#search`.
 - On narrow screens, replace inline links with a keyboard-operable menu. Maintain current-route state using `aria-current="page"`.
-- Do not show login, pricing, docs, product dropdowns, alerts ticker, or an unimplemented beta/waitlist action.
+- Do not show login, pricing, API documentation, alerts ticker, or an unimplemented beta/waitlist action. Dropdowns must link only to implemented public pages.
 
 ### Footer
 
-Four clear groups:
-
-1. Product description and a concise “search, not a verdict” boundary.
-2. Product routes: Search, Method, Sources, Limitations.
-3. Trust routes: Privacy, Terms, Accessibility, Corrections.
-4. Project routes: About, Contact, and verified public profiles if approved.
+The footer has a brand introduction followed by four link groups: Platform, Trust, Workflows, and Project. Use the groups implemented in `SiteShell`; do not duplicate links simply to fill space. Include the current PubMed-only boundary and clearly mark future integrations and review workflows as planned or under exploration. A verified public profile may be added only after confirming the URL and attribution.
 
 Add source attribution next to returned records and a full NCBI/PubMed attribution on `/sources`. Do not use institutional seals or present source organizations as partners.
 
@@ -51,7 +49,7 @@ Add source attribution next to returned records and a full NCBI/PubMed attributi
 
 ### Home
 
-Required order: product statement → working search → what the result contains → retrieval path → boundary/limitations → privacy summary → complete footer. Make the search action visible without requiring scroll. The hero must include both value and limit in plain language.
+Required order: evidence infrastructure thesis → honest current product surface → how a claim can move from source discovery toward human review and correction → working search → explicit current boundary → trust/policy summary → complete footer. Keep the first search action visible and make the venture-scale direction legible without presenting the roadmap as shipped or validated.
 
 ### Method
 
@@ -60,6 +58,10 @@ Describe the live sequence: public claim text is validated; the server sends a b
 ### Sources
 
 Show `Connected now` for PubMed/NCBI only. Describe source ownership, record types, direct record links, and possible gaps. Use a separate “Not connected in this prototype” label if naming potential future sources is necessary. Do not include a list of institutional logos or imply permission, endorsement, or integration.
+
+### Platform, integrations, and teams
+
+Explain the proposed evidence record connecting exact claim wording, permitted source records, context, human review, and corrections. Integration direction may include source adapters, a documented API, MCP tools, and user-controlled browser/social intake; each must be labeled as planned or under exploration until it is implemented, tested, and supported. Explain that TruthRx's thesis is a health-claim provenance and review layer, not a general web crawler, and that this distinction is unvalidated. Candidate team workflows are not customer proof. Do not invent customer logos, market size, usage metrics, or financial outcomes.
 
 ### Limitations
 
@@ -90,7 +92,7 @@ The previous prototype contained mock outbreak cards and ticker copy. Never port
 ## 4. Search engine and sharing rules
 
 - Canonical production host: `https://www.truthrx.tech`; apex redirects to this host.
-- Every indexable route gets a unique title, description, canonical URL, and Open Graph/Twitter metadata.
+- Every indexable route gets a unique title, description, canonical URL, and Open Graph/Twitter metadata. `scripts/prerender-routes.mjs` writes route-specific metadata into static HTML for each listed public route; verify the generated files after each build and keep `src/lib/site-pages.json` aligned with the sitemap and implemented routes.
 - `sitemap.xml` contains only public canonical routes listed above that have been implemented and approved. Exclude `/alerts`, `*`, API routes, search text, and private material.
 - Search query text stays in the POST body; never place it in URL parameters, metadata, logs, or analytics.
 - `robots.txt` controls crawler behavior only; it is not an access control mechanism.

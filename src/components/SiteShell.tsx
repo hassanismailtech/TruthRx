@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-
-const productLinks = [
-  { to: "/methodology", label: "Method" },
-  { to: "/sources", label: "Sources" },
-  { to: "/about", label: "About" },
-];
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const trustLinks = [
   { to: "/limitations", label: "Limitations" },
@@ -33,14 +27,18 @@ function SiteHeader() {
 
   useEffect(() => {
     setOpen(false);
+    document.querySelectorAll<HTMLDetailsElement>(".nav-dropdown").forEach((item) => { item.open = false; });
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        const openDropdown = document.querySelector<HTMLDetailsElement>(".nav-dropdown[open]");
+        const focusTarget = openDropdown?.querySelector<HTMLElement>("summary");
+        document.querySelectorAll<HTMLDetailsElement>(".nav-dropdown").forEach((item) => { item.open = false; });
         setOpen(false);
-        menuButtonRef.current?.focus();
+        if (open) menuButtonRef.current?.focus();
+        else focusTarget?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -58,11 +56,24 @@ function SiteHeader() {
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
-            {productLinks.map((item) => (
-              <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? "site-nav-link is-active" : "site-nav-link"}>
-                {item.label}
-              </NavLink>
-            ))}
+            <details className={`nav-dropdown${["/platform", "/methodology", "/sources", "/limitations"].includes(location.pathname) ? " is-active" : ""}`}>
+              <summary>Platform <ChevronDown size={15} aria-hidden="true" /></summary>
+              <div className="nav-dropdown__menu">
+                <Link to="/platform"><strong>Overview</strong><span>Product vision and current scope</span></Link>
+                <Link to="/methodology"><strong>Method</strong><span>How today’s search works</span></Link>
+                <Link to="/sources"><strong>Sources</strong><span>Connected source and attribution</span></Link>
+                <Link to="/limitations"><strong>Limitations</strong><span>What results can and cannot tell you</span></Link>
+              </div>
+            </details>
+            <NavLink to="/teams" className={({ isActive }) => isActive ? "site-nav-link is-active" : "site-nav-link"}>For teams</NavLink>
+            <details className={`nav-dropdown${location.pathname === "/integrations" ? " is-active" : ""}`}>
+              <summary>Developers <ChevronDown size={15} aria-hidden="true" /></summary>
+              <div className="nav-dropdown__menu nav-dropdown__menu--right">
+                <Link to="/integrations"><strong>Integrations</strong><span>API, MCP, sources, and extensions</span></Link>
+                <a href="https://github.com/hassanismailtech/TruthRx" target="_blank" rel="noreferrer"><strong>GitHub</strong><span>Open-source project repository</span></a>
+              </div>
+            </details>
+            <NavLink to="/about" className={({ isActive }) => isActive ? "site-nav-link is-active" : "site-nav-link"}>About</NavLink>
           </nav>
 
           <Link className="header-action" to="/#search">
@@ -83,7 +94,15 @@ function SiteHeader() {
         </div>
         {open && (
           <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
-            {[...productLinks, { to: "/limitations", label: "Limitations" }].map((item) => (
+            {[
+              { to: "/platform", label: "Platform" },
+              { to: "/methodology", label: "Method" },
+              { to: "/sources", label: "Sources" },
+              { to: "/teams", label: "For teams" },
+              { to: "/integrations", label: "Developers & integrations" },
+              { to: "/about", label: "About TruthRx" },
+              { to: "/limitations", label: "Limitations" },
+            ].map((item) => (
               <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? "mobile-nav-link is-active" : "mobile-nav-link"}>
                 {item.label}
               </NavLink>
@@ -105,31 +124,41 @@ function SiteFooter() {
           <Link className="brand brand--inverse" to="/">
             <BrandMark /><span>TruthRx</span>
           </Link>
-          <p>Find biomedical records related to a public health claim. Read the sources; make your own assessment.</p>
-          <p className="footer-boundary">TruthRx is a source-search prototype. It does not provide claim verdicts or medical advice.</p>
+          <p>Evidence infrastructure for public health claims. Trace the source, keep the context, and preserve the review.</p>
+          <p className="footer-boundary">Today: PubMed record search. Future source, review, API, MCP, and browser workflows remain planned or under exploration.</p>
         </div>
         <div className="footer-link-group">
-          <h2>Explore</h2>
-          <Link to="/#search">Evidence search</Link>
+          <h2>Platform</h2>
+          <Link to="/platform">Overview</Link>
+          <Link to="/#search">Current search</Link>
           <Link to="/methodology">Method</Link>
           <Link to="/sources">Sources</Link>
-          <Link to="/limitations">Limitations</Link>
         </div>
         <div className="footer-link-group">
           <h2>Trust</h2>
           {trustLinks.map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
         </div>
         <div className="footer-link-group">
-          <h2>Project</h2>
+          <h2>Workflows</h2>
+          <Link to="/teams">For teams</Link>
+          <Link to="/integrations">Integrations</Link>
           <Link to="/about">About TruthRx</Link>
           <Link to="/contact">Contact</Link>
+        </div>
+        <div className="footer-link-group">
+          <h2>Project</h2>
           <a href="https://github.com/hassanismailtech/TruthRx" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+          <Link to="/corrections">Corrections</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/accessibility">Accessibility</Link>
+          <Link to="/limitations">Limitations</Link>
         </div>
       </div>
       <div className="site-footer__bottom">
         <span>© {year} TruthRx</span>
-        <span>PubMed records are provided by the U.S. National Library of Medicine.</span>
-        <Link to="/sources">Source attribution</Link>
+        <span>PubMed is maintained by the U.S. National Library of Medicine; TruthRx is independent.</span>
+        <Link to="/sources">Attribution</Link>
       </div>
     </footer>
   );

@@ -7,7 +7,9 @@
 
 ## 1. Product summary
 
-TruthRx is exploring a way to help people and organizations review public health claims against traceable evidence. The intended product could be a team workflow, a consumer-facing page, or a combination; customer discovery must decide.
+TruthRx's long-term product thesis is evidence infrastructure for public health claims: a traceable layer that connects the original claim, source records, context, human assessments, corrections, and later updates. The intended path is to help health communicators investigate a claim, then support repeatable review and publication workflows for newsrooms, fact-checkers, NGOs, and public-health teams. APIs, MCP tools, browser and social workflows, and additional source adapters are potential delivery surfaces in that thesis; each requires product, safety, access, and customer validation before implementation.
+
+The live product is only the first vertical slice: a public claim can be searched against PubMed and the returned bibliographic records can be inspected. This source-search prototype is not the product definition or a validated buyer proposition. No market, adoption, or willingness-to-pay claim is established yet.
 
 TruthRx must distinguish evidence retrieval from judgment. It is not a diagnostic service, a substitute for a clinician, or an autonomous authority on truth.
 
@@ -23,7 +25,7 @@ People who review or respond to health claims may spend time locating earlier ch
 - Learn which user group has the clearest unmet need and a credible path to adoption.
 - Build trust through traceability, uncertainty, corrections, and human accountability.
 
-## 4. Non-goals for the first release
+## 4. Release boundary and non-goals for the current slice
 
 - Diagnosing users or providing personalized medical advice.
 - Recommending medication, dosage, or treatment.
@@ -31,8 +33,10 @@ People who review or respond to health claims may spend time locating earlier ch
 - Publishing a verdict without an accountable human reviewer.
 - Monitoring private WhatsApp messages, private social accounts, or closed groups.
 - Universal fact-checking across every topic and platform.
-- Browser or video extensions, plagiarism detection, or automated speaker authenticity.
-- A live outbreak-alert dashboard unless discovery shows it belongs to the same user job.
+- Automated truth, credibility, plagiarism, or speaker-authenticity judgments.
+- A live outbreak-alert dashboard without maintained sources, update ownership, and a defined public-health use case.
+
+These boundaries describe the current release. They do not remove APIs, MCP integrations, browser/social workflows, or multiple evidence sources from the long-term product thesis. Those surfaces must be designed as safe, testable workflows and prioritized through customer discovery rather than implied by marketing or rushed into the current prototype.
 
 ## 5. Users and jobs to validate
 
@@ -97,7 +101,7 @@ A simple landing/search page that explains a submitted public claim with visible
 **C. Community signal and response workflow**  
 A permitted way for a health organization to receive public claim reports, triage them, assign reviewers, and prepare responses.
 
-Do not combine all three until a shared user, workflow, and buyer are demonstrated.
+Do not combine all three until a shared user, workflow, and buyer are demonstrated. Preserve the larger infrastructure thesis while validating the first workflow; narrowing the first release does not mean narrowing the company's ambition.
 
 ## 10. Success measures
 
@@ -118,11 +122,24 @@ Baseline these in discovery and a pilot before setting targets:
 - If discovery selects an organizational workflow, separate the public marketing page from the reviewer workspace.
 - The visual tokens, typography, layout, and component guidance are specified in [DESIGN.md](DESIGN.md).
 
-## 12. Hosting and deployment preference
+## 12. Product evolution and integration surfaces
 
-Vercel is the preferred host. TruthRx will use a separate Vercel project connected to this repository; no project or production domain is configured yet. Confirm the final app structure, data flow, environment variables, domain, and privacy requirements before publishing a deployment.
+The following are roadmap hypotheses, not shipped features or commitments:
 
-## 13. Release gates
+1. **Evidence discovery:** connect permitted biomedical, public-health, and prior fact-check sources through replaceable adapters; expose source, date, retrieval time, context, and access limitations.
+2. **Claim records:** preserve exact public wording and its provenance, then connect evidence items and later updates without collapsing disagreement into a score.
+3. **Human review:** support accountable reviewer notes, decisions, second review, corrections, and shareable evidence packets if teams confirm that workflow.
+4. **Integration surface:** evaluate a documented API and MCP tools for source-backed evidence retrieval, followed by browser or social intake where platform terms, privacy, and user control permit.
+5. **Operations:** consider alerts, multilingual workflows, and organization-level coordination only when a specific operator, update cadence, support model, and public benefit are established.
+6. **Cross-domain question:** a domain-neutral provenance core may later support other consequential public claims, including finance, but TruthRx is health-first today. Finance requires separate source authorities, evidence standards, buyer research, safety rules, expert review, and a brand decision before it becomes a product commitment.
+
+The integration concept is not to replace general web search, crawling, or search infrastructure. TruthRx's proposed layer is the health-claim-specific provenance and review model above interchangeable retrieval providers. This differentiation is a hypothesis to validate, not a moat claim.
+
+## 13. Hosting and deployment
+
+The current application is deployed on the existing Vercel project at `https://www.truthrx.tech`, connected to this repository. Production deployment must originate from GitHub `main`; `codex/*` branches are for review and Preview only. The NCBI developer-contact environment variable remains unset pending the founder's verified domain email alias, so the endpoint returns `503 service_not_configured` until configured.
+
+## 14. Release gates
 
 **Discovery:** repeated workflow, reachable users, real examples, and an identified adoption path.
 

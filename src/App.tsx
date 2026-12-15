@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import { IntegrationsPage, PlatformPage, TeamsPage } from "./pages/PlatformPages";
 import SiteShell from "./components/SiteShell";
 import {
   AboutPage,
@@ -34,6 +35,9 @@ const App = () => (
     <Routes>
       <Route element={<SiteShell />}>
         <Route path="/" element={<Index />} />
+        <Route path="/platform" element={<PlatformPage />} />
+        <Route path="/integrations" element={<IntegrationsPage />} />
+        <Route path="/teams" element={<TeamsPage />} />
         <Route path="/methodology" element={<MethodologyPage />} />
         <Route path="/sources" element={<SourcesPage />} />
         <Route path="/limitations" element={<LimitationsPage />} />

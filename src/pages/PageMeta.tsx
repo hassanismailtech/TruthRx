@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import sitePages from "@/lib/site-pages.json";
 
 interface PageMetaProps {
   title: string;
@@ -8,8 +9,13 @@ interface PageMetaProps {
 }
 
 export function PageMeta({ title, description, path, noIndex = false }: PageMetaProps) {
+  const page = sitePages.find((item) => item.path === path);
+  const resolvedTitle = page?.title ?? title;
+  const resolvedDescription = page?.description ?? description;
+  const resolvedNoIndex = noIndex || page?.index === false;
+
   useEffect(() => {
-    document.title = title;
+    document.title = resolvedTitle;
     const setMeta = (selector: string, attribute: string, value: string) => {
       let element = document.head.querySelector<HTMLMetaElement>(selector);
       if (!element) {
@@ -21,13 +27,13 @@ export function PageMeta({ title, description, path, noIndex = false }: PageMeta
       element.setAttribute(attribute, value);
     };
     const canonicalUrl = `https://www.truthrx.tech${path}`;
-    setMeta('meta[name="description"]', "content", description);
-    setMeta('meta[property="og:title"]', "content", title);
-    setMeta('meta[property="og:description"]', "content", description);
+    setMeta('meta[name="description"]', "content", resolvedDescription);
+    setMeta('meta[property="og:title"]', "content", resolvedTitle);
+    setMeta('meta[property="og:description"]', "content", resolvedDescription);
     setMeta('meta[property="og:url"]', "content", canonicalUrl);
-    setMeta('meta[name="twitter:title"]', "content", title);
-    setMeta('meta[name="twitter:description"]', "content", description);
-    setMeta('meta[name="robots"]', "content", noIndex ? "noindex,follow" : "index,follow");
+    setMeta('meta[name="twitter:title"]', "content", resolvedTitle);
+    setMeta('meta[name="twitter:description"]', "content", resolvedDescription);
+    setMeta('meta[name="robots"]', "content", resolvedNoIndex ? "noindex,follow" : "index,follow");
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
@@ -35,7 +41,7 @@ export function PageMeta({ title, description, path, noIndex = false }: PageMeta
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-  }, [title, description, path, noIndex]);
+  }, [resolvedTitle, resolvedDescription, path, resolvedNoIndex]);
 
   return null;
 }
