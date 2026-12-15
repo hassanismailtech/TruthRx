@@ -1,11 +1,11 @@
 # TruthRx launch-slice architecture
 
-**Status:** Approved implementation scope for the first live slice; not the final platform architecture
+**Status:** Deployed launch-slice architecture; not the final TruthRx platform architecture
 **Decision date:** 2026-12-15
 
 ## Goal
 
-Deliver one real, reviewable workflow: enter a public-health claim and retrieve relevant PubMed records with traceable metadata. The system returns evidence candidates. It does not judge whether the claim is true, generate medical advice, or replace a reviewer.
+This architecture records the deployed first slice: enter a public-health claim and retrieve relevant PubMed records with traceable metadata. The system returns evidence candidates. It does not judge whether the claim is true, generate medical advice, or replace a reviewer. TruthRx's broader product thesis is a health-claim evidence layer spanning source adapters, claim provenance, human review, corrections, and eventually API/MCP and user-controlled browser or social workflows. Those platform components are not implemented by this diagram.
 
 ## Context and components
 
@@ -69,4 +69,20 @@ No database, user accounts, claim history, model provider, analytics, arbitrary-
 
 ## Full-platform decisions deferred
 
-The first slice deliberately does not settle buyer, multi-review workflow, claim graph, AI use, source licensing beyond PubMed metadata use, persistence, authentication, organization tenancy, paid plans, API access, monitoring ingestion, browser/video products, or long-term infrastructure. Resolve those through discovery and a separate architecture decision before extending this system.
+The first slice deliberately does not settle buyer, multi-review workflow, claim graph, AI use, source licensing beyond PubMed metadata use, persistence, authentication, organization tenancy, paid plans, public API/MCP contracts, monitoring ingestion, browser/video products, or long-term infrastructure. These are open platform decisions, not rejected product directions. Resolve them through discovery and a system-level architecture decision before extending this system.
+
+## Platform architecture direction (proposed; not approved for implementation)
+
+```text
+Web app | documented API | MCP tools | user-controlled browser/social intake
+                         |
+                 Claim and provenance layer
+                         |
+        Source adapters + prior-check retrieval
+                         |
+     Evidence records, dates, context, rights metadata
+                         |
+       Human review, correction, publication history
+```
+
+The hypothesis is that the durable product layer is the health-specific record of how a public claim was sourced, reviewed, corrected, and revisited—not a general-purpose crawler or search engine. This remains a differentiation hypothesis. Before implementation, validate user roles and workflow, canonical claim/evidence/review schema, public/private data boundaries, source access and licensing, model evaluation, identity and audit needs, API/MCP permissions, browser extension safety, localization, hosting, reliability, and cost. No AI provider, database, extension, or source beyond PubMed is represented as currently connected.
