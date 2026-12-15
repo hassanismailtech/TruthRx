@@ -7,7 +7,7 @@
 
 ## Current state
 
-- **Current Production:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at `58abfb0` (`feat: strengthen TruthRx evidence trail story`); deployment `dpl_8z2mMGbArxeQdn42v5FREb62exCj` is READY. The prior pre-design baseline was `38a447d`, deployment `dpl_81zVcM1vZEx6hmAPEhRwg1G6m61c`.
+- **Current Production:** the product code in `58abfb0` (`feat: strengthen TruthRx evidence trail story`) is live at [https://www.truthrx.tech](https://www.truthrx.tech). Vercel Production deploys from GitHub `main`; check Vercel for the latest deployment SHA and status. The prior pre-design baseline was `38a447d`, deployment `dpl_81zVcM1vZEx6hmAPEhRwg1G6m61c`.
 - **Active branch:** `main`, aligned to `origin/main` at the start of this tranche. Vercel Production is configured to deploy from `main`; do not switch the production branch to a `codex/*` branch.
 - **Current product contract:** public claim intake, Crossref search with Europe PMC fallback, local-only PDF text extraction, visitor-selected passage reuse, and optional AI candidate claims through Vercel AI Gateway. No verdict, saved history, or document upload.
 - **Gateway configuration:** the Vercel project has no environment variables configured. AI remains disabled until Hassan adds `AI_GATEWAY_API_KEY` in Vercel; no provider call is made in its absence. Crossref search does not need the pending domain email.
