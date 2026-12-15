@@ -40,6 +40,10 @@ Thumbs.db
 !/docs/DESIGN.md
 !/docs/TECHNICAL_PRD.md
 !/docs/WEBSITE_ARCHITECTURE.md
+!/docs/ARCHITECTURE.md
+!/docs/SECURITY_ACCESSIBILITY.md
+!/docs/TEST_PLAN.md
+!/docs/PROJECT_TRACKER.md
 
 # Founder research and working material; available locally, never committed
 /private/

@@ -1,62 +1,53 @@
 # TruthRx
 
-Frontend prototype repository for TruthRx.
+TruthRx is a source-linked public-health evidence search prototype. The current implementation sends a short public claim to NCBI PubMed through a server-side Vercel Function and displays up to six bibliographic records. Search ranking is not a truth assessment; the application does not provide medical advice.
 
-## Provenance and implementation status
+## Current implementation
 
-The current UI uses demonstration content stored in frontend code. This repository does not contain a backend, authentication, database, external source retrieval, or AI integration.
+- React 18, TypeScript, and Vite web client.
+- `POST /api/evidence` validates a same-origin JSON request and calls NCBI E-utilities.
+- Results include a PubMed ID, title, journal, publication date, up to three author names, and a direct PubMed URL.
+- No accounts, saved history, database, analytics, automated verdicts, model provider, or client-side secrets.
+- `NCBI_CONTACT_EMAIL` is read only by the server function. Until configured, the endpoint returns a service-configuration response and does not call NCBI.
+- A transient, per-function-instance IP request limit provides best-effort abuse friction. It is not a global quota.
 
-## Technology
-
-- React 18 and TypeScript
-- Vite
-- React Router
-- Tailwind CSS and Radix UI components
-- Vitest and Testing Library
-
-## Runtime architecture
+## Architecture
 
 ```text
-src/main.tsx
-  -> src/App.tsx (providers and client-side routes)
-      -> src/pages/*
-          -> src/components/* and src/components/ui/*
+src/main.tsx -> React app -> POST /api/evidence -> NCBI E-utilities -> PubMed records
 ```
 
-The `/` page keeps search results and recent searches in React component state. Its results are selected from hard-coded arrays after a simulated delay. The `/alerts` page also renders a hard-coded ticker. These values are demonstration data; the interface does not verify claims or fetch live alerts. Other current routes are `/sources`, `/about`, and `/contact`, with a not-found route for unmatched paths.
-
-## Repository layout
-
-- `src/main.tsx` — application entry point
-- `src/App.tsx` — router and shared providers
-- `src/pages/` — page components
-- `src/components/` — application components and UI primitives
-- `src/hooks/` and `src/lib/` — shared hooks and utilities
-- `docs/` — approved product, design, and engineering specifications
-- `AGENTS.md` — repository engineering instructions
+The server adapter validates and bounds the claim, uses fixed NCBI endpoints, caps upstream responses at 256 KiB, and returns a normalized response. See [the launch-slice architecture](docs/ARCHITECTURE.md), [security and accessibility requirements](docs/SECURITY_ACCESSIBILITY.md), and [verification plan](docs/TEST_PLAN.md).
 
 ## Local development
 
-Requirements: Node.js and npm.
+Use Bun, which matches the repository's Vercel package-manager detection and checked-in text lockfile.
 
 ```bash
-npm ci
+bun install --frozen-lockfile
 npm run dev
 ```
 
-Available verification commands:
+Run checks before publishing:
 
 ```bash
-npm run lint
 npm test
+npm run lint
 npm run build
 ```
 
-## Project documents
+To exercise the live PubMed provider locally, configure `NCBI_CONTACT_EMAIL` in the server environment. Do not prefix it with `VITE_` or commit real values. The provider and API tests use an injected test contact and mocked upstream responses; they make no real NCBI requests.
 
-- [Product requirements](docs/PRD.md)
-- [Design system](docs/DESIGN.md)
-- [Technical product requirements](docs/TECHNICAL_PRD.md)
-- [Website architecture and content requirements](docs/WEBSITE_ARCHITECTURE.md)
+## Repository guide
 
-The repository contains no license grant. Public repository visibility does not itself grant permission to reuse the code.
+- `api/` — Vercel server functions.
+- `src/` — browser application and tests.
+- `docs/` — public product and engineering specifications, architecture, release tracker, and verification plan.
+- `AGENTS.md` — repository-specific engineering and publication rules.
+- `private/` — local-only assumptions and research; ignored by Git.
+
+## Scope and assurance
+
+The launch slice follows the relevant OWASP ASVS Level 1 controls as a checklist and targets WCAG 2.2 AA. These are verification targets, not certification or conformance claims. The supported product boundary and open decisions are documented in [the technical PRD](docs/TECHNICAL_PRD.md) and [project tracker](docs/PROJECT_TRACKER.md).
+
+The repository has no license grant. Public visibility does not itself grant permission to reuse the code.
