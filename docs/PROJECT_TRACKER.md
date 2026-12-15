@@ -7,7 +7,7 @@
 
 ## Current state
 
-- **Production baseline before this design tranche:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at `38a447d` (PR #4 merge); deployment `dpl_81zVcM1vZEx6hmAPEhRwg1G6m61c` is READY.
+- **Current Production:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at `58abfb0` (`feat: strengthen TruthRx evidence trail story`); deployment `dpl_8z2mMGbArxeQdn42v5FREb62exCj` is READY. The prior pre-design baseline was `38a447d`, deployment `dpl_81zVcM1vZEx6hmAPEhRwg1G6m61c`.
 - **Active branch:** `main`, aligned to `origin/main` at the start of this tranche. Vercel Production is configured to deploy from `main`; do not switch the production branch to a `codex/*` branch.
 - **Current product contract:** public claim intake, Crossref search with Europe PMC fallback, local-only PDF text extraction, visitor-selected passage reuse, and optional AI candidate claims through Vercel AI Gateway. No verdict, saved history, or document upload.
 - **Gateway configuration:** the Vercel project has no environment variables configured. AI remains disabled until Hassan adds `AI_GATEWAY_API_KEY` in Vercel; no provider call is made in its absence. Crossref search does not need the pending domain email.
@@ -43,6 +43,8 @@ The hypothesized durable layer is the health-specific provenance and review mode
 - [x] Expand `DESIGN.md` with the implemented palette proportions, route navigation, product-visual rules, homepage sections, and precise Crossref/Europe PMC scope.
 - [x] Use `design-taste-frontend`, `startup-executive-team`, and `technical-product-team` guidance; independent design and positioning critiques confirmed the gap between design spec and implementation and supplied the messaging hierarchy.
 - [x] Local mobile visual review of the homepage and mobile menu; menu closes on Escape. Desktop menu and complete-page responsive review remain open.
+- [x] Review the Production homepage at desktop width and open the Platform dropdown; confirm the new copy, evidence-trail visual, route links, color chapters, and CTA are present on `truthrx.tech`.
+- [x] Push commit `58abfb0` to `main`; Vercel Production deployment for that exact Git SHA is READY and the custom-domain homepage renders the updated page.
 - [x] Keep `Available now`, `Planned`, and `Under exploration` distinct in current product and integration copy.
 - [x] Generate route-specific title, description, canonical, social, and robots metadata in each static route document at build time.
 - [ ] Review new pages at desktop, tablet, and mobile widths; keyboard and reduced-motion behavior.
