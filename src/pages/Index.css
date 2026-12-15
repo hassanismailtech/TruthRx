@@ -448,3 +448,119 @@ button, a { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* TruthRx signature: the claim travels through a visible source trail. */
+.home-hero { position: relative; width: 100%; max-width: none; min-height: 720px; padding: 6.2rem max(var(--page-gutter), calc((100vw - var(--content-max)) / 2 + var(--page-gutter))) 5.5rem; grid-template-columns: minmax(0, 0.94fr) minmax(480px, 1.06fr); gap: clamp(2.5rem, 5vw, 5.5rem); overflow: hidden; }
+.home-hero::before { position: absolute; z-index: 0; inset: 0 0 auto; height: 67%; background: radial-gradient(ellipse at 9% 4%, rgb(255 149 105 / 42%), transparent 43%), radial-gradient(ellipse at 46% 0%, rgb(205 117 226 / 25%), transparent 43%), linear-gradient(145deg, #fff7f1 0%, #fbf8ff 44%, #f3f8ff 100%); clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%); content: ""; }
+.home-hero__copy, .hero-visual { z-index: 1; }
+.home-hero__copy { max-width: 660px; }
+.hero-context { margin-bottom: 1.45rem; color: var(--color-violet-700); font-size: 1rem; }
+.hero-context__mark { border-color: var(--color-violet-700); }
+.hero-context__mark::after { background: #e56c59; }
+.home-hero h1 { max-width: 700px; font-size: clamp(4rem, 5.6vw, 5.35rem); line-height: 0.99; }
+.home-hero h1 em { color: var(--color-brand-700); font-weight: 600; }
+.hero-lead { max-width: 600px; font-size: clamp(1.15rem, 1.55vw, 1.32rem); line-height: 1.6; }
+.hero-limit { max-width: 590px; padding-left: 1rem; border-left: 3px solid #e8a27e; line-height: 1.55; }
+.hero-limit strong { color: var(--color-ink-950); }
+.hero-visual { min-height: 510px; padding: 3.3rem 0 2rem; }
+.hero-visual::before { top: 4%; right: -4%; bottom: 10%; left: 6%; border: 0; background: linear-gradient(140deg, rgb(255 236 222 / 88%), rgb(240 231 255 / 84%) 54%, rgb(224 247 243 / 91%)); clip-path: polygon(8% 0, 100% 0, 100% 83%, 0 100%, 0 13%); }
+.hero-visual::after { top: 8%; right: 0; width: 91%; height: 84%; border-color: rgb(62 81 131 / 17%); }
+.hero-visual__caption { top: 1rem; right: 1rem; left: 1.5rem; color: #4f5580; letter-spacing: 0.04em; }
+.trail-window { position: relative; width: min(100%, 565px); overflow: hidden; border: 1px solid rgb(32 49 83 / 15%); border-radius: 14px; background: rgb(255 255 255 / 96%); box-shadow: 0 28px 70px rgb(43 43 79 / 18%), 0 3px 10px rgb(43 43 79 / 8%); }
+.trail-window__top { min-height: 52px; padding: 0.8rem 1.1rem; display: flex; align-items: center; gap: 0.8rem; border-bottom: 1px solid #e7eaf0; background: #fff; color: #59667a; font-size: 0.8125rem; font-weight: 650; }
+.window-dots { display: flex; gap: 5px; }
+.window-dots i { width: 8px; height: 8px; border-radius: 50%; background: #f1a27f; }
+.window-dots i:nth-child(2) { background: #d4a2df; }
+.window-dots i:nth-child(3) { background: #89c7b4; }
+.window-status { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; color: #59667a; font-size: 0.8125rem; font-weight: 500; }
+.window-status i { width: 7px; height: 7px; border-radius: 50%; background: #188779; }
+.trail-claim { margin: 1.1rem 1.1rem 0; padding: 1rem 1.1rem; border: 1px solid #e4def2; border-left: 3px solid #8a6bc8; border-radius: 8px; background: #faf8ff; }
+.trail-kicker { color: #76629f; font-size: 0.8125rem; font-weight: 750; letter-spacing: 0.055em; }
+.trail-claim p { margin: 0.45rem 0 0.65rem; color: #202b3c; font-family: var(--font-display); font-size: 1.18rem; line-height: 1.4; }
+.trail-source { color: #657185; font-size: 0.8125rem; }
+.trail-route { height: 38px; margin: 0 2rem; display: flex; align-items: center; justify-content: space-around; }
+.trail-route i { width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: #2372cc; box-shadow: 0 0 0 1px #2372cc; }
+.trail-route i:nth-of-type(2) { background: #12847e; box-shadow: 0 0 0 1px #12847e; }
+.trail-route i:nth-of-type(3) { background: #936ac1; box-shadow: 0 0 0 1px #936ac1; }
+.trail-route span { width: 32%; height: 1px; background: linear-gradient(90deg, #2372cc, #79b2ca, #936ac1); }
+.trail-records { margin: 0 1.1rem; display: grid; gap: 0.55rem; }
+.trail-record { min-height: 66px; padding: 0.65rem 0.8rem; display: flex; align-items: center; gap: 0.75rem; border: 1px solid #e3e8ef; border-radius: 8px; background: #fff; }
+.trail-record--europe { background: #f1faf8; border-color: #d6ebe7; }
+.trail-record--review { background: #faf7fd; border-color: #e8e0f2; }
+.trail-record__icon { width: 35px; height: 35px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 8px; background: #edf4ff; color: #2769b9; }
+.trail-record--europe .trail-record__icon { background: #def3ed; color: #087d76; }
+.trail-record--review .trail-record__icon { background: #eee5f6; color: #7554a2; }
+.trail-record > span:nth-child(2) { display: grid; gap: 0.15rem; }
+.trail-record strong { color: #202b3c; font-size: 0.9375rem; }
+.trail-record small { color: #637084; font-size: 0.8125rem; }
+.trail-record__tag { margin-left: auto; color: #4d6274; font-size: 0.8125rem; font-weight: 650; white-space: nowrap; }
+.trail-window__footer { min-height: 44px; margin-top: 0.85rem; padding: 0 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; border-top: 1px solid #e7eaf0; color: #687486; font-size: 0.8125rem; }
+.visual-side-note { right: 0; left: 0.7rem; bottom: -0.25rem; }
+.home-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 max(var(--page-gutter), calc((100vw - var(--content-max)) / 2 + var(--page-gutter))); background: #102a45; }
+.home-band > div { width: auto; min-height: 112px; padding: 1.45rem 1.15rem; border-right: 1px solid #35526b; border-bottom: 0; }
+.home-band > div:first-child { padding-left: 0; }
+.home-band strong { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; }
+.home-band span:last-child { font-size: 0.9375rem; }
+.stakes-section { width: min(100%, var(--content-max)); margin: 0 auto; padding: 6.5rem var(--page-gutter); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.75fr); gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+.stakes-section__lead h2 { max-width: 720px; margin: 0; color: var(--color-brand-950); font-size: clamp(2.8rem, 4.7vw, 4.2rem); line-height: 1.04; letter-spacing: -0.045em; }
+.stakes-section__lead h2 em { color: #a4557e; font-weight: 600; }
+.stakes-section__lead > p:not(.eyebrow-line) { max-width: 620px; margin: 1.2rem 0 0; color: var(--color-ink-800); font-size: 1.0625rem; line-height: 1.7; }
+.stakes-note { padding: 1.8rem; display: grid; grid-template-columns: 48px 1fr; gap: 1rem; border: 1px solid #ead7e5; border-radius: 12px; background: linear-gradient(145deg, #fff8f2, #fff 48%, #f6f2fb); box-shadow: 0 18px 45px rgb(76 49 77 / 9%); }
+.stakes-note__mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px 12px 12px 3px; background: #d96860; color: white; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.stakes-note__label { margin: 0 0 0.65rem; color: #a44d5c; font-size: 0.8125rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.045em; }
+.stakes-note h3 { margin: 0; color: #263047; font-family: var(--font-display); font-size: 2rem; line-height: 1.12; }
+.stakes-note div > p:not(.stakes-note__label) { margin: 0.8rem 0 0; color: #596578; font-size: 0.9375rem; line-height: 1.65; }
+.roadmap-section { padding: 6rem max(var(--page-gutter), calc((100vw - var(--content-max)) / 2 + var(--page-gutter))) 6.5rem; background: linear-gradient(120deg, #0e2739 0%, #122b49 52%, #182742 100%); color: #f8f8ff; }
+.roadmap-section__heading { max-width: 720px; margin-bottom: 2.5rem; }
+.roadmap-section .eyebrow-line { color: #9fd8cb; }
+.roadmap-section__heading h2 { margin: 0; color: white; font-size: clamp(2.6rem, 4vw, 3.7rem); line-height: 1.08; }
+.roadmap-section__heading > p:last-child { max-width: 620px; margin: 1rem 0 0; color: #c3d3e1; font-size: 1.0625rem; line-height: 1.6; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.roadmap-card { min-height: 315px; padding: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid #38516b; border-top: 3px solid #58a8dd; border-radius: 9px; background: rgb(255 255 255 / 4%); }
+.roadmap-card--planned { border-top-color: #b28bd4; background: linear-gradient(155deg, rgb(139 112 178 / 12%), rgb(255 255 255 / 3%) 55%); }
+.roadmap-card--explore { border-top-color: #e0a06b; background: linear-gradient(155deg, rgb(216 146 94 / 12%), rgb(255 255 255 / 3%) 55%); }
+.roadmap-card__state { padding: 0.35rem 0.55rem; border: 1px solid #4d6b83; border-radius: 999px; color: #d8e7f5; font-size: 0.75rem; font-weight: 650; }
+.roadmap-card--planned .roadmap-card__state { border-color: #775e96; color: #e4d4f5; }
+.roadmap-card--explore .roadmap-card__state { border-color: #8e694e; color: #f3d7be; }
+.roadmap-card__step { margin-top: 1.7rem; color: #9fb7ca; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.035em; }
+.roadmap-card h3 { margin: 0.55rem 0 0; color: white; font-family: var(--font-display); font-size: 1.65rem; line-height: 1.15; }
+.roadmap-card p { margin: 0.7rem 0 1.2rem; color: #c2cfdd; font-size: 0.9375rem; line-height: 1.6; }
+.roadmap-card .text-link { min-height: 40px; margin-top: auto; color: #bfe4ff; font-size: 0.9375rem; }
+.roadmap-card .text-link:hover { color: #fff; }
+.source-feature__main { padding: 1rem; border: 1px solid #dfe8ea; border-radius: 12px; background: linear-gradient(115deg, #f1faf8, #fff 48%, #f5f1fb); }
+.source-tile { border-color: #d9e2ed; background: #fff; box-shadow: var(--shadow-card); }
+.closing-cta { border: 1px solid #d7dfea; border-radius: 12px; background: linear-gradient(115deg, #fff4eb, #f8f3fc 52%, #eef8f6); box-shadow: 0 18px 45px rgb(30 46 75 / 9%); }
+
+@media (max-width: 980px) {
+  .home-hero { min-height: initial; grid-template-columns: 1fr; padding-top: 4.8rem; }
+  .home-hero__copy { max-width: 780px; }
+  .hero-visual { width: 100%; max-width: 720px; min-height: 500px; }
+  .home-band { grid-template-columns: 1fr; }
+  .home-band > div, .home-band > div:first-child { padding-left: 0; border-right: 0; border-bottom: 1px solid #35526b; }
+  .home-band > div:last-child { border-bottom: 0; }
+  .stakes-section { grid-template-columns: 1fr; gap: 2rem; }
+  .stakes-note { max-width: 700px; }
+  .roadmap-grid { grid-template-columns: 1fr; }
+  .roadmap-card { min-height: 260px; }
+}
+@media (max-width: 600px) {
+  .home-hero { padding-top: 3.3rem; padding-bottom: 3.5rem; }
+  .home-hero::before { height: 61%; }
+  .home-hero h1 { max-width: 620px; font-size: clamp(3rem, 12vw, 4rem); }
+  .hero-visual { min-height: 420px; padding-top: 3rem; }
+  .trail-window { border-radius: 10px; }
+  .trail-window__top { padding: 0.7rem; font-size: 0.8125rem; }
+  .trail-claim { margin-right: 0.7rem; margin-left: 0.7rem; padding: 0.8rem; }
+  .trail-claim p { font-size: 1rem; }
+  .trail-records { margin-right: 0.7rem; margin-left: 0.7rem; }
+  .trail-record { min-height: 60px; gap: 0.55rem; padding: 0.55rem; }
+  .trail-record__tag { font-size: 0.8125rem; }
+  .trail-record small { font-size: 0.8125rem; }
+  .trail-window__footer { padding: 0 0.7rem; font-size: 0.8125rem; }
+  .visual-side-note { font-size: 0.75rem; }
+  .stakes-section { padding-top: 4rem; padding-bottom: 4rem; }
+  .stakes-section__lead h2 { font-size: clamp(2.5rem, 10vw, 3.25rem); }
+  .stakes-note { grid-template-columns: 1fr; padding: 1.3rem; }
+  .roadmap-section { padding-top: 4rem; padding-bottom: 4rem; }
+  .roadmap-card { min-height: initial; }
+}

@@ -3,12 +3,12 @@
 **Updated:** 2026-12-15
 **Sponsor:** Hassan Ismail (`@hassanismailtech`)
 **Active goal:** Build a credible live first slice of a much larger health-claim evidence infrastructure product, while validating its users, workflow, economics, and safety model.
-**Execution:** Reviewable commits on `codex/*` branches; publish Preview for inspection; merge into GitHub `main`; Vercel Production must deploy from `main` only.
+**Execution:** GitHub `main` is the Vercel Production source of truth. Keep commits reviewable; Preview can be used for visual checks, but Production releases must come from `main`.
 
 ## Current state
 
-- **Production baseline:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at `38a447d` (PR #4 merge); deployment `dpl_81zVcM1vZEx6hmAPEhRwg1G6m61c` is READY.
-- **Active branch:** `codex/release-verification-handoff`, based on `origin/main`, for this tracker update. The previously stale local `main` commit `6139a22` is preserved in local branch `codex/archive-pre-release-main-6139a22`; local `main` now matches `origin/main` at `38a447d`.
+- **Production baseline before this design tranche:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at `38a447d` (PR #4 merge); deployment `dpl_81zVcM1vZEx6hmAPEhRwg1G6m61c` is READY.
+- **Active branch:** `main`, aligned to `origin/main` at the start of this tranche. Vercel Production is configured to deploy from `main`; do not switch the production branch to a `codex/*` branch.
 - **Current product contract:** public claim intake, Crossref search with Europe PMC fallback, local-only PDF text extraction, visitor-selected passage reuse, and optional AI candidate claims through Vercel AI Gateway. No verdict, saved history, or document upload.
 - **Gateway configuration:** the Vercel project has no environment variables configured. AI remains disabled until Hassan adds `AI_GATEWAY_API_KEY` in Vercel; no provider call is made in its absence. Crossref search does not need the pending domain email.
 - **Private research:** strategy, market, finance, interview, and screenshot notes remain in ignored `private/`; the skill playbooks remain in the local skills directory and are not copied into Git.
@@ -39,7 +39,10 @@ The hypothesized durable layer is the health-specific provenance and review mode
 
 - [x] Update the current product contract and public pages to scholarly metadata search, local PDF intake, and optional Gateway claim suggestions; retain the wider platform thesis.
 - [x] Ship the current multi-page story, shared site structure, and platform/integrations/team routes.
-- [ ] Continue the requested visual and marketing overhaul after the functional preview review; current design is a functional tranche, not the final brand expression.
+- [x] Apply the first visual and copy tranche: more intentional warm/cool color chapters; larger human-centered headline; a TruthRx-specific claim-to-source product illustration; fuller Solutions/Resources navigation; and explicit Find/Review/Connect capability states.
+- [x] Expand `DESIGN.md` with the implemented palette proportions, route navigation, product-visual rules, homepage sections, and precise Crossref/Europe PMC scope.
+- [x] Use `design-taste-frontend`, `startup-executive-team`, and `technical-product-team` guidance; independent design and positioning critiques confirmed the gap between design spec and implementation and supplied the messaging hierarchy.
+- [x] Local mobile visual review of the homepage and mobile menu; menu closes on Escape. Desktop menu and complete-page responsive review remain open.
 - [x] Keep `Available now`, `Planned`, and `Under exploration` distinct in current product and integration copy.
 - [x] Generate route-specific title, description, canonical, social, and robots metadata in each static route document at build time.
 - [ ] Review new pages at desktop, tablet, and mobile widths; keyboard and reduced-motion behavior.
@@ -78,9 +81,9 @@ Primary-source context in the private brief: [WHO Africa Infodemic Response Alli
 
 1. Read this tracker, then `docs/PRD.md`, `docs/TECHNICAL_PRD.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/WEBSITE_ARCHITECTURE.md`, and `docs/SECURITY_ACCESSIBILITY.md`.
 2. Check `git status`, branch, `origin/main`, GitHub PRs, Vercel Production branch/deployment, and current domain behavior before changing anything.
-3. Continue on `codex/truthrx-functional-claim-workflow` until this release is merged. Base new work on fetched `origin/main`; do not use the legacy local `main` ref.
-4. Work in reviewable commits. Before pushing, inspect staged paths and verify `private/` is not staged. Open a PR against `main`; only merge after preview and required checks pass.
-5. After merge, verify Production source SHA and live custom-domain route behavior, then update this tracker.
+3. Start from the latest `origin/main`. Keep Vercel Production pointed at `main`; do not deploy a feature branch as Production.
+4. Work in reviewable commits. Before pushing, inspect staged paths and verify `private/` and `.taste-skill/` are not staged. Use a Preview to inspect larger changes, then merge to or commit on `main` according to the sponsor's current release direction.
+5. After the `main` update, verify Production source SHA and live custom-domain route behavior, then update this tracker.
 
 ## Verification commands
 

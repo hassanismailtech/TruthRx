@@ -1,11 +1,11 @@
 # TruthRx design system
 
 **Status:** Implementation specification
-**Version:** 1.0
+**Version:** 1.1
 **Updated:** 2026-12-15
 **Applies to:** Public TruthRx website and evidence-search experience
 
-This specification defines TruthRx's own visual language, shared components, page templates, content patterns, and accessibility behavior. It keeps the clear blue editorial character of the original prototype while making the site feel like a credible, technically capable product. It does not describe future functions as if they already exist.
+This specification defines TruthRx's own visual language, shared components, page templates, content patterns, and accessibility behavior. It retains the original prototype's search-first clarity while using richer, deliberate color, more generous editorial type, a visible evidence trail, and a navigation system with the depth of a real product company. Stripe and Devin are references for composition, product proof, page rhythm, and hierarchy only. TruthRx must not copy their visual assets, language, or brand signatures. Future functions must never be described as if they already exist.
 
 ## 1. Design thesis
 
@@ -15,16 +15,16 @@ TruthRx's product thesis is evidence infrastructure: preserve a public claim's w
 
 ### Visual idea
 
-The signature device is a claim-to-source trail: one marked claim connects through visible nodes to sources, human review, and a durable history. Draw that path with TruthRx's open citation-frame mark, circular source nodes, and a continuous route line. It should read as evidence and provenance, never as a medical seal or a truth score. Use the visual density and strong product storytelling of modern infrastructure brands as inspiration, while keeping TruthRx's own name, diagram language, copy, and system.
+The signature device is a claim-to-source trail: exact public wording connects to records that a person can open, then to human review and a correction history as proposed future layers. Show that chain with TruthRx's open citation-frame mark, restrained source nodes, and continuous route line. It should read as provenance, never as a medical seal or truth score. The current hero may render a clearly staged representation of the available search workflow, but must not show fabricated publication records, result counts, endorsements, or assessments.
 
-Keep the original blue editorial voice, but give it more scale and energy: a large, confident headline; saturated cobalt product fields; deep navy technical chapters; pale blue and mint reading surfaces; and a restrained violet or coral accent to distinguish proposed system layers. A grid-aligned hero can pair a real product surface or an honestly labeled system diagram with generous, readable copy. Alternate white, pale color, and dark chapters so the long page has contrast and momentum. Use layered cards, visible borders, and soft elevation to organize real information. Motion is limited to small trail-node drift, hover lift, and menu transitions; the site remains fully readable and navigable without motion.
+Color has jobs and proportions. Use warm coral and apricot to open the human stakes, orchid/lilac for ideas under design, cobalt for actions and links, teal/mint for source handling, and deep blue-green/navy for technical chapters. Keep paper and ink as the reading ground. The hero may use a confident, soft multicolor wash that leads into the product surface, but text stays on solid or high-contrast surfaces. Alternate paper, warm pale fields, mint, lilac, and a deep technical chapter so the long page has contrast and momentum. Use layered cards only to express real information hierarchy; one visible product surface may use a soft directional shadow. Motion is limited to small trail-node movement, restrained hover lift, and menu transitions; the site remains fully readable and navigable without motion.
 
 ### What the site should communicate
 
 1. TruthRx is building a traceable evidence layer for public-health claims.
-2. The live product surface is a Europe PMC literature search, local text-PDF extraction, and optional AI claim suggestions from explicitly selected text.
+2. The live product surface is Crossref metadata search with Europe PMC fallback, local text-PDF extraction, and optional AI claim suggestions from explicitly selected text when Gateway is configured.
 3. Evidence retrieval is distinct from human assessment; no verdict, study-quality grade, consensus score, or medical advice is produced.
-4. APIs, MCP tools, team review, correction history, browser/social intake, and finance or other domains are planned or exploratory—not shipped integrations or validated demand.
+4. APIs, MCP tools, team review, correction history, browser/social intake, and finance or other domains are planned or exploratory, not shipped integrations or validated demand.
 
 ## 2. Brand principles
 
@@ -96,7 +96,7 @@ Color values are source tokens. Components should consume semantic tokens below 
 - Blue means brand or interaction, not “verified.” Teal is a small provenance accent only.
 - Evidence states are written in words and explained in context. Do not encode a claim's truth value by color.
 - Do not use bright red alert strips, blinking dots, or “breaking” badges without a real, sourced, current alert service.
-- Use restrained, low-contrast gradients only on large hero/chapter fields; they must not reduce text contrast or mimic another brand's artwork. Do not use glow or glass effects.
+- Use restrained but visibly intentional multicolor gradients only on large hero/chapter fields; they must not reduce text contrast or mimic another brand's artwork. No glass effects, neon aura, or decorative gradient on every card.
 - Use elevation tokens only to separate a real product surface, active menu, or highlighted card from its surrounding field. No colored shadow halos; keep shadows soft, directional, and consistent.
 - Text, icons, controls, and focus states must meet WCAG 2.2 AA contrast requirements; verify combinations rather than inferring from palette names.
 
@@ -166,8 +166,8 @@ Use content-led breakpoints where the layout breaks. Avoid device-specific assum
 ## 8. Imagery and product illustration
 
 - Primary visual asset is the actual, interactive search form and its result states.
-- Use authored SVG/CSS diagrams for the workflow: claim → PubMed query → bibliographic record → human review. This is a process map, not a model pipeline or a truth engine.
-- Use actual PubMed data only after a functioning provider request. Never hardcode a record into a “live” result panel. A static example must be explicitly labeled as an example and link to a real source.
+- Use authored SVG/CSS diagrams for the workflow: public wording → Crossref search with Europe PMC fallback → linked bibliographic records → human review. This is a process map, not a model pipeline or a truth engine.
+- Never hardcode a record into a “live” result panel. A static example must be explicitly labeled as an example and link to a real source.
 - Do not use generic clinician/patient stock photography, fake dashboards, invented organization logos, or decorative medical icons.
 - Use the founder's Nigeria Health Watchers cohort image only in an About/founder context, with source credit and alt text, after verifying image reuse permission. Identify the founder as an individual student ambassador; do not imply the organization endorses, funds, or partners with TruthRx.
 - Store unpublished screenshots and reference captures in ignored `private/design-references/`; do not include them in app bundles, public docs, or Git commits.
@@ -193,7 +193,7 @@ Do not show an announcement strip unless TruthRx has a dated, sourced, current m
 
 - Sticky only after usability review; default is a static header, 72px desktop / 64px mobile, white surface, 1px bottom border.
 - Left: citation-frame mark and TruthRx wordmark linking to `/`.
-- Desktop primary links: `Method`, `Sources`, `About`. `Limitations` is a prominent utility link or lives in the footer; it must remain easy to find.
+- Desktop navigation uses caret menus for `Platform`, `Solutions`, `Developers`, and `Resources`, with `About` as a direct link and `Search a claim` as the persistent primary action. Menus expose only existing pages. The Solutions page describes candidate workflows, not customers; Developers describes planned direction, not a live public API or MCP. Resources includes Method, Sources, Limitations, and Corrections.
 - Primary action: `Search a claim`, anchored to `/#search` from any route.
 - Mobile: wordmark and a labeled menu button. The menu opens a focus-managed panel; Escape closes it; focus returns to the menu button. All routes remain reachable without hover.
 - Current route uses `aria-current="page"` and a clear visual state. Links remain links; buttons perform actions.
@@ -226,7 +226,7 @@ Buttons use 14–16px horizontal padding, semibold DM Sans, 6px radius, and clea
 
 - Panel heading tells users what they can search; field label is always visible.
 - Text field is a single claim textarea with a 280-character limit, visible character count, and a clear instruction not to enter patient/personal health information.
-- Primary action reads `Search PubMed`. During loading it reads `Searching PubMed…` and is disabled. A keyboard user can submit with Ctrl/Command+Enter only if the hint is visible; Enter alone creates a new line.
+- Primary action reads `Search evidence`. During loading it reads `Searching literature…` and is disabled. A keyboard user can submit with Ctrl/Command+Enter only if the hint is visible; Enter alone creates a new line.
 - Example prompts are buttons that insert and submit only when selected, and are labeled as examples. Keep them to three or fewer and use non-personal public-health topics.
 - Explain that search matches are bibliographic results and do not assess a claim. This explanation sits adjacent to the input, not only in a legal footer.
 - API unconfigured/error state is honest and actionable: state that search is temporarily unavailable, explain no assessment occurred, and retain the entered query for retry.
@@ -267,13 +267,14 @@ Shared grid, color, type, and navigation stay consistent; section order and page
 
 ### Home `/`
 
-1. Header with clear `Method`, `Sources`, `About`, and `Search a claim` action.
-2. Hero: left-aligned editorial headline on the 42% axis; one concise product explanation; a right/under hero live search panel. On mobile, headline and description precede the panel.
-3. Prominent “What you get” product strip: literature record, date, journal, and outbound source link—shown as interface anatomy, not fabricated records.
-4. Evidence path diagram: claim entered → PubMed query → linked records → visitor reviews originals.
-5. Detailed explanation of current scope and the difference between discovery and assessment.
-6. Clearly visible limitations and privacy note.
-7. Footer with full navigation and attribution.
+1. Full company navigation with caret menus for Platform, Solutions, Developers, Resources; About; and a persistent `Search a claim` action.
+2. Hero: a human statement about claims losing source context, a right-side visual of TruthRx's current evidence trail, and a direct search CTA. Use a warm-to-lilac field to lead into the product surface. The visual must not show fabricated records, counts, or verdicts. On mobile, headline, explanation, and CTA precede the visual.
+3. Prominent product strip: Crossref search, Europe PMC fallback, local PDF text extraction, and selected-passage AI suggestions only when configured. State that source records are search matches, not claim assessments.
+4. Stakes section: explain how exact wording and original context can separate as a claim circulates. Do not present a customer anecdote, impact statistic, or unverified research claim.
+5. Staged platform direction: `Find` (available now), `Review` (planned), and `Connect` (under exploration). State is expressed in words and never by color alone.
+6. Evidence path diagram: public claim entered → bounded Crossref search with Europe PMC fallback → linked source records → visitor reviews originals.
+7. Detailed explanation of current scope and the difference between discovery and assessment, plus visible limitations and privacy notes.
+8. Footer with full navigation and source attribution.
 
 ### Method `/methodology`
 
@@ -281,7 +282,7 @@ Explain only today's retrieval process: text validation, bounded Crossref search
 
 ### Sources `/sources`
 
-Show Europe PMC/EMBL-EBI as the current connected literature service, describe what its bibliographic records contain and what they do not establish, and link to the source. Any other organizations or databases appear only in a separate `Not connected in this prototype` section if useful; never present them as active integrations or partners. Include attribution and retrieval limitations.
+Show Crossref and Europe PMC/EMBL-EBI as current connected literature search services, describe what their bibliographic records contain and what they do not establish, and link to their documentation. Any other organizations or databases appear only in a separate `Not connected in this prototype` section if useful; never present them as active integrations or partners. Include attribution and retrieval limitations.
 
 ### Limitations `/limitations`
 

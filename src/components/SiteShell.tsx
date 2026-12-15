@@ -65,12 +65,27 @@ function SiteHeader() {
                 <Link to="/limitations"><strong>Limitations</strong><span>What results can and cannot tell you</span></Link>
               </div>
             </details>
-            <NavLink to="/teams" className={({ isActive }) => isActive ? "site-nav-link is-active" : "site-nav-link"}>For teams</NavLink>
+            <details className={`nav-dropdown${location.pathname === "/teams" ? " is-active" : ""}`}>
+              <summary>Solutions <ChevronDown size={15} aria-hidden="true" /></summary>
+              <div className="nav-dropdown__menu">
+                <Link to="/teams"><strong>For health teams</strong><span>Candidate workflows we are learning about</span></Link>
+                <Link to="/contact"><strong>Talk through a workflow</strong><span>Share how your team follows a public claim</span></Link>
+              </div>
+            </details>
             <details className={`nav-dropdown${location.pathname === "/integrations" ? " is-active" : ""}`}>
               <summary>Developers <ChevronDown size={15} aria-hidden="true" /></summary>
               <div className="nav-dropdown__menu nav-dropdown__menu--right">
                 <Link to="/integrations"><strong>Integrations</strong><span>API, MCP, sources, and extensions</span></Link>
                 <a href="https://github.com/hassanismailtech/TruthRx" target="_blank" rel="noreferrer"><strong>GitHub</strong><span>Open-source project repository</span></a>
+              </div>
+            </details>
+            <details className={`nav-dropdown${["/methodology", "/sources", "/limitations", "/corrections"].includes(location.pathname) ? " is-active" : ""}`}>
+              <summary>Resources <ChevronDown size={15} aria-hidden="true" /></summary>
+              <div className="nav-dropdown__menu nav-dropdown__menu--right">
+                <Link to="/methodology"><strong>Method</strong><span>How the current search works</span></Link>
+                <Link to="/sources"><strong>Sources</strong><span>Connected indexes and attribution</span></Link>
+                <Link to="/limitations"><strong>Limitations</strong><span>What results can and cannot tell you</span></Link>
+                <Link to="/corrections"><strong>Corrections</strong><span>How to flag an issue with this site</span></Link>
               </div>
             </details>
             <NavLink to="/about" className={({ isActive }) => isActive ? "site-nav-link is-active" : "site-nav-link"}>About</NavLink>
@@ -98,8 +113,9 @@ function SiteHeader() {
               { to: "/platform", label: "Platform" },
               { to: "/methodology", label: "Method" },
               { to: "/sources", label: "Sources" },
-              { to: "/teams", label: "For teams" },
+              { to: "/teams", label: "Solutions for teams" },
               { to: "/integrations", label: "Developers & integrations" },
+              { to: "/contact", label: "Share a workflow" },
               { to: "/about", label: "About TruthRx" },
               { to: "/limitations", label: "Limitations" },
             ].map((item) => (
