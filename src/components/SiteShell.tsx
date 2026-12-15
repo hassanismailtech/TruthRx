@@ -125,7 +125,7 @@ function SiteFooter() {
             <BrandMark /><span>TruthRx</span>
           </Link>
           <p>Evidence infrastructure for public health claims. Trace the source, keep the context, and preserve the review.</p>
-          <p className="footer-boundary">Today: Europe PMC search, local PDF text extraction, and optional AI claim suggestions. Future API, MCP, and browser workflows remain planned or under exploration.</p>
+          <p className="footer-boundary">Today: Crossref search with Europe PMC fallback, local PDF text extraction, and optional AI claim suggestions. Future API, MCP, and browser workflows remain planned or under exploration.</p>
         </div>
         <div className="footer-link-group">
           <h2>Platform</h2>

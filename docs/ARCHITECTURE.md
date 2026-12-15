@@ -12,7 +12,8 @@ This release turns public health claims and passages in a user-provided local PD
 ```text
 React / Vite browser
   ├── Public claim text ──POST /api/evidence──> Vercel Node Function
-  │                                              └── fixed Europe PMC REST API
+  │                                              ├── fixed Crossref REST API
+  │                                              └── Europe PMC fallback
   │                                                    └── bounded metadata + source links
   ├── PDF bytes ──> PDF.js in browser ──> selectable text kept in browser
   │                                      ├── visitor selects exact claim ─> /api/evidence
@@ -37,7 +38,7 @@ No database, accounts, saved claim history, browser URL fetch, social crawler, s
 
 - Validate same-origin POST, JSON content type, body limit, and claim length.
 - Apply a best-effort per-instance rate limit; do not treat it as global abuse protection.
-- Query only `https://www.ebi.ac.uk/europepmc/webservices/rest/search` with URL-encoded query and a bounded page size.
+- Query only the fixed Crossref works endpoint; use the Europe PMC REST search endpoint if Crossref is unavailable. Both calls use URL-encoded queries and bounded page sizes.
 - Normalize up to eight metadata records. Build URLs only from validated PMID, PMCID, or DOI identifiers; never trust arbitrary URLs from the response.
 - Use a fixed timeout and response-size bound, omit persistent storage, avoid logging request content, and return no-store responses.
 - Do not include abstracts or full text. Rights and access conditions differ by record.
@@ -52,21 +53,21 @@ No database, accounts, saved claim history, browser URL fetch, social crawler, s
 
 ## Data flow and persistence
 
-Claim and excerpt text exist transiently in the browser and serverless request memory. Search sends claim text through TruthRx to Europe PMC. AI sends only explicitly selected excerpt text through TruthRx to Vercel AI Gateway when the feature is configured. PDF bytes and extracted text are not uploaded; visitor state is not saved across sessions. Vercel and upstream provider operational processing is governed by those services' policies. Do not claim that no third-party processing or logging occurs.
+Claim and excerpt text exist transiently in the browser and serverless request memory. Search sends claim text through TruthRx to Crossref; if unavailable, it tries Europe PMC. AI sends only explicitly selected excerpt text through TruthRx to Vercel AI Gateway when the feature is configured. PDF bytes and extracted text are not uploaded; visitor state is not saved across sessions. Vercel and upstream provider operational processing is governed by those services' policies. Do not claim that no third-party processing or logging occurs.
 
 The current metadata result record is intentionally small: provider ID, title, journal/source name, date, authors, canonical URL, and optional DOI/PMID/PMCID. It has no evidence relation, study-quality rating, review state, or truth label.
 
 ## Failure behavior
 
 - Invalid input returns a field-appropriate 4xx response.
-- Europe PMC timeout, malformed response, or upstream failure returns a generic unavailable response; no mock data is substituted.
+- If Crossref fails, Europe PMC is tried. If both sources fail, the API returns a generic unavailable response; no mock data is substituted.
 - No results means only that this source returned no matching bibliographic records.
 - Missing Gateway credentials returns 503 without contacting an AI provider. Provider errors never fall back to invented claims.
 - Invalid, oversized, encrypted, too-long, or image-only PDFs receive a user-readable local error; no file is sent as a fallback.
 
 ## Deployment
 
-The public site and API run in the existing Vercel project. Production must deploy from GitHub `main`. `AI_GATEWAY_API_KEY` and optional `TRUTHRX_AI_MODEL` are server-side Vercel environment variables; never use `VITE_` names for credentials. Europe PMC search does not require `NCBI_CONTACT_EMAIL`.
+The public site and API run in the existing Vercel project. Production must deploy from GitHub `main`. `AI_GATEWAY_API_KEY` and optional `TRUTHRX_AI_MODEL` are server-side Vercel environment variables; never use `VITE_` names for credentials. Current metadata lookup requires neither an AI key nor the pending domain email.
 
 ## Full-platform architecture direction
 

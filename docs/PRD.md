@@ -9,7 +9,7 @@
 
 TruthRx's long-term product thesis is evidence infrastructure for public health claims: a traceable layer that connects the original claim, source records, context, human assessments, corrections, and later updates. The intended path is to help health communicators investigate a claim, then support repeatable review and publication workflows for newsrooms, fact-checkers, NGOs, and public-health teams. APIs, MCP tools, browser and social workflows, and additional source adapters are potential delivery surfaces in that thesis; each requires product, safety, access, and customer validation before implementation.
 
-The current implementation slice lets a visitor search Europe PMC for a public health claim, extract selectable text from a bounded PDF locally, and optionally request candidate claims from a selected passage through Vercel AI Gateway once configured. This slice is not the product definition or a validated buyer proposition. No market, adoption, or willingness-to-pay claim is established yet.
+The current implementation slice lets a visitor search Crossref metadata (with Europe PMC fallback) for a public health claim, extract selectable text from a bounded PDF locally, and optionally request candidate claims from a selected passage through Vercel AI Gateway once configured. This slice is not the product definition or a validated buyer proposition. No market, adoption, or willingness-to-pay claim is established yet.
 
 TruthRx must distinguish evidence retrieval from judgment. It is not a diagnostic service, a substitute for a clinician, or an autonomous authority on truth.
 
@@ -27,7 +27,7 @@ People who review or respond to health claims may spend time locating earlier ch
 
 ## 4. Current slice and release boundaries
 
-The current slice includes public claim search, bounded Europe PMC literature retrieval, local PDF text extraction, visitor-selected passage reuse, and optional AI-generated candidate claims. It deliberately excludes truth verdicts, saved history, private social intake, remote URL fetching, and automated medical conclusions. Product and buyer discovery remains open.
+The current slice includes public claim search, bounded Crossref search with Europe PMC fallback, local PDF text extraction, visitor-selected passage reuse, and optional AI-generated candidate claims. It deliberately excludes truth verdicts, saved history, private social intake, remote URL fetching, and automated medical conclusions. Product and buyer discovery remains open.
 
 
 

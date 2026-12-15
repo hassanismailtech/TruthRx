@@ -7,7 +7,7 @@
 ## Request and source security
 
 - Validate method, same-origin, content type, request-body size, JSON schema, and claim/excerpt lengths on the server.
-- Construct requests only to fixed Europe PMC and Vercel AI Gateway hosts. Do not fetch visitor-provided URLs or accept remote document URLs.
+- Construct requests only to the fixed Crossref, Europe PMC, and Vercel AI Gateway hosts. Do not fetch visitor-provided URLs or accept remote document URLs.
 - Bound timeouts and response sizes. Normalize and allowlist output fields; construct source URLs from validated identifiers.
 - Escape by rendering provider/model content as text. Do not render untrusted HTML.
 - Keep API credentials server-side. `AI_GATEWAY_API_KEY` and optional `TRUTHRX_AI_MODEL` must never use `VITE_` names or appear in browser bundles, Git, logs, or error messages.
@@ -26,7 +26,7 @@
 
 ## Privacy and health safety
 
-- Tell visitors that claim searches are sent through TruthRx to Europe PMC.
+- Tell visitors that claim searches are sent through TruthRx to Crossref and may also be sent to Europe PMC as a fallback.
 - Explain that a PDF is parsed locally. Explain separately that selected passage text is sent to Vercel AI Gateway only after the visitor activates the AI control and only when configured.
 - Warn against patient details, symptoms, identifiable health information, private social content, or confidential communications.
 - No login, account, database, search history, or analytics in this slice. Vercel and source/model vendors may process operational data under their own terms, policies, and settings; do not claim zero third-party retention.

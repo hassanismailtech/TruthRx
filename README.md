@@ -5,7 +5,7 @@ TruthRx is building evidence infrastructure for public claims. This repository c
 ## What works in this repository
 
 - React 18, TypeScript, and Vite public website with product, source, methodology, privacy, terms, and accessibility routes.
-- `POST /api/evidence` validates a public claim and searches Europe PMC. It returns up to eight bibliographic metadata records with dates, identifiers, and links to original records.
+- `POST /api/evidence` validates a public claim and searches Crossref, with Europe PMC as a fallback. It returns up to eight bibliographic metadata records with dates, identifiers, and links to original records.
 - PDF.js extracts selectable text in the browser from PDFs up to 10 MB and 30 pages. The PDF is not uploaded; extracted text is capped at 40,000 characters.
 - A visitor may select a passage and copy it into the claim field. An optional, explicit AI action sends only the selected excerpt (up to 4,000 characters) to Vercel AI Gateway to suggest candidate claims. It does not issue a verdict.
 - `POST /api/claim-suggestions` requires server-side `AI_GATEWAY_API_KEY`; no AI provider call is made until it is configured. `TRUTHRX_AI_MODEL` can override the default model.
@@ -14,7 +14,8 @@ TruthRx is building evidence infrastructure for public claims. This repository c
 ## Request architecture
 
 ```text
-Browser claim ──> /api/evidence ──> Europe PMC REST API ──> source records
+Browser claim ──> /api/evidence ──> Crossref REST API ──> source records
+                                      └─ fallback: Europe PMC REST API
 Local PDF ──> PDF.js in browser ──> selected passage ──┬──> claim search
                                                      └──> optional AI Gateway suggestions
 ```
@@ -38,7 +39,7 @@ bun run lint
 bun run build
 ```
 
-The app works locally and in production without an AI key; AI suggestions remain unavailable until the server-side Gateway credential is configured. The evidence source uses a public Europe PMC REST endpoint.
+The app works locally and in production without an AI key; AI suggestions remain unavailable until the server-side Gateway credential is configured. Evidence search uses Crossref and falls back to Europe PMC when Crossref is unavailable.
 
 ## Repository guide
 

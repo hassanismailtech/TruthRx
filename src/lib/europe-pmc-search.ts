@@ -16,7 +16,7 @@ export interface EvidenceRecord {
 }
 
 export interface EvidenceSearchResponse {
-  source: "Europe PMC";
+  source: "Europe PMC" | "Crossref";
   searchedAt: string;
   count: number;
   results: EvidenceRecord[];
@@ -35,6 +35,47 @@ interface SearchOptions {
   fetcher?: typeof fetch;
   timeoutMs?: number;
   now?: () => Date;
+}
+
+function crossrefDate(record: Record<string, unknown>): string {
+  for (const key of ["published", "published-print", "published-online"]) {
+    const dateParts = (record[key] as { "date-parts"?: unknown } | undefined)?.["date-parts"];
+    if (Array.isArray(dateParts) && Array.isArray(dateParts[0]) && dateParts[0].every((part) => typeof part === "number")) {
+      return dateParts[0].map((part) => String(part).padStart(2, "0")).join("-");
+    }
+  }
+  return "Date not provided";
+}
+
+function normalizeCrossref(payload: unknown): EvidenceRecord[] {
+  if (!payload || typeof payload !== "object") throw new EvidenceSearchError("upstream_invalid");
+  const message = (payload as { message?: { items?: unknown } }).message;
+  if (!message || !Array.isArray(message.items)) throw new EvidenceSearchError("upstream_invalid");
+  return message.items.slice(0, MAX_RESULTS).flatMap((candidate): EvidenceRecord[] => {
+    if (!candidate || typeof candidate !== "object") return [];
+    const record = candidate as Record<string, unknown>;
+    const titleValue = record.title;
+    const title = Array.isArray(titleValue) ? text(titleValue[0], "") : "";
+    const doi = typeof record.DOI === "string" && /^[\w./-]+$/.test(record.DOI) ? record.DOI : undefined;
+    if (!title || !doi) return [];
+    const container = record["container-title"];
+    const authors = Array.isArray(record.author)
+      ? record.author.slice(0, 6).map((author) => {
+        if (!author || typeof author !== "object") return "";
+        const entry = author as Record<string, unknown>;
+        return [entry.given, entry.family].filter((part): part is string => typeof part === "string").join(" ");
+      }).filter(Boolean).join(", ")
+      : "";
+    return [{
+      id: `doi:${doi}`,
+      title,
+      source: Array.isArray(container) ? text(container[0], "Crossref record") : "Crossref record",
+      publishedAt: crossrefDate(record),
+      authors: authors || "Authors not provided",
+      url: `https://doi.org/${doi}`,
+      doi,
+    }];
+  });
 }
 
 function text(value: unknown, fallback: string): string {
@@ -101,10 +142,25 @@ async function readJson(response: Response): Promise<unknown> {
   catch { throw new EvidenceSearchError("upstream_invalid"); }
 }
 
-/** Returns bibliographic candidates from Europe PMC; it does not assess a claim. */
+/** Returns scholarly bibliographic candidates from Crossref, with Europe PMC as a fallback; it does not assess a claim. */
 export async function searchEvidence(rawClaim: string, options: SearchOptions = {}): Promise<EvidenceSearchResponse> {
   const claim = rawClaim.trim();
   if (claim.length < 3 || claim.length > MAX_CLAIM_LENGTH) throw new EvidenceSearchError("invalid_query");
+  const now = options.now ?? (() => new Date());
+  try {
+    const results = await searchCrossref(claim, options);
+    return { source: "Crossref", searchedAt: now().toISOString(), count: results.length, results };
+  } catch {
+    try {
+      const results = await searchEuropePmc(claim, options);
+      return { source: "Europe PMC", searchedAt: now().toISOString(), count: results.length, results };
+    } catch {
+      throw new EvidenceSearchError("upstream_unavailable");
+    }
+  }
+}
+
+async function searchEuropePmc(claim: string, options: SearchOptions): Promise<EvidenceRecord[]> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? 8_000);
   const params = new URLSearchParams({ query: claim, format: "json", resultType: "lite", pageSize: String(MAX_RESULTS) });
@@ -115,8 +171,26 @@ export async function searchEvidence(rawClaim: string, options: SearchOptions = 
     });
     if (!response.ok) throw new EvidenceSearchError("upstream_unavailable");
     const payload = await readJson(response);
-    const results = normalizeRecords(payload);
-    return { source: "Europe PMC", searchedAt: (options.now ?? (() => new Date()))().toISOString(), count: results.length, results };
+    return normalizeRecords(payload);
+  } catch (error) {
+    if (error instanceof EvidenceSearchError) throw error;
+    throw new EvidenceSearchError("upstream_unavailable");
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function searchCrossref(claim: string, options: SearchOptions): Promise<EvidenceRecord[]> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? 8_000);
+  const params = new URLSearchParams({ "query.bibliographic": claim, select: "DOI,title,container-title,published,published-print,published-online,author", rows: String(MAX_RESULTS) });
+  try {
+    const response = await (options.fetcher ?? fetch)(`https://api.crossref.org/works?${params}`, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new EvidenceSearchError("upstream_unavailable");
+    return normalizeCrossref(await readJson(response));
   } catch (error) {
     if (error instanceof EvidenceSearchError) throw error;
     throw new EvidenceSearchError("upstream_unavailable");

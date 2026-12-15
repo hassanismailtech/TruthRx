@@ -8,7 +8,7 @@
 
 TruthRx is building evidence infrastructure that keeps public claims, source records, human assessments, and corrections connected. Health is the first domain. Future API, MCP, browser, social, newsroom, public-health, and other-domain integrations remain part of the platform thesis, not capabilities claimed as shipped.
 
-The current release is a working evidence-intake flow. A visitor can submit a short public health claim, search biomedical literature through Europe PMC, and inspect bibliographic records and original links. A visitor can also read a text PDF in their browser, select a passage, and use it as the claim. An optional AI Gateway action may suggest candidate claims from only the selected passage; it never determines truth, evidence quality, or medical action.
+The current release is a working evidence-intake flow. A visitor can submit a short public health claim, search scholarly metadata through Crossref (with Europe PMC fallback), and inspect bibliographic records and original links. A visitor can also read a text PDF in their browser, select a passage, and use it as the claim. An optional AI Gateway action may suggest candidate claims from only the selected passage; it never determines truth, evidence quality, or medical action.
 
 ## 2. Current implementation requirements
 
@@ -28,7 +28,7 @@ The current release is a working evidence-intake flow. A visitor can submit a sh
 - `POST /api/evidence` with JSON `{ "claim": string }`.
 - Same-origin only; validate method, media type, schema, and 4 KiB request body.
 - Apply best-effort in-memory abuse control of six searches per minute per request address; this is not a global quota.
-- Search the fixed Europe PMC REST search endpoint using URL-encoded query parameters, `format=json`, `resultType=lite`, and `pageSize=8`.
+- Search the fixed Crossref works endpoint using URL-encoded bibliographic queries and up to eight records; fall back to the fixed Europe PMC REST search endpoint when Crossref is unavailable.
 - Use an eight-second timeout, cap the upstream response at 256 KiB, allowlist returned fields, and construct outgoing URLs only from validated stable identifiers.
 - Do not store claim text or expose upstream errors/stack traces. Return `Cache-Control: no-store`.
 
@@ -43,17 +43,17 @@ The current release is a working evidence-intake flow. A visitor can submit a sh
 
 ## 4. Privacy, safety, and legal boundaries
 
-- Tell visitors that a claim search is transmitted to TruthRx and Europe PMC.
+- Tell visitors that a claim search is transmitted to TruthRx and Crossref, with Europe PMC used as a fallback when needed.
 - Explain that PDFs are processed locally and are not uploaded. Only text deliberately selected and submitted through the AI control is sent to Vercel AI Gateway, and only if configured.
 - Warn against patient details, symptoms, identifiable health information, private communications, and confidential material.
 - Bibliographic metadata is returned; do not reproduce abstracts or full-text passages without a rights review.
 - A literature match can be irrelevant, outdated, methodologically weak, or inapplicable. No-match does not mean no evidence exists.
 - Do not imply affiliation or endorsement by Europe PMC, EMBL-EBI, PubMed, NCBI, NIH, Nigeria Health Watch, WHO, publishers, or journals.
-- The published privacy notice must describe actual processing and acknowledge Vercel and Europe PMC service processing. AI disclosure applies only to the explicit AI action and configured provider.
+- The published privacy notice must describe actual processing and acknowledge Vercel, Crossref, and Europe PMC service processing. AI disclosure applies only to the explicit AI action and configured provider.
 
 ## 5. Acceptance and release checks
 
-- Search returns normalized metadata and original links from Europe PMC without an NCBI contact email or model credential.
+- Search returns normalized metadata and original links from Crossref or Europe PMC without an AI credential or the pending domain email.
 - Empty, malformed, timeout, oversized, and upstream-error states never produce sample results or imply falsity.
 - PDF tests cover invalid signature, size and page bounds, extractable text, empty/image-only text, and parse failure. The PDF bytes are never included in network requests.
 - AI tests cover missing key (no provider call), short/long input, cross-origin request, malformed provider output, provider failure, and only selected excerpt transmission.

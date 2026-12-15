@@ -207,7 +207,7 @@ The footer is a full, structured close to the site, not a single muted line. Use
 3. Trust: Privacy, Terms, Accessibility, Corrections.
 4. Company: About, Contact, GitHub/LinkedIn only when those destinations are verified.
 
-Attribute Europe PMC/EMBL-EBI wherever source records are displayed; link out to PubMed where a record has a PMID. Keep copyright year generated at build/render time. Do not display an unmonitored email or imply an active support team.
+Attribute Crossref and Europe PMC/EMBL-EBI wherever source records are displayed; link out to PubMed where a record has a PMID. Keep copyright year generated at build/render time. Do not display an unmonitored email or imply an active support team.
 
 ## 11. Component specifications
 
@@ -277,7 +277,7 @@ Shared grid, color, type, and navigation stay consistent; section order and page
 
 ### Method `/methodology`
 
-Explain only today's retrieval process: text validation, bounded Europe PMC REST search, metadata returned, and link to the original record. State what is not done: no AI truth assessment or claim verdict; optional selected-text claim suggestions remain clearly marked as AI-generated, study appraisal, consensus computation, or human review. Use a request/data-flow diagram with the external service named and data boundaries labeled.
+Explain only today's retrieval process: text validation, bounded Crossref search with Europe PMC fallback, metadata returned, and link to the original record. State what is not done: no AI truth assessment or claim verdict; optional selected-text claim suggestions remain clearly marked as AI-generated, study appraisal, consensus computation, or human review. Use a request/data-flow diagram with the external service named and data boundaries labeled.
 
 ### Sources `/sources`
 

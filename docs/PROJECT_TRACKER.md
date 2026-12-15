@@ -9,8 +9,8 @@
 
 - **Production baseline:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at merge commit `0b0b3bf` before this functional tranche. Verify the current Vercel deployment again after this branch is merged.
 - **Active branch:** `codex/truthrx-functional-claim-workflow`, based on `origin/main`. Do not use the stale local `main` ref.
-- **Current product contract:** public claim intake, Europe PMC search, local-only PDF text extraction, visitor-selected passage reuse, and optional AI candidate claims through Vercel AI Gateway. No verdict, saved history, or document upload.
-- **Gateway configuration:** the Vercel project has no environment variables configured. AI remains disabled until Hassan adds `AI_GATEWAY_API_KEY` in Vercel; no provider call is made in its absence. Europe PMC search does not need the pending domain email.
+- **Current product contract:** public claim intake, Crossref search with Europe PMC fallback, local-only PDF text extraction, visitor-selected passage reuse, and optional AI candidate claims through Vercel AI Gateway. No verdict, saved history, or document upload.
+- **Gateway configuration:** the Vercel project has no environment variables configured. AI remains disabled until Hassan adds `AI_GATEWAY_API_KEY` in Vercel; no provider call is made in its absence. Crossref search does not need the pending domain email.
 - **Private research:** strategy, market, finance, interview, and screenshot notes remain in ignored `private/`; the skill playbooks remain in the local skills directory and are not copied into Git.
 - **Active checks:** build, test, lint, preview, and live-source validation are release gates for this branch. Browser and manual accessibility review remain to be recorded.
 
@@ -20,7 +20,7 @@ TruthRx's long-term thesis is evidence infrastructure for public-health claims: 
 
 The hypothesized durable layer is the health-specific provenance and review model above retrieval providers—not a general-purpose crawler or search engine. That differentiation, initial customer, frequency, urgency, budget, willingness to pay, and market size are **unvalidated**. Candidate users include health communicators, fact-checkers, newsroom editors, NGOs, and public-health teams; there are no known interview contacts or validated buyers yet.
 
-**Available in the current branch:** public claim search through Europe PMC; local extraction of selectable text from a bounded PDF; copy a selected passage into claim search; optional AI claim suggestions from a selected excerpt when a Vercel AI Gateway key is configured. No truth verdict, study-quality assessment, medical recommendation, PDF upload, or persistent claim history. Confirm production status after the release is merged.
+**Available in the current branch:** public claim search through Crossref with Europe PMC fallback; local extraction of selectable text from a bounded PDF; copy a selected passage into claim search; optional AI claim suggestions from a selected excerpt when a Vercel AI Gateway key is configured. No truth verdict, study-quality assessment, medical recommendation, PDF upload, or persistent claim history. Confirm production status after the release is merged.
 
 **Planned or under exploration:** additional evidence adapters; durable claim/evidence history; human review and corrections; documented API and MCP tools; organization workflows; user-controlled browser/social intake; multilingual coverage; monitoring/alerts; validated applications beyond health. These must not be described as shipped or validated. See [PRD](PRD.md), [technical PRD](TECHNICAL_PRD.md), and [architecture](ARCHITECTURE.md).
 
@@ -36,7 +36,7 @@ The hypothesized durable layer is the health-specific provenance and review mode
 
 ### 2. Product narrative, architecture, and site — in progress
 
-- [x] Update the current product contract and public pages to Europe PMC search, local PDF intake, and optional Gateway claim suggestions; retain the wider platform thesis.
+- [x] Update the current product contract and public pages to scholarly metadata search, local PDF intake, and optional Gateway claim suggestions; retain the wider platform thesis.
 - [x] Ship the current multi-page story, shared site structure, and platform/integrations/team routes.
 - [ ] Continue the requested visual and marketing overhaul after the functional preview review; current design is a functional tranche, not the final brand expression.
 - [x] Keep `Available now`, `Planned`, and `Under exploration` distinct in current product and integration copy.
@@ -60,7 +60,7 @@ The local `startup-executive-team` skill was applied to this work; the skill fil
 - **Product + design:** public route map, capability-state rules, visual system, and implemented platform/integration/team pages. See [design system](DESIGN.md) and [website architecture](WEBSITE_ARCHITECTURE.md).
 - **Market + finance:** private, source-linked desk research and a bottom-up model-input ledger at `private/STRATEGY_RESEARCH_2026-12.md`, linked from `private/FINANCIAL_AND_MARKET.md`. These are ignored by Git. The current evidence does not support a defensible TAM/SAM/SOM or revenue forecast; the prior arbitrary account-count/contract-value examples are not investor projections.
 - **Independent AI research pass:** one scoped AI research contributor reviewed primary sources and the existing private financial notes. It found WHO's Africa Misinformation Portal already covers an overlapping public-health response workflow for approved staff/partners, so TruthRx must not position as a generic AI fact-checker or imply displacement. The contributor is not a human adviser and no interviews were completed.
-- **Engineering:** separate static metadata is generated for direct routes; new marketing routes are clearly distinguished from deployed integrations. The functional tranche adds Europe PMC search, local PDF extraction, and optional Gateway-powered claim suggestions; production preview and live-source checks are pending.
+- **Engineering:** separate static metadata is generated for direct routes; new marketing routes are clearly distinguished from deployed integrations. The functional tranche adds Crossref search with Europe PMC fallback, local PDF extraction, and optional Gateway-powered claim suggestions; production preview and live-source checks are pending.
 
 Primary-source context in the private brief: [WHO Africa Infodemic Response Alliance](https://www.afro.who.int/aira), [WHO Africa Misinformation Portal](https://www.afro.who.int/aira/amp), [WHO infodemic topic](https://www.who.int/health-topics/infodemic), and the SEC's [2026 alleged social-platform investment-fraud cases](https://www.sec.gov/newsroom/press-releases/2026-95-sec-charges-multiple-entities-fraud-schemes-totaling-least-15-million-used-whatsapp-other-platforms). These sources provide context, not TruthRx market size, Nigerian demand, or revenue evidence.
 

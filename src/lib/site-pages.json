@@ -2,7 +2,7 @@
   {
     "path": "/",
     "title": "TruthRx — Evidence infrastructure for health claims",
-    "description": "TruthRx is building a traceable evidence and review layer for public health claims. Explore the current Europe PMC and local-PDF workflow, plus the wider platform thesis.",
+    "description": "TruthRx is building a traceable evidence and review layer for public health claims. Explore the current Crossref, Europe PMC, and local-PDF workflow, plus the wider platform thesis.",
     "index": true
   },
   {
@@ -26,13 +26,13 @@
   {
     "path": "/methodology",
     "title": "Methodology — TruthRx",
-    "description": "How TruthRx searches Europe PMC records and handles user-selected PDF passages.",
+    "description": "How TruthRx searches Crossref and Europe PMC records and handles user-selected PDF passages.",
     "index": true
   },
   {
     "path": "/sources",
     "title": "Sources — TruthRx",
-    "description": "TruthRx currently searches biomedical literature through Europe PMC. See attribution and source limitations.",
+    "description": "TruthRx currently searches scholarly metadata through Crossref and Europe PMC. See attribution and source limitations.",
     "index": true
   },
   {
@@ -62,7 +62,7 @@
   {
     "path": "/privacy",
     "title": "Privacy — TruthRx",
-    "description": "Privacy information for the current TruthRx prototype, including search text, hosting, Europe PMC requests, local PDF extraction, and optional AI suggestions.",
+    "description": "Privacy information for the current TruthRx prototype, including search text, hosting, Crossref and Europe PMC requests, local PDF extraction, and optional AI suggestions.",
     "index": true
   },
   {

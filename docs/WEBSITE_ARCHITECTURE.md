@@ -11,12 +11,12 @@ This document is the page, route, navigation, SEO, policy, attribution, and publ
 
 | Route | Public purpose | Indexing | Release condition |
 |---|---|---|---|
-| `/` | TruthRx introduction and public claim-to-Europe PMC search and local PDF extraction | Index | Describe Europe PMC retrieval and local PDF extraction; label optional AI output as candidate suggestions, never a verdict |
+| `/` | TruthRx introduction and public claim search through Crossref and Europe PMC, plus local PDF extraction | Index | Describe Crossref search, Europe PMC fallback, and local PDF extraction; label optional AI output as candidate suggestions, never a verdict |
 | `/platform` | Explain the evidence-infrastructure thesis and staged product model | Index | Show current search separately from proposed claim history, human review, and corrections |
 | `/integrations` | Explain the intended API, MCP, source-adapter, and user-controlled browser/social direction | Index | Mark each integration `Planned` or `Under exploration`; no availability, compatibility, or provider claims |
 | `/teams` | Describe candidate newsroom, fact-checking, NGO, and public-health workflows | Index | Identify these as audiences to validate, not current customers or proven buyers |
 | `/methodology` | Explain the request, retrieval, result, and review boundary | Index | State that AI may suggest claim candidates from selected text when configured; no evidence assessment or verdict occurs |
-| `/sources` | Explain Europe PMC records, attribution, record links, and access limits | Index | Identify Europe PMC as the live literature adapter |
+| `/sources` | Explain Europe PMC records, attribution, record links, and access limits | Index | Identify Crossref and Europe PMC as live literature adapters |
 | `/limitations` | Explain product, source, health, and privacy limits | Index | Publish before inviting claim searches |
 | `/about` | Explain project origin, current prototype, and founder | Index | Do not imply endorsement or partnership from the founder's ambassador role |
 | `/contact` | Provide a real, usable founder/project contact route | Index | Use a verified channel; do not display a placeholder or promise a response SLA |
@@ -57,7 +57,7 @@ Describe the live sequence: public claim text is validated; the server sends a b
 
 ### Sources
 
-Show `Available now` for Europe PMC and local PDF extraction. Describe source ownership, record types, direct record links, and possible gaps. Use a separate “Not connected in this prototype” label if naming potential future sources is necessary. Do not include a list of institutional logos or imply permission, endorsement, or integration.
+Show `Available now` for Crossref with Europe PMC fallback and local PDF extraction. Describe source ownership, record types, direct record links, and possible gaps. Use a separate “Not connected in this prototype” label if naming potential future sources is necessary. Do not include a list of institutional logos or imply permission, endorsement, or integration.
 
 ### Platform, integrations, and teams
 
@@ -77,7 +77,7 @@ Use only a real channel that the founder can receive. The TruthRx domain email a
 
 ### Privacy and terms
 
-Privacy content must document the claim request path, hosting provider, Europe PMC request, local PDF extraction, optional selected-text AI processing, transient abuse limiting, lack of application database/accounts/analytics, and provider-side processing/retention to the extent verified from authoritative provider policy. Do not promise zero retention for third parties. State last review date and owner.
+Privacy content must document the claim request path, hosting provider, Crossref and Europe PMC requests, local PDF extraction, optional selected-text AI processing, transient abuse limiting, lack of application database/accounts/analytics, and provider-side processing/retention to the extent verified from authoritative provider policy. Do not promise zero retention for third parties. State last review date and owner.
 
 Terms must be reviewed for the relevant jurisdiction before being labeled final. They should describe an informational research prototype and disallow patient-specific submissions without implying that a disclaimer cures unsafe product behavior.
 
@@ -115,7 +115,7 @@ Current search path:
 ```text
 Visitor browser
   └─ POST /api/evidence (claim text; same-origin; bounded body/rate)
-       └─ Europe PMC REST API (bounded query); optional Vercel AI Gateway (selected passage only)
+       └─ Crossref REST API with Europe PMC fallback; optional Vercel AI Gateway (selected passage only)
             └─ bibliographic records and stable original-source links
 ```
 

@@ -24,7 +24,7 @@ describe("TruthRx evidence workflow", () => {
     renderHome();
     fireEvent.change(screen.getByLabelText(/what public health claim/i), { target: { value: "a rare public health claim" } });
     fireEvent.click(screen.getByRole("button", { name: "Search evidence" }));
-    expect(await screen.findByRole("heading", { name: /no matching europe pmc records/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /no matching records found/i })).toBeInTheDocument();
     expect(screen.getByText(/does not mean the claim is false/i)).toBeInTheDocument();
   });
   it("offers local PDF extraction with a user selected passage", async () => {
