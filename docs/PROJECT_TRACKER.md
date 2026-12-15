@@ -1,17 +1,18 @@
 # TruthRx — project tracker and handoff
 
-**Updated:** 2026-12-15  
-**Sponsor:** Hassan Ismail (`@hassanismailtech`)  
-**Active goal:** Build a credible live first slice of a much larger health-claim evidence infrastructure product, while validating its users, workflow, economics, and safety model.  
-**Execution:** Sequential commits on `codex/*` branches; review and merge into GitHub `main`; Vercel Production must deploy from `main` only.
+**Updated:** 2026-12-15
+**Sponsor:** Hassan Ismail (`@hassanismailtech`)
+**Active goal:** Build a credible live first slice of a much larger health-claim evidence infrastructure product, while validating its users, workflow, economics, and safety model.
+**Execution:** Reviewable commits on `codex/*` branches; publish Preview for inspection; merge into GitHub `main`; Vercel Production must deploy from `main` only.
 
 ## Current state
 
-- **Production:** Vercel project `truthrx`; deployment `dpl_AfkxryGwr7aXbBTGTUC4tCh9kKMj` is READY from GitHub `main`, merge commit [`bc46a9f`](https://github.com/hassanismailtech/TruthRx/commit/bc46a9f63b5002b3c6bfdb8e9f4f6e4d52a13514). Live at [https://www.truthrx.tech](https://www.truthrx.tech).
-- **Release repair:** PR [#2](https://github.com/hassanismailtech/TruthRx/pull/2) merged into `main`. Direct-route preview and sitemap returned HTTP 200. Production `POST /api/evidence` now returns the expected `503 service_not_configured`, not the former Node ESM crash.
-- **External dependency:** NCBI live search remains disabled until Hassan supplies a verified `@truthrx.tech` contact address for `NCBI_CONTACT_EMAIL`. Do not invent an email or send NCBI requests without it.
-- **Local work:** current branch `codex/truthrx-main-launch-status`, based on `origin/main`; public product/architecture docs are being updated to make the wider product thesis explicit. Private research and screenshots remain in ignored `private/`.
-- **Checks on the merged build:** `npm run build`, `npm test -- --run` (16 tests), TypeScript client check, and `npm run lint` passed; lint retains seven existing Fast Refresh warnings. Manual accessibility and browser review remains open.
+- **Production baseline:** Vercel project `truthrx` is live at [https://www.truthrx.tech](https://www.truthrx.tech), deployed from GitHub `main` at merge commit `0b0b3bf` before this functional tranche. Verify the current Vercel deployment again after this branch is merged.
+- **Active branch:** `codex/truthrx-functional-claim-workflow`, based on `origin/main`. Do not use the stale local `main` ref.
+- **Current product contract:** public claim intake, Crossref search with Europe PMC fallback, local-only PDF text extraction, visitor-selected passage reuse, and optional AI candidate claims through Vercel AI Gateway. No verdict, saved history, or document upload.
+- **Gateway configuration:** the Vercel project has no environment variables configured. AI remains disabled until Hassan adds `AI_GATEWAY_API_KEY` in Vercel; no provider call is made in its absence. Crossref search does not need the pending domain email.
+- **Private research:** strategy, market, finance, interview, and screenshot notes remain in ignored `private/`; the skill playbooks remain in the local skills directory and are not copied into Git.
+- **Active checks:** build, test, lint, preview, and live-source validation are release gates for this branch. Browser and manual accessibility review remain to be recorded.
 
 ## Product thesis and present boundary
 
@@ -19,28 +20,29 @@ TruthRx's long-term thesis is evidence infrastructure for public-health claims: 
 
 The hypothesized durable layer is the health-specific provenance and review model above retrieval providers—not a general-purpose crawler or search engine. That differentiation, initial customer, frequency, urgency, budget, willingness to pay, and market size are **unvalidated**. Candidate users include health communicators, fact-checkers, newsroom editors, NGOs, and public-health teams; there are no known interview contacts or validated buyers yet.
 
-**Available now:** public claim text can be sent to the bounded PubMed search endpoint; the endpoint validates input and returns source-linked bibliographic candidates when NCBI contact configuration is present. On Production, live upstream requests are deliberately disabled until that verified contact is configured. The app makes no truth verdict, study-quality assessment, medical recommendation, or persistent claim history.
+**Available in the current branch:** public claim search through Crossref with Europe PMC fallback; local extraction of selectable text from a bounded PDF; copy a selected passage into claim search; optional AI claim suggestions from a selected excerpt when a Vercel AI Gateway key is configured. No truth verdict, study-quality assessment, medical recommendation, PDF upload, or persistent claim history. Confirm production status after the release is merged.
 
-**Planned or under exploration:** source adapters beyond PubMed; durable claim/evidence history; human review and corrections; documented API and MCP tools; organization workflows; user-controlled browser/social intake; multilingual coverage; monitoring/alerts. These must not be described as shipped or validated. See [PRD](PRD.md), [technical PRD](TECHNICAL_PRD.md), and [architecture](ARCHITECTURE.md).
+**Planned or under exploration:** additional evidence adapters; durable claim/evidence history; human review and corrections; documented API and MCP tools; organization workflows; user-controlled browser/social intake; multilingual coverage; monitoring/alerts; validated applications beyond health. These must not be described as shipped or validated. See [PRD](PRD.md), [technical PRD](TECHNICAL_PRD.md), and [architecture](ARCHITECTURE.md).
 
 ## Current delivery batch
 
 ### 1. Production release — complete
 
 - [x] Repair production Node ESM import resolution.
-- [x] Merge PR #2 into `main` using a merge commit; do not deploy a feature branch to Production.
-- [x] Confirm Vercel Production deployment is READY from commit `bc46a9f` on `main`.
-- [x] Confirm `https://www.truthrx.tech` responds and the API fails closed with `503 service_not_configured` until the email dependency is ready.
+- [x] Merge PR #3 into `main` using a merge commit; do not deploy a feature branch to Production.
+- [x] Confirm Vercel Production deployment is READY from commit `0b0b3bf` on `main`.
+- [x] Confirm `https://www.truthrx.tech` responds and the previous PubMed API failed closed pending contact configuration. That endpoint is replaced by Europe PMC in the active release.
 - [x] Keep all private research and screenshot references outside the public Git history.
 
 ### 2. Product narrative, architecture, and site — in progress
 
-- [x] Correct public product/technical docs so the PubMed slice is clearly distinguished from the platform thesis.
-- [ ] Ship a richer, evidence-led public story with a deliberate visual system, full navigation, and useful platform/integrations/team pages.
-- [ ] Keep `Available now`, `Planned`, and `Under exploration` distinct in every public capability claim.
+- [x] Update the current product contract and public pages to scholarly metadata search, local PDF intake, and optional Gateway claim suggestions; retain the wider platform thesis.
+- [x] Ship the current multi-page story, shared site structure, and platform/integrations/team routes.
+- [ ] Continue the requested visual and marketing overhaul after the functional preview review; current design is a functional tranche, not the final brand expression.
+- [x] Keep `Available now`, `Planned`, and `Under exploration` distinct in current product and integration copy.
 - [x] Generate route-specific title, description, canonical, social, and robots metadata in each static route document at build time.
 - [ ] Review new pages at desktop, tablet, and mobile widths; keyboard and reduced-motion behavior.
-- [ ] Merge the website tranche to `main`; verify the resulting Production commit and custom-domain pages.
+- [ ] Merge the functional claim-workflow tranche to `main`; verify production API and custom-domain pages.
 
 ### 3. Product validation and full-system design — next
 
@@ -58,14 +60,14 @@ The local `startup-executive-team` skill was applied to this work; the skill fil
 - **Product + design:** public route map, capability-state rules, visual system, and implemented platform/integration/team pages. See [design system](DESIGN.md) and [website architecture](WEBSITE_ARCHITECTURE.md).
 - **Market + finance:** private, source-linked desk research and a bottom-up model-input ledger at `private/STRATEGY_RESEARCH_2026-12.md`, linked from `private/FINANCIAL_AND_MARKET.md`. These are ignored by Git. The current evidence does not support a defensible TAM/SAM/SOM or revenue forecast; the prior arbitrary account-count/contract-value examples are not investor projections.
 - **Independent AI research pass:** one scoped AI research contributor reviewed primary sources and the existing private financial notes. It found WHO's Africa Misinformation Portal already covers an overlapping public-health response workflow for approved staff/partners, so TruthRx must not position as a generic AI fact-checker or imply displacement. The contributor is not a human adviser and no interviews were completed.
-- **Engineering:** separate static metadata is generated for direct routes; new marketing routes are clearly distinguished from deployed integrations. The product still has only a PubMed adapter, and its contact configuration is pending.
+- **Engineering:** separate static metadata is generated for direct routes; new marketing routes are clearly distinguished from deployed integrations. The functional tranche adds Crossref search with Europe PMC fallback, local PDF extraction, and optional Gateway-powered claim suggestions; production preview and live-source checks are pending.
 
 Primary-source context in the private brief: [WHO Africa Infodemic Response Alliance](https://www.afro.who.int/aira), [WHO Africa Misinformation Portal](https://www.afro.who.int/aira/amp), [WHO infodemic topic](https://www.who.int/health-topics/infodemic), and the SEC's [2026 alleged social-platform investment-fraud cases](https://www.sec.gov/newsroom/press-releases/2026-95-sec-charges-multiple-entities-fraud-schemes-totaling-least-15-million-used-whatsapp-other-platforms). These sources provide context, not TruthRx market size, Nigerian demand, or revenue evidence.
 
 ## Decisions and constraints
 
 - Production deploys only from GitHub/Vercel `main`; use review PRs and merge, never promote Preview to Production.
-- NCBI contact email is intentionally unset pending Hassan's domain email setup.
+- Vercel AI Gateway key remains unset pending founder configuration; do not add credentials to Git or expose them to the browser.
 - Public copy must separate retrieval from judgment and must not claim WHO/CDC/social/news integrations, AI verification, truth scores, accuracy, partners, traction, or customers without evidence.
 - Never collect private WhatsApp/group content or patient-specific information in the current product.
 - Use external-source research for unstable market, technical, legal, and safety claims. Record claim, source, date, geography, basis, and limitation.
@@ -75,17 +77,16 @@ Primary-source context in the private brief: [WHO Africa Infodemic Response Alli
 
 1. Read this tracker, then `docs/PRD.md`, `docs/TECHNICAL_PRD.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/WEBSITE_ARCHITECTURE.md`, and `docs/SECURITY_ACCESSIBILITY.md`.
 2. Check `git status`, branch, `origin/main`, GitHub PRs, Vercel Production branch/deployment, and current domain behavior before changing anything.
-3. Continue on `codex/truthrx-main-launch-status` for the current doc/site tranche; do not use the legacy local `main` ref, which predates the GitHub repository history and has no shared merge base.
+3. Continue on `codex/truthrx-functional-claim-workflow` until this release is merged. Base new work on fetched `origin/main`; do not use the legacy local `main` ref.
 4. Work in reviewable commits. Before pushing, inspect staged paths and verify `private/` is not staged. Open a PR against `main`; only merge after preview and required checks pass.
 5. After merge, verify Production source SHA and live custom-domain route behavior, then update this tracker.
 
 ## Verification commands
 
 ```powershell
-npm run build
-npm test -- --run
-node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
-npm run lint
+bun run build
+bun run test
+bun run lint
 git diff --check
 ```
 

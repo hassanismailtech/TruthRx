@@ -11,12 +11,12 @@ This document is the page, route, navigation, SEO, policy, attribution, and publ
 
 | Route | Public purpose | Indexing | Release condition |
 |---|---|---|---|
-| `/` | TruthRx introduction and public claim-to-PubMed search | Index | Describe current PubMed-only retrieval; show no verdict or AI claim |
+| `/` | TruthRx introduction and public claim search through Crossref and Europe PMC, plus local PDF extraction | Index | Describe Crossref search, Europe PMC fallback, and local PDF extraction; label optional AI output as candidate suggestions, never a verdict |
 | `/platform` | Explain the evidence-infrastructure thesis and staged product model | Index | Show current search separately from proposed claim history, human review, and corrections |
 | `/integrations` | Explain the intended API, MCP, source-adapter, and user-controlled browser/social direction | Index | Mark each integration `Planned` or `Under exploration`; no availability, compatibility, or provider claims |
 | `/teams` | Describe candidate newsroom, fact-checking, NGO, and public-health workflows | Index | Identify these as audiences to validate, not current customers or proven buyers |
-| `/methodology` | Explain the request, retrieval, result, and review boundary | Index | State that no AI inference, human review, quality rating, or verdict occurs |
-| `/sources` | Explain PubMed/NCBI records, attribution, and access limits | Index | Identify PubMed as the only connected source |
+| `/methodology` | Explain the request, retrieval, result, and review boundary | Index | State that AI may suggest claim candidates from selected text when configured; no evidence assessment or verdict occurs |
+| `/sources` | Explain Europe PMC records, attribution, record links, and access limits | Index | Identify Crossref and Europe PMC as live literature adapters |
 | `/limitations` | Explain product, source, health, and privacy limits | Index | Publish before inviting claim searches |
 | `/about` | Explain project origin, current prototype, and founder | Index | Do not imply endorsement or partnership from the founder's ambassador role |
 | `/contact` | Provide a real, usable founder/project contact route | Index | Use a verified channel; do not display a placeholder or promise a response SLA |
@@ -41,9 +41,9 @@ Routes such as `/claims/{slug}`, sign-in/workspace pages, actual API reference, 
 
 ### Footer
 
-The footer has a brand introduction followed by four link groups: Platform, Trust, Workflows, and Project. Use the groups implemented in `SiteShell`; do not duplicate links simply to fill space. Include the current PubMed-only boundary and clearly mark future integrations and review workflows as planned or under exploration. A verified public profile may be added only after confirming the URL and attribution.
+The footer has a brand introduction followed by four link groups: Platform, Trust, Workflows, and Project. Use the groups implemented in `SiteShell`; do not duplicate links simply to fill space. Include the current Europe PMC, local PDF, and optional AI boundary and clearly mark future integrations and review workflows as planned or under exploration. A verified public profile may be added only after confirming the URL and attribution.
 
-Add source attribution next to returned records and a full NCBI/PubMed attribution on `/sources`. Do not use institutional seals or present source organizations as partners.
+Add source attribution next to returned records and a Europe PMC and EMBL-EBI attribution on `/sources`. Do not use institutional seals or present source organizations as partners.
 
 ## 3. Page content contract
 
@@ -53,11 +53,11 @@ Required order: evidence infrastructure thesis → honest current product surfac
 
 ### Method
 
-Describe the live sequence: public claim text is validated; the server sends a bounded query to NCBI E-utilities; PubMed records are returned as bibliographic metadata; visitors open and review the original records. State that search ranking is not a relevance judgment by TruthRx and that the product does not appraise a study or the claim.
+Describe the live sequence: public claim text is validated; the server sends a bounded query to Europe PMC; bibliographic metadata and source links are returned; visitors open and review original records. PDF text is extracted in-browser. Only selected excerpts may be sent for optional AI candidate suggestions. State that search ranking is not a relevance judgment by TruthRx and that the product does not appraise a study or the claim.
 
 ### Sources
 
-Show `Connected now` for PubMed/NCBI only. Describe source ownership, record types, direct record links, and possible gaps. Use a separate “Not connected in this prototype” label if naming potential future sources is necessary. Do not include a list of institutional logos or imply permission, endorsement, or integration.
+Show `Available now` for Crossref with Europe PMC fallback and local PDF extraction. Describe source ownership, record types, direct record links, and possible gaps. Use a separate “Not connected in this prototype” label if naming potential future sources is necessary. Do not include a list of institutional logos or imply permission, endorsement, or integration.
 
 ### Platform, integrations, and teams
 
@@ -65,7 +65,7 @@ Explain the proposed evidence record connecting exact claim wording, permitted s
 
 ### Limitations
 
-Cover at least: no truth/falsity verdict; no medical advice; no diagnosis or treatment; no study-quality assessment; no consensus calculation; PubMed-only coverage; query and ranking limits; source availability and date; no personal or patient information; no saved search history or user account.
+Cover at least: no truth/falsity verdict; no medical advice; no diagnosis or treatment; no study-quality assessment; no consensus calculation; Europe PMC coverage limits; query and ranking limits; source availability and date; no personal or patient information; no saved search history or user account.
 
 ### About
 
@@ -77,7 +77,7 @@ Use only a real channel that the founder can receive. The TruthRx domain email a
 
 ### Privacy and terms
 
-Privacy content must document the claim request path, hosting provider, NCBI request, transient abuse limiting, lack of application database/accounts/analytics, and provider-side processing/retention to the extent verified from authoritative provider policy. Do not promise zero retention for third parties. State last review date and owner.
+Privacy content must document the claim request path, hosting provider, Crossref and Europe PMC requests, local PDF extraction, optional selected-text AI processing, transient abuse limiting, lack of application database/accounts/analytics, and provider-side processing/retention to the extent verified from authoritative provider policy. Do not promise zero retention for third parties. State last review date and owner.
 
 Terms must be reviewed for the relevant jurisdiction before being labeled final. They should describe an informational research prototype and disallow patient-specific submissions without implying that a disclaimer cures unsafe product behavior.
 
@@ -104,7 +104,7 @@ The previous prototype contained mock outbreak cards and ticker copy. Never port
 
 Public copy must match the deployed product and have an accountable owner. Use verbs `search`, `retrieve`, `show`, and `inspect`. Avoid `verify`, `fact-check`, `detect misinformation`, `prove`, `AI-powered`, `trust score`, and “accurate in seconds” for current functionality.
 
-For each PubMed result, show its title, journal, publication date, available authors, and direct PubMed URL. Label the records as query matches. Keep TruthRx interpretation separate from source content; the current product contains no interpretation layer.
+For each literature record, show its title, journal, publication date, available authors, and direct PubMed URL. Label the records as query matches. Keep TruthRx interpretation separate from source content; the current product contains no interpretation layer.
 
 Never invent live updates, product metrics, evidence classifications, accuracy, partner logos, endorsements, citations, testimonials, awards, or market validation. Do not present an empty result as evidence that a claim is false.
 
@@ -115,8 +115,8 @@ Current search path:
 ```text
 Visitor browser
   └─ POST /api/evidence (claim text; same-origin; bounded body/rate)
-       └─ NCBI E-utilities / PubMed (bounded query and required contact configuration)
-            └─ bibliographic records and direct PubMed links
+       └─ Crossref REST API with Europe PMC fallback; optional Vercel AI Gateway (selected passage only)
+            └─ bibliographic records and stable original-source links
 ```
 
 - No account, saved search, application database, uploaded file, advertising pixel, third-party analytics, or personalization is part of the current slice.
