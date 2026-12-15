@@ -5,7 +5,7 @@
 **Active goal:** Deliver a defensible, live TruthRx launch slice on `truthrx.tech`, with verified architecture, security/accessibility requirements, grounded financial assumptions, and application/demo materials.
 
 **Execution mode:** Single agent, sequential commits. The app, domain, and application are tightly coupled; parallel agents would increase integration and claim-consistency risk.
-**Current phase:** Launch slice implemented locally; dependency installation and verification are in progress. No release commit or updated deployment yet.
+**Current phase:** Launch slice is implemented, tested, and committed locally on the feature branch. No branch has been pushed and no deployment has been updated yet.
 
 ## Handoff first-read
 
@@ -28,11 +28,12 @@ Check `git status`, current branch, latest commit, DNS, and Vercel's latest depl
 - Local `main` points to the older three-commit history beginning at `fbafa70`; it has no merge base with the privacy-safe remote history. Do not merge these unrelated histories or force-push. Preserve local `main` until the owner confirms its recovery, then align local `main` to the reviewed remote `main`.
 - `codex/truthrx-launch-slice` is an isolated feature branch based on the published privacy-safe root. Intended flow: commit by tranche, push this branch for a Vercel preview, review a GitHub PR into `main`, then set GitHub's default branch and Vercel's Production Branch to `main`. No production-branch setting has been changed yet.
 - Baseline Vercel project: `truthrx`, Vite framework, latest deployment `READY`, source branch `codex/privacy-safe-push`, source commit `e332d85ce2a4c37a713ceba3c7d8372815512225`.
-- The launch-slice implementation is now present on `codex/truthrx-launch-slice`: TruthRx landing/search UI, bounded Vercel endpoint, PubMed adapter, SEO metadata, and automated API/provider tests. It has not yet been built or deployed.
+- The launch-slice implementation is present on `codex/truthrx-launch-slice`: TruthRx landing/search UI, bounded Vercel endpoint, PubMed adapter, SEO metadata, and automated API/provider/UI tests. Local production build and automated checks pass; the branch has not yet been pushed or deployed.
+- Local implementation commits: `4caec03` docs and handoff; `8bb386f` Bun lockfile standardization; `ebbed6f` PubMed endpoint; `869e329` baseline lint fixes; `06f9e03` TruthRx UI and metadata.
 - The deployed HTML metadata still identifies “TruthRx - Health Oracle,” says claims are fact-checked against WHO and journals “in seconds,” credits Lovable, and points social metadata at Lovable. These are release-blocking copy defects.
 - Vercel project aliases include `truthrx.vercel.app`; project SSO protection is enabled for aliases and configured to exempt custom domains.
 - DNS lookup returned apex A record `216.198.79.1`. Vercel's project domain list did not yet include `truthrx.tech` when last inspected. Domain assignment, TLS, and public access remain unverified.
-- No local `.vercel/project.json` is present. Vercel CLI is unavailable in this workspace; use the connected Vercel tools or dashboard.
+- No local `.vercel/project.json` is present. The connected Vercel tools confirm the current production deployment source branch; use those tools or the Vercel dashboard to change the Production Branch after GitHub `main` is ready.
 - The user is setting up a `truthrx.tech` email alias and asked us to hold off on it as NCBI's developer contact. Do not invent a contact address or call NCBI until `NCBI_CONTACT_EMAIL` is supplied and configured server-side. The endpoint currently returns an explicit 503 without that setting.
 - Bun is the canonical package manager because Vercel prioritizes the checked-in `bun.lock`. The stale npm lock and obsolete binary Bun lock have been removed; use `bun install --frozen-lockfile` for a clean install.
 
@@ -53,7 +54,7 @@ This is a reversible launch-slice decision, not the final TruthRx platform strat
 - [x] Set WCAG 2.2 AA as the design/verification target; do not claim conformance before checks.
 - [x] Create simulated-use test scenarios and release smoke-test plan.
 - [ ] Finish private assumptions and bottom-up financial analysis with sourced inputs.
-- [ ] Commit this tranche separately from product code.
+- [x] Commit this tranche separately from product code.
 
 ### T1 — Evidence-search implementation (local work present; verification pending)
 
@@ -61,7 +62,7 @@ This is a reversible launch-slice decision, not the final TruthRx platform strat
 - [x] Implement bounded same-origin `POST /api/evidence` Vercel function and schema validation.
 - [ ] Include NCBI `tool` and approved developer contact; no placeholder email. Blocked on the user's pending alias.
 - [x] Implement empty, loading, valid result, no-result, configuration, timeout, and upstream failure states.
-- [x] Add automated tests for input, provider normalization, and failure paths; execution pending dependencies.
+- [x] Add and run automated tests for input, provider normalization, UI states, and failure paths; 16 tests pass.
 
 ### T2 — Product identity and disclosure (local work present; copy review pending)
 
@@ -76,7 +77,6 @@ This is a reversible launch-slice decision, not the final TruthRx platform strat
 - [x] Run the requested automated checks: 16 tests pass, production build succeeds, client and API TypeScript checks pass, and lint exits successfully with seven existing Fast Refresh warnings in UI primitives.
 - [ ] Run a real-provider test and production search after NCBI contact email is configured; no real NCBI calls have been made.
 - [ ] Complete browser visual, keyboard, screen-reader, contrast, mobile, and reduced-motion checks.
-- [ ] Complete keyboard, screen-reader, contrast, mobile, and reduced-motion checks.
 - [ ] Review the slice against relevant ASVS controls and record exceptions.
 - [ ] Merge reviewed feature work into GitHub `main`, set GitHub default branch and Vercel Production Branch to `main`, and verify the production source commit.
 - [ ] Attach `truthrx.tech` to the existing TruthRx Vercel project; set registrar DNS only to the exact values Vercel provides.
@@ -104,10 +104,12 @@ This is a reversible launch-slice decision, not the final TruthRx platform strat
 
 Use small sequential commits with the repo-local GitHub `noreply` identity. Keep this feature branch away from production until the reviewed PR has been merged into `main` and Vercel's Production Branch is pointed to `main`:
 
-1. `docs: define launch slice architecture and release gates`
-2. `feat: add PubMed evidence search endpoint`
-3. `feat: replace mock UI with TruthRx evidence workflow`
-4. `docs: add market model and application demo materials` (private model remains untracked; commit only public narrative artifacts approved by owner)
+1. `docs: define TruthRx launch slice and handoff workflow` — `4caec03`
+2. `chore: standardize dependency installation on Bun` — `8bb386f`
+3. `feat: add bounded PubMed evidence search endpoint` — `ebbed6f`
+4. `chore: fix existing lint errors` — `869e329`
+5. `feat: replace mock landing page with evidence search` — `06f9e03`
+6. Add private market assumptions and application/deck materials in a later tranche; keep private inputs out of Git.
 
 Never force-push `main`. Work on `codex/truthrx-launch-slice`; publish a branch or PR only after checking that ignored `private/` files are absent from the staged tree.
 
