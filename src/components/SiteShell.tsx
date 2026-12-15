@@ -125,7 +125,7 @@ function SiteFooter() {
             <BrandMark /><span>TruthRx</span>
           </Link>
           <p>Evidence infrastructure for public health claims. Trace the source, keep the context, and preserve the review.</p>
-          <p className="footer-boundary">Today: PubMed record search. Future source, review, API, MCP, and browser workflows remain planned or under exploration.</p>
+          <p className="footer-boundary">Today: Europe PMC search, local PDF text extraction, and optional AI claim suggestions. Future API, MCP, and browser workflows remain planned or under exploration.</p>
         </div>
         <div className="footer-link-group">
           <h2>Platform</h2>
@@ -157,7 +157,7 @@ function SiteFooter() {
       </div>
       <div className="site-footer__bottom">
         <span>© {year} TruthRx</span>
-        <span>PubMed is maintained by the U.S. National Library of Medicine; TruthRx is independent.</span>
+        <span>Europe PMC is an EMBL-EBI service; TruthRx is independent. PubMed may be linked as a source record.</span>
         <Link to="/sources">Attribution</Link>
       </div>
     </footer>

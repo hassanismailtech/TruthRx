@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { PageMeta } from "./PageMeta";
 import "./PlatformPages.css";
 
-type CapabilityState = "Configuration pending" | "Planned" | "Under exploration";
+type CapabilityState = "Available now" | "Configuration pending" | "Planned" | "Under exploration";
 
 function CapabilityTag({ state }: { state: CapabilityState }) {
   return <span className={`capability-tag capability-tag--${stateSlug(state)}`}><span aria-hidden="true" />{state}</span>;
@@ -42,7 +42,7 @@ function PageMetaBlock({ title, description, path }: { title: string; descriptio
 export function PlatformPage() {
   const stages = [
     { number: "01", title: "Capture the claim", state: "Planned" as const, text: "Keep the original public wording, where it appeared, when it was submitted, and the context needed to understand what is being said." },
-    { number: "02", title: "Connect the evidence", state: "Configuration pending" as const, text: "The PubMed adapter and endpoint are implemented. Production requests remain disabled until NCBI contact details are configured; this is a starting adapter, not full coverage." },
+    { number: "02", title: "Connect the evidence", state: "Available now" as const, text: "Europe PMC literature search and local PDF text extraction are available. This is a starting source adapter, not full coverage or a claim assessment." },
     { number: "03", title: "Review in context", state: "Planned" as const, text: "A reviewer would inspect the evidence, record disagreement and limitations, and decide what can responsibly be shared." },
     { number: "04", title: "Keep the history", state: "Under exploration" as const, text: "Evidence changes. A future record could preserve who reviewed it, what changed, and when a correction or new source reopened the question." },
   ];
@@ -54,14 +54,14 @@ export function PlatformPage() {
 
       <section className="platform-now" aria-labelledby="now-title">
         <div className="platform-now__stamp"><span className="platform-live-dot" /> CURRENT PRODUCT</div>
-        <div><p className="platform-section-kicker">A real first slice, with a clear boundary</p><h2 id="now-title">Start with discovery.<br />Build toward evidence operations.</h2><p>The first product surface is a public-claim search that returns bibliographic matches from PubMed when its source contact is configured. The adapter and endpoint are built, but production requests are currently disabled. It does not assess a claim, grade a paper, or save a review history. This is the first connection in a larger system—not the definition of the company.</p><Link className="platform-text-link" to="/#search">Explore the current search <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
-        <aside className="platform-now__product"><div className="platform-now__product-head"><BookOpenText size={21} /><span>FIRST PRODUCT SURFACE</span><CapabilityTag state="Configuration pending" /></div><div className="product-record"><span>QUERY</span><strong>Public health claim</strong><div className="product-record__line" /><span>SOURCE CONNECTOR</span><strong>PubMed · NCBI</strong><small>Bibliographic matches only · no conclusion</small></div><div className="platform-now__foot"><span>Contact configuration pending</span><span>01 adapter</span></div></aside>
+        <div><p className="platform-section-kicker">A real first slice, with a clear boundary</p><h2 id="now-title">Start with discovery.<br />Build toward evidence operations.</h2><p>The current product lets visitors search Europe PMC for biomedical literature, extract selectable text from a local PDF, and optionally get candidate claims from a selected passage when AI Gateway is configured. It does not assess a claim, grade a paper, or save a review history. This working slice is a starting point for a larger evidence system, not the definition of the company.</p><Link className="platform-text-link" to="/#search">Explore the current search <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <aside className="platform-now__product"><div className="platform-now__product-head"><BookOpenText size={21} /><span>FIRST PRODUCT SURFACE</span><CapabilityTag state="Available now" /></div><div className="product-record"><span>QUERY</span><strong>Public health claim</strong><div className="product-record__line" /><span>SOURCE CONNECTOR</span><strong>PubMed · NCBI</strong><small>Bibliographic matches only · no conclusion</small></div><div className="platform-now__foot"><span>AI suggestions optional</span><span>01 live source</span></div></aside>
       </section>
 
       <section className="platform-process" aria-labelledby="process-title">
         <div className="platform-section-head"><div><p className="platform-section-kicker">The system we are exploring</p><h2 id="process-title">A claim is more than a search query.</h2></div><p>Retrieval finds material. Evidence operations preserve the chain of context, review, and change.</p></div>
         <div className="evidence-timeline">{stages.map((stage) => <article className={`timeline-stage timeline-stage--${stateSlug(stage.state)}`} key={stage.number}><div className="timeline-stage__top"><span>{stage.number}</span><CapabilityTag state={stage.state} /></div><h3>{stage.title}</h3><p>{stage.text}</p></article>)}</div>
-        <p className="platform-footnote">The stages after PubMed search are product hypotheses, not current functionality or a delivery promise.</p>
+        <p className="platform-footnote">The stages marked planned or exploratory are product hypotheses, not current functionality or a delivery promise.</p>
       </section>
 
       <section className="platform-thesis" aria-labelledby="thesis-title">
