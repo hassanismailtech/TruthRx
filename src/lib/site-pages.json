@@ -1,0 +1,86 @@
+[
+  {
+    "path": "/",
+    "title": "TruthRx — Evidence infrastructure for health claims",
+    "description": "TruthRx is building a traceable evidence and review layer for public health claims. Explore the current PubMed prototype and the wider platform thesis.",
+    "index": true
+  },
+  {
+    "path": "/platform",
+    "title": "TruthRx platform — Evidence infrastructure for health claims",
+    "description": "TruthRx is building a traceable evidence and review layer for public health claims. Explore the platform thesis and see what exists today.",
+    "index": true
+  },
+  {
+    "path": "/integrations",
+    "title": "Integrations — TruthRx",
+    "description": "Explore TruthRx's planned source adapters, API, MCP, and user-controlled browser integrations. None are currently available as public integrations.",
+    "index": true
+  },
+  {
+    "path": "/teams",
+    "title": "For teams — TruthRx",
+    "description": "TruthRx is exploring evidence workflows for health communicators, fact-checkers, editors, NGOs, and public-health teams.",
+    "index": true
+  },
+  {
+    "path": "/methodology",
+    "title": "Methodology — TruthRx",
+    "description": "How TruthRx currently searches PubMed records, what it returns, and what it does not assess.",
+    "index": true
+  },
+  {
+    "path": "/sources",
+    "title": "Sources — TruthRx",
+    "description": "TruthRx currently searches PubMed records through NCBI E-utilities. See attribution and source limitations.",
+    "index": true
+  },
+  {
+    "path": "/limitations",
+    "title": "Limitations — TruthRx",
+    "description": "Understand what TruthRx's PubMed search can and cannot establish. It is not a claim verdict or medical advice.",
+    "index": true
+  },
+  {
+    "path": "/about",
+    "title": "About — TruthRx",
+    "description": "TruthRx is a founder-built prototype for finding biomedical source records related to public health claims.",
+    "index": true
+  },
+  {
+    "path": "/contact",
+    "title": "Contact — TruthRx",
+    "description": "Contact the founder of TruthRx through a verified public profile. Do not share patient or private health details.",
+    "index": true
+  },
+  {
+    "path": "/corrections",
+    "title": "Corrections — TruthRx",
+    "description": "How to raise a concern about a TruthRx page or source link. There are no public claim verdicts in the current prototype.",
+    "index": true
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy — TruthRx",
+    "description": "Privacy information for the current TruthRx prototype, including search text, hosting, PubMed requests, and data storage.",
+    "index": true
+  },
+  {
+    "path": "/terms",
+    "title": "Terms — TruthRx",
+    "description": "Current service boundaries for the TruthRx evidence-search prototype. Final terms require legal review.",
+    "index": true
+  },
+  {
+    "path": "/accessibility",
+    "title": "Accessibility — TruthRx",
+    "description": "TruthRx targets WCAG 2.2 AA. Manual accessibility review is in progress; no conformance claim is made.",
+    "index": true
+  },
+  {
+    "path": "/alerts",
+    "title": "Alerts unavailable — TruthRx",
+    "description": "TruthRx does not currently offer a live health alert feed.",
+    "index": false
+  }
+]

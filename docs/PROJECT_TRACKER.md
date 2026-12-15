@@ -38,7 +38,7 @@ The hypothesized durable layer is the health-specific provenance and review mode
 - [x] Correct public product/technical docs so the PubMed slice is clearly distinguished from the platform thesis.
 - [ ] Ship a richer, evidence-led public story with a deliberate visual system, full navigation, and useful platform/integrations/team pages.
 - [ ] Keep `Available now`, `Planned`, and `Under exploration` distinct in every public capability claim.
-- [ ] Fix route-specific SEO metadata for direct deep links; current SPA shell initially returns root metadata to crawlers.
+- [x] Generate route-specific title, description, canonical, social, and robots metadata in each static route document at build time.
 - [ ] Review new pages at desktop, tablet, and mobile widths; keyboard and reduced-motion behavior.
 - [ ] Merge the website tranche to `main`; verify the resulting Production commit and custom-domain pages.
 
@@ -49,6 +49,18 @@ The hypothesized durable layer is the health-specific provenance and review mode
 - [ ] Write a private evidence register and bottom-up market/economics model with sourced counts, pricing hypotheses, sensitivity, cost assumptions, and refresh triggers. No TAM, ARR, or valuation claims until inputs are defensible.
 - [ ] Finalize the system-level technical PRD and architecture against the selected workflow: claim/evidence/review state model, provider adapters, API/MCP permissions and schema, data lifecycle, model evaluation, source rights, observability, abuse controls, localization, performance, cost, and recovery.
 - [ ] Build synthetic end-to-end scenarios and source-grounded evaluation cases before adding models, persistence, organization tenancy, extensions, or additional sources.
+
+## Executive-team skill work and evidence outputs
+
+The local `startup-executive-team` skill was applied to this work; the skill file itself remains in the founder's local skills folder and is not copied into the public repository. Its concrete outputs are tracked here:
+
+- **Coordinator / strategy:** restore the ambition of health-claim evidence infrastructure while keeping the health wedge, customer validation, and current slice distinct. See [PRD](PRD.md), [technical PRD](TECHNICAL_PRD.md), and [architecture](ARCHITECTURE.md).
+- **Product + design:** public route map, capability-state rules, visual system, and implemented platform/integration/team pages. See [design system](DESIGN.md) and [website architecture](WEBSITE_ARCHITECTURE.md).
+- **Market + finance:** private, source-linked desk research and a bottom-up model-input ledger at `private/STRATEGY_RESEARCH_2026-12.md`, linked from `private/FINANCIAL_AND_MARKET.md`. These are ignored by Git. The current evidence does not support a defensible TAM/SAM/SOM or revenue forecast; the prior arbitrary account-count/contract-value examples are not investor projections.
+- **Independent AI research pass:** one scoped AI research contributor reviewed primary sources and the existing private financial notes. It found WHO's Africa Misinformation Portal already covers an overlapping public-health response workflow for approved staff/partners, so TruthRx must not position as a generic AI fact-checker or imply displacement. The contributor is not a human adviser and no interviews were completed.
+- **Engineering:** separate static metadata is generated for direct routes; new marketing routes are clearly distinguished from deployed integrations. The product still has only a PubMed adapter, and its contact configuration is pending.
+
+Primary-source context in the private brief: [WHO Africa Infodemic Response Alliance](https://www.afro.who.int/aira), [WHO Africa Misinformation Portal](https://www.afro.who.int/aira/amp), [WHO infodemic topic](https://www.who.int/health-topics/infodemic), and the SEC's [2026 alleged social-platform investment-fraud cases](https://www.sec.gov/newsroom/press-releases/2026-95-sec-charges-multiple-entities-fraud-schemes-totaling-least-15-million-used-whatsapp-other-platforms). These sources provide context, not TruthRx market size, Nigerian demand, or revenue evidence.
 
 ## Decisions and constraints
 

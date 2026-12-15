@@ -11,18 +11,20 @@ This specification defines TruthRx's own visual language, shared components, pag
 
 ### Product idea
 
-TruthRx makes the path from a public health claim to source records easier to inspect. The interface should feel like an annotated evidence file: clear enough for a first-time visitor, structured enough for a researcher, and modest about what a search result can establish.
+TruthRx's product thesis is evidence infrastructure: preserve a public claim's wording and provenance, connect it to inspectable sources, and keep human review and corrections attached over time. Health is the starting domain; finance and other consequential domains are exploratory expansion questions that need their own sources, buyers, safeguards, and validation. The live product is only a PubMed search adapter, currently awaiting NCBI contact configuration.
 
 ### Visual idea
 
-Treat each page as an editorial field note supported by a precise product interface. A consistent left reading axis anchors headlines and explanations; a second column carries a working search surface, source record, comparison, or diagram. Large serif headlines create human warmth; a clean sans-serif system handles navigation, product controls, citations, and dense explanatory text. Saturated blue gives the system its own presence. White paper, pale blue panels, navy sections, fine rules, and deliberate asymmetry provide rhythm without decorative noise.
+The signature device is a claim-to-source trail: one marked claim connects through visible nodes to sources, human review, and a durable history. Draw that path with TruthRx's open citation-frame mark, circular source nodes, and a continuous route line. It should read as evidence and provenance, never as a medical seal or a truth score. Use the visual density and strong product storytelling of modern infrastructure brands as inspiration, while keeping TruthRx's own name, diagram language, copy, and system.
+
+Keep the original blue editorial voice, but give it more scale and energy: a large, confident headline; saturated cobalt product fields; deep navy technical chapters; pale blue and mint reading surfaces; and a restrained violet or coral accent to distinguish proposed system layers. A grid-aligned hero can pair a real product surface or an honestly labeled system diagram with generous, readable copy. Alternate white, pale color, and dark chapters so the long page has contrast and momentum. Use layered cards, visible borders, and soft elevation to organize real information. Motion is limited to small trail-node drift, hover lift, and menu transitions; the site remains fully readable and navigable without motion.
 
 ### What the site should communicate
 
-1. A visitor can search a short public health claim and inspect matching PubMed records.
-2. TruthRx is a source-discovery prototype; it does not evaluate truth, evidence quality, consensus, or medical relevance.
-3. Source provenance, dates, constraints, and limitations are visible at the point of use.
-4. The wider ambition is to help people and organizations work with health information responsibly. It is a direction, not a shipped platform or a validated market claim.
+1. TruthRx is building a traceable evidence layer for public-health claims.
+2. The live product surface is a bounded PubMed adapter; production contact configuration is pending.
+3. Evidence retrieval is distinct from human assessment; no verdict, study-quality grade, consensus score, or medical advice is produced.
+4. APIs, MCP tools, team review, correction history, browser/social intake, and finance or other domains are planned or exploratory—not shipped integrations or validated demand.
 
 ## 2. Brand principles
 
@@ -60,7 +62,13 @@ Color values are source tokens. Components should consume semantic tokens below 
 | `ink-600` | `#586A80` | Secondary labels; never for small text on a colored surface without contrast check |
 | `line-300` | `#D6E0EC` | Borders and dividers |
 | `line-200` | `#E6EDF5` | Quiet separators |
-| `teal-700` | `#087D83` | Source/provenance annotation accent, used sparingly |
+| `teal-700` | `#087D83` | Source/provenance annotation accent |
+| `violet-700` | `#6844B8` | Planned/exploratory system layers; not a verdict status |
+| `violet-050` | `#F8F5FF` | Soft chapter field |
+| `coral-300` | `#F0A9E6` | Small brand spark on a dark system diagram |
+| `teal-050` | `#F2FBFA` | Integration chapter field |
+| `teal-300` | `#74D8CB` | Positive interaction or provenance accent |
+| `amber-050` | `#FFF5DC` | Configuration-pending or open-question state |
 | `focus` | `#C45D00` | High-visibility keyboard focus ring |
 | `error-800` | `#9E2F2F` | Error text and error border |
 | `error-050` | `#FFF3F1` | Error surface |
@@ -88,7 +96,8 @@ Color values are source tokens. Components should consume semantic tokens below 
 - Blue means brand or interaction, not “verified.” Teal is a small provenance accent only.
 - Evidence states are written in words and explained in context. Do not encode a claim's truth value by color.
 - Do not use bright red alert strips, blinking dots, or “breaking” badges without a real, sourced, current alert service.
-- Do not use gradients, glow, glass effects, or colored shadow halos. Use solid fields, a crisp border, and the actual product surface for depth.
+- Use restrained, low-contrast gradients only on large hero/chapter fields; they must not reduce text contrast or mimic another brand's artwork. Do not use glow or glass effects.
+- Use elevation tokens only to separate a real product surface, active menu, or highlighted card from its surrounding field. No colored shadow halos; keep shadows soft, directional, and consistent.
 - Text, icons, controls, and focus states must meet WCAG 2.2 AA contrast requirements; verify combinations rather than inferring from palette names.
 
 ## 5. Typography
@@ -150,7 +159,7 @@ Use content-led breakpoints where the layout breaks. Avoid device-specific assum
 
 - Main surface radius: `0.5rem` (8px). Input and button radius: `0.375rem` (6px). Large feature panel: `0.75rem` (12px). Keep the same radius role consistent across the site.
 - Standard border: 1px `line-300`. Use 2px borders only for focus, selected states, or a deliberate editorial frame.
-- Resting surfaces are flat. Use no box shadow on ordinary cards. A popover or menu may use `0 12px 32px rgb(16 42 84 / 0.14)` with a visible border.
+- Use one consistent subtle card elevation for highlighted product panels and dropdown menus, with a visible border. Content cards can stay flat when the section field already creates separation.
 - Use Lucide icons already installed. Icons are 18px inline, 20px in controls, 24px only in a feature visual. Never place an icon in a decorative tinted square by default.
 - Icons support text; they do not replace labels. Product diagrams use custom SVG with accessible text alternatives.
 
@@ -167,8 +176,8 @@ Use content-led breakpoints where the layout breaks. Avoid device-specific assum
 ## 9. Motion and interaction
 
 - Motion explains a transition or acknowledges an action; it is not a substitute for visual hierarchy.
-- Default transition: 160ms ease-out for hover/focus/press. Page-level section reveal is optional and limited to 240ms; content remains visible without animation.
-- Do not use autoplay video, a moving ticker, scroll-jacking, parallax, looping background motion, or fake alert activity.
+- Default transition: 160–200ms ease-out for hover/focus/press. Use very slow, low-amplitude motion only on the evidence-trail diagram; content remains visible without animation.
+- Do not use autoplay video, a moving ticker, scroll-jacking, parallax, or fake alert activity.
 - A search submits on explicit action or Enter. It must not auto-submit while typing.
 - Loading uses a labeled inline status and a restrained spinner; it does not pulse indefinitely without text.
 - All controls have hover, focus-visible, active, disabled, and error behavior. Focus uses a 3px `focus` ring with 2px offset and remains visible against both light and dark surfaces.

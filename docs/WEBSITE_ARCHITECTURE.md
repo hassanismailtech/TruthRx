@@ -34,19 +34,14 @@ Routes such as `/claims/{slug}`, sign-in/workspace pages, actual API reference, 
 ### Header
 
 - Brand mark + TruthRx wordmark → `/`.
-- Primary routes use accessible dropdowns: `Platform` → `/platform`, `/methodology`, `/sources`; `For teams` → `/teams`; `Developers` → `/integrations`.
+- Primary routes use accessible dropdowns: `Platform` → `/platform`, `/methodology`, `/sources`, `/limitations`; `For teams` → `/teams`; `Developers` → `/integrations` and the public GitHub repository. `About` links directly to `/about`.
 - Main action: `Search a claim` → `/#search`.
 - On narrow screens, replace inline links with a keyboard-operable menu. Maintain current-route state using `aria-current="page"`.
 - Do not show login, pricing, API documentation, alerts ticker, or an unimplemented beta/waitlist action. Dropdowns must link only to implemented public pages.
 
 ### Footer
 
-Four clear groups:
-
-1. Product description and a concise “search, not a verdict” boundary.
-2. Product routes: Search, Method, Sources, Limitations.
-3. Trust routes: Privacy, Terms, Accessibility, Corrections.
-4. Project routes: About, Contact, and verified public profiles if approved.
+The footer has a brand introduction followed by four link groups: Platform, Trust, Workflows, and Project. Use the groups implemented in `SiteShell`; do not duplicate links simply to fill space. Include the current PubMed-only boundary and clearly mark future integrations and review workflows as planned or under exploration. A verified public profile may be added only after confirming the URL and attribution.
 
 Add source attribution next to returned records and a full NCBI/PubMed attribution on `/sources`. Do not use institutional seals or present source organizations as partners.
 
@@ -97,7 +92,7 @@ The previous prototype contained mock outbreak cards and ticker copy. Never port
 ## 4. Search engine and sharing rules
 
 - Canonical production host: `https://www.truthrx.tech`; apex redirects to this host.
-- Every indexable route gets a unique title, description, canonical URL, and Open Graph/Twitter metadata. The current static shell emits root metadata before client routing; route-specific metadata must be server-rendered or prerendered before claiming complete SEO for deep routes.
+- Every indexable route gets a unique title, description, canonical URL, and Open Graph/Twitter metadata. `scripts/prerender-routes.mjs` writes route-specific metadata into static HTML for each listed public route; verify the generated files after each build and keep `src/lib/site-pages.json` aligned with the sitemap and implemented routes.
 - `sitemap.xml` contains only public canonical routes listed above that have been implemented and approved. Exclude `/alerts`, `*`, API routes, search text, and private material.
 - Search query text stays in the POST body; never place it in URL parameters, metadata, logs, or analytics.
 - `robots.txt` controls crawler behavior only; it is not an access control mechanism.

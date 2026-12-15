@@ -77,7 +77,7 @@ Final requirements depend on discovery. Any selected workflow must:
 
 ## 8. Deployment boundary
 
-The current TruthRx project is hosted on Vercel and uses a Vercel Node.js Function for the bounded PubMed search. `truthrx.vercel.app` is the known project alias. The custom domain `truthrx.tech`, production TLS, public access, and configured server environment must each be verified before describing them as live. Do not place long-running or sensitive jobs in a client-only flow.
+The current TruthRx project is hosted on Vercel and uses a Vercel Node.js Function for the bounded PubMed search. Production is connected to GitHub `main` and served at `https://www.truthrx.tech`; `truthrx.vercel.app` is also a project alias. The NCBI contact environment variable remains unset, so upstream search requests fail closed until the founder configures a verified domain email. Do not place long-running or sensitive jobs in a client-only flow.
 
 ## 9. Decisions required before implementation
 

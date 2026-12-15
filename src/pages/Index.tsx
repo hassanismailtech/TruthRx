@@ -160,15 +160,15 @@ function EvidencePath() {
       <div className="section-rail"><span>Current workflow</span></div>
       <div className="section-main">
         <div className="section-heading-row">
-          <div><p className="eyebrow-line">From wording to source record</p><h2 id="path-title">A search is a starting point.</h2></div>
-          <Link className="text-link" to="/methodology">Read the method <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <div><p className="eyebrow-line">The direction: claim to context</p><h2 id="path-title">A search is the first link.</h2></div>
+          <Link className="text-link" to="/platform">See the platform thesis <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
         <div className="path-diagram" aria-label="TruthRx search process">
-          <article className="path-step"><span className="path-step__index">01</span><div className="path-step__icon"><FileSearch2 size={21} aria-hidden="true" /></div><h3>Enter a public claim</h3><p>Use a short statement. Leave out private or patient information.</p></article>
+          <article className="path-step"><span className="path-step__index">01</span><div className="path-step__icon"><FileSearch2 size={21} aria-hidden="true" /></div><h3>Keep the claim in context</h3><p>A future claim record should preserve the original public wording, source, time, and context.</p></article>
           <span className="path-connector" aria-hidden="true" />
-          <article className="path-step path-step--active"><span className="path-step__index">02</span><div className="path-step__icon"><BookOpenText size={21} aria-hidden="true" /></div><h3>Search PubMed</h3><p>TruthRx requests a small set of matching literature records.</p></article>
+          <article className="path-step path-step--active"><span className="path-step__index">02</span><div className="path-step__icon"><BookOpenText size={21} aria-hidden="true" /></div><h3>Find evidence sources</h3><p>Today the prototype searches PubMed for bibliographic matches; source-contact setup is pending.</p></article>
           <span className="path-connector" aria-hidden="true" />
-          <article className="path-step"><span className="path-step__index">03</span><div className="path-step__icon"><ExternalLink size={21} aria-hidden="true" /></div><h3>Review the original</h3><p>Open each source and consider its methods, date, and context.</p></article>
+          <article className="path-step"><span className="path-step__index">03</span><div className="path-step__icon"><ExternalLink size={21} aria-hidden="true" /></div><h3>Review, update, correct</h3><p>Human assessment and correction history are the intended next layer, not part of the search prototype.</p></article>
         </div>
         <p className="path-boundary"><CircleHelp size={17} aria-hidden="true" /> A matching record does not tell you whether the claim is accurate.</p>
       </div>
@@ -181,14 +181,14 @@ const Index = () => (
     <PageMeta title="TruthRx — Find the sources behind health claims" description="Search public health claims against PubMed records. Follow source links and review the evidence in context; TruthRx does not issue claim verdicts." path="/" />
     <section className="home-hero" aria-labelledby="hero-title">
       <div className="home-hero__copy">
-        <p className="hero-context"><span className="hero-context__mark" aria-hidden="true" /> Evidence discovery for public health</p>
-        <h1 id="hero-title">Follow health claims to the source.</h1>
-        <p className="hero-lead">Search biomedical literature related to a public health statement. See the record, open the source, and understand what this search can—and cannot—tell you.</p>
+        <p className="hero-context"><span className="hero-context__mark" aria-hidden="true" /> Evidence infrastructure, starting with health</p>
+        <h1 id="hero-title">Claims move.<br />Evidence follows.</h1>
+        <p className="hero-lead">A health claim can move through a community, newsroom, and public response faster than its source trail. TruthRx is building evidence infrastructure that keeps the wording, sources, human review, and corrections connected.</p>
         <div className="hero-actions">
-          <a className="primary-button" href="#search">Search a claim <ArrowDownRight size={17} aria-hidden="true" /></a>
-          <Link className="secondary-button" to="/methodology">Explore the method <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link className="primary-button" to="/platform">Explore the platform <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <a className="secondary-button" href="#search">See the first product slice <ArrowDownRight size={16} aria-hidden="true" /></a>
         </div>
-        <p className="hero-limit">A source finder, not a medical authority or truth detector.</p>
+        <p className="hero-limit">Today: PubMed records only. No automated verdict, medical advice, or saved claim history.</p>
       </div>
       <div className="hero-visual" aria-label="Illustration of a health claim linked to a PubMed source record">
         <div className="hero-visual__caption"><span>WORKFLOW DIAGRAM</span><span>QUERY → SOURCE</span></div>
@@ -204,18 +204,18 @@ const Index = () => (
       </div>
     </section>
 
-    <div className="home-band" aria-label="Current product boundaries">
-          <div><strong>One source in scope</strong><span>PubMed via NCBI E-utilities</span></div>
-          <div><strong>Source-linked records</strong><span>Bibliographic matches, not a verdict</span></div>
-          <div><strong>Privacy by default</strong><span>No account or saved search history</span></div>
+    <div className="home-band" aria-label="TruthRx product principles">
+          <div><strong>Trace the claim</strong><span>Keep original wording and public context attached</span></div>
+          <div><strong>Inspect the evidence</strong><span>Follow dated sources instead of opaque truth scores</span></div>
+          <div><strong>Preserve human judgment</strong><span>Review, disagreement, and correction belong in the record</span></div>
     </div>
 
     <EvidenceSearch />
     <EvidencePath />
 
     <section className="scope-band" aria-labelledby="scope-title">
-      <div className="scope-band__label"><span className="scope-mark" aria-hidden="true">!</span><span>Scope matters</span></div>
-      <div className="scope-band__copy"><h2 id="scope-title">A search match is not a conclusion.</h2><p>TruthRx currently retrieves bibliographic records from PubMed. It does not assess whether a claim is true, grade study quality, calculate consensus, or give medical advice.</p><Link className="light-link" to="/limitations">See the limitations <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+      <div className="scope-band__label"><span className="scope-mark" aria-hidden="true">!</span><span>Trust starts with boundaries</span></div>
+      <div className="scope-band__copy"><h2 id="scope-title">Evidence is not a verdict.</h2><p>TruthRx currently retrieves bibliographic records from PubMed. It does not assess whether a claim is true, grade study quality, calculate consensus, or give medical advice. The longer-term platform is designed around traceability and accountable review, not an automated truth score.</p><Link className="light-link" to="/limitations">See the current limitations <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
     </section>
 
       <section className="source-feature section-frame" aria-labelledby="source-title">
@@ -227,7 +227,7 @@ const Index = () => (
     </section>
 
     <section className="closing-cta" aria-labelledby="closing-title">
-      <div className="closing-cta__index">TRUTHRX / EVIDENCE SEARCH</div><div><h2 id="closing-title">Start with a source. Keep the context.</h2><p>Search a public claim and follow the results to their original records.</p></div><a className="closing-cta__button" href="#search">Search PubMed <ArrowUpRight size={17} aria-hidden="true" /></a>
+      <div className="closing-cta__index">TRUTHRX / EVIDENCE INFRASTRUCTURE</div><div><h2 id="closing-title">Health is chapter one.</h2><p>We are validating the first workflow before expanding the evidence layer to more sources, teams, and consequential domains.</p></div><Link className="closing-cta__button" to="/teams">Who we are building with <ArrowUpRight size={17} aria-hidden="true" /></Link>
     </section>
   </main>
 );

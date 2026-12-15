@@ -131,12 +131,13 @@ The following are roadmap hypotheses, not shipped features or commitments:
 3. **Human review:** support accountable reviewer notes, decisions, second review, corrections, and shareable evidence packets if teams confirm that workflow.
 4. **Integration surface:** evaluate a documented API and MCP tools for source-backed evidence retrieval, followed by browser or social intake where platform terms, privacy, and user control permit.
 5. **Operations:** consider alerts, multilingual workflows, and organization-level coordination only when a specific operator, update cadence, support model, and public benefit are established.
+6. **Cross-domain question:** a domain-neutral provenance core may later support other consequential public claims, including finance, but TruthRx is health-first today. Finance requires separate source authorities, evidence standards, buyer research, safety rules, expert review, and a brand decision before it becomes a product commitment.
 
 The integration concept is not to replace general web search, crawling, or search infrastructure. TruthRx's proposed layer is the health-claim-specific provenance and review model above interchangeable retrieval providers. This differentiation is a hypothesis to validate, not a moat claim.
 
-## 13. Hosting and deployment preference
+## 13. Hosting and deployment
 
-Vercel is the preferred host. TruthRx will use a separate Vercel project connected to this repository; no project or production domain is configured yet. Confirm the final app structure, data flow, environment variables, domain, and privacy requirements before publishing a deployment.
+The current application is deployed on the existing Vercel project at `https://www.truthrx.tech`, connected to this repository. Production deployment must originate from GitHub `main`; `codex/*` branches are for review and Preview only. The NCBI developer-contact environment variable remains unset pending the founder's verified domain email alias, so the endpoint returns `503 service_not_configured` until configured.
 
 ## 14. Release gates
 

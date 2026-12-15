@@ -56,7 +56,7 @@ No database, user accounts, claim history, model provider, analytics, arbitrary-
 - Keep the existing React 18, TypeScript, and Vite client.
 - Use a Vercel Node function under `/api`; do not introduce a separate service for this slice.
 - Keep `NCBI_CONTACT_EMAIL` in Vercel server-side environment configuration only. Never expose it through `VITE_*` variables or the client bundle.
-- Keep all Vercel aliases and custom domain routing within the existing `truthrx` Vercel project. Add `truthrx.tech` only after the app copy and core flow are safe to expose.
+- Keep Vercel aliases and custom domain routing within the existing `truthrx` Vercel project. Production is live at `https://www.truthrx.tech`; Production deploys must come from GitHub `main`.
 - The actual long-term domain, storage, user identity, and service-region choices remain subject to product discovery and privacy review.
 
 ## Failure and recovery behavior
