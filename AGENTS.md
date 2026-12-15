@@ -9,8 +9,8 @@
 
 ## Implementation boundaries
 
-- The checked-in application is a frontend prototype with demonstration data. Do not describe it as a functioning verification, medical, or AI service.
-- Do not add a backend, database, authentication, model provider, source crawler, or production deployment until the product direction, architecture, and technical requirements are finalized by the owner.
+- The checked-in application implements a bounded, source-linked PubMed evidence search. Do not describe it as a functioning fact-check, medical, or AI service; it does not assess claims or provide medical advice.
+- Keep the live slice within `docs/ARCHITECTURE.md`. Do not expand it into a verdict engine, database, authentication, model provider, source crawler, or wider platform without a new approved architecture and technical requirements.
 - Keep secrets out of browser code, Git, and logs. External service credentials belong in server-side environment configuration after an approved architecture exists.
 - Preserve the distinction between source evidence, machine-generated suggestions, reviewer judgments, and published conclusions.
 - Do not present automated health conclusions as medical advice or as authoritative without a defined human review and correction process.

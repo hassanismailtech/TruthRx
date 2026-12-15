@@ -1,16 +1,16 @@
 # TruthRx technical product requirements
 
-**Status:** Draft; implementation is gated on product and architecture decisions  
-**Version:** 0.1  
+**Status:** Approved for the bounded launch slice only; full-platform requirements remain draft
+**Version:** 0.2
 **Owner:** TruthRx
 
 ## 1. Purpose
 
-Define the engineering requirements for a future TruthRx product. This document does not authorize a backend, AI integration, or feature implementation. The customer segment and first workflow are not yet selected; the requirements below establish safety and traceability constraints while recording decisions that must be made before engineering begins.
+Define the engineering requirements for a future TruthRx product. The owner has authorized implementation only of the bounded launch slice in [ARCHITECTURE.md](ARCHITECTURE.md): public claim text to PubMed search results with source metadata, no automated verdict, and no persistence. The customer segment and long-term workflow remain unvalidated; all work beyond this slice is still gated on discovery and a separate architecture decision.
 
 ## 2. Current implementation baseline
 
-The repository contains a React 18 and TypeScript frontend built with Vite. The interface uses page-level React state and hard-coded demonstration content. There is no backend, database, authentication, source retrieval, AI provider, or deployed TruthRx service.
+The repository contains a React 18 and TypeScript frontend built with Vite and a Vercel Node.js Function at `POST /api/evidence`. The function validates a short public claim, calls NCBI E-utilities using server-side `NCBI_CONTACT_EMAIL`, and returns up to six normalized PubMed records. The current implementation has no database, accounts, saved history, analytics, model provider, verdict engine, or medical advice workflow. Until the contact email is configured in the server environment, the endpoint returns a configuration error without contacting NCBI.
 
 ## 3. Product boundary to validate
 
@@ -77,7 +77,7 @@ Final requirements depend on discovery. Any selected workflow must:
 
 ## 8. Deployment boundary
 
-Vercel is the preferred host for the TruthRx web experience. TruthRx will use its own Vercel project connected to this repository, separate from other projects. No TruthRx project, production domain, backend, or environment variables are configured. Decide whether server-side workloads fit the selected host before adding them; do not place long-running or sensitive jobs in a client-only flow.
+The current TruthRx project is hosted on Vercel and uses a Vercel Node.js Function for the bounded PubMed search. `truthrx.vercel.app` is the known project alias. The custom domain `truthrx.tech`, production TLS, public access, and configured server environment must each be verified before describing them as live. Do not place long-running or sensitive jobs in a client-only flow.
 
 ## 9. Decisions required before implementation
 
@@ -93,4 +93,4 @@ Vercel is the preferred host for the TruthRx web experience. TruthRx will use it
 
 ## 10. Engineering gate
 
-Substantial implementation starts only after the product PRD, system architecture, and this technical PRD are reviewed and marked final by the owner. Before that gate, work is limited to discovery, documentation, reversible prototype exploration, and explicitly requested maintenance of the recovered frontend.
+The architecture and this technical PRD are approved for the launch slice only. Implement to those constraints and the acceptance cases in [TEST_PLAN.md](TEST_PLAN.md). Substantial work on additional user workflows, model integration, persistence, accounts, organization tenancy, monitoring, browser/video extensions, or a broader health assessment platform starts only after the product PRD and a full-system architecture are reviewed and marked final by the owner.
