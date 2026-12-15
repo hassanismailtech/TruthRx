@@ -1,175 +1,254 @@
-import { useState, useCallback } from "react";
-import HeroSearch from "@/components/HeroSearch";
-import AlertsTicker from "@/components/AlertsTicker";
-import ResultsDisplay, { VerificationResult } from "@/components/ResultsDisplay";
-import TrustSources from "@/components/TrustSources";
-import SearchHistory, { HistoryEntry } from "@/components/SearchHistory";
-import { Activity, Github, Linkedin, Globe } from "lucide-react";
-import { Link } from "react-router-dom";
+import { FormEvent, useState } from "react";
+import { EvidenceSearchResponse, MAX_CLAIM_LENGTH } from "@/lib/pubmed-search";
+import "./Index.css";
 
-// Mock results for demo
-const mockResults: Record<string, VerificationResult[]> = {
-  default: [
-    {
-      id: "1",
-      claim: "Claim requires verification against current evidence",
-      verdict: "Mixed evidence found",
-      trustLevel: "unverified",
-      confidence: 62,
-      sources: [
-        { name: "WHO Database", type: "WHO", url: "https://www.who.int" },
-        { name: "PubMed Central", type: "Journal", url: "https://pubmed.ncbi.nlm.nih.gov" },
-      ],
-      summary:
-        "Current evidence from peer-reviewed sources shows mixed results. WHO has not issued a definitive statement on this specific claim. Further research is recommended before drawing conclusions.",
-    },
-    {
-      id: "2",
-      claim: "Related public health advisory",
-      verdict: "Verified by WHO",
-      trustLevel: "verified",
-      confidence: 94,
-      sources: [
-        { name: "WHO Official", type: "WHO", url: "https://www.who.int" },
-        { name: "The Lancet", type: "Journal", url: "https://www.thelancet.com" },
-        { name: "Reuters Health", type: "News", url: "https://www.reuters.com/business/healthcare-pharmaceuticals" },
-      ],
-      summary:
-        "This claim has been confirmed by multiple authoritative sources including the World Health Organization and peer-reviewed publications in The Lancet.",
-    },
-  ],
-  "COVID-19": [
-    {
-      id: "c1",
-      claim: "COVID-19 vaccines are safe and effective",
-      verdict: "Verified",
-      trustLevel: "verified",
-      confidence: 97,
-      sources: [
-        { name: "WHO", type: "WHO", url: "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/covid-19-vaccines" },
-        { name: "NEJM", type: "Journal", url: "https://www.nejm.org" },
-        { name: "CDC", type: "WHO", url: "https://www.cdc.gov/coronavirus" },
-      ],
-      summary:
-        "Extensive clinical trials and real-world data from billions of administered doses confirm COVID-19 vaccines significantly reduce severe illness, hospitalization, and death.",
-    },
-  ],
-  "Vaccine Safety": [
-    {
-      id: "v1",
-      claim: "Vaccines cause autism",
-      verdict: "Debunked",
-      trustLevel: "misleading",
-      confidence: 99,
-      sources: [
-        { name: "WHO Fact Sheet", type: "WHO", url: "https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization" },
-        { name: "BMJ Study", type: "Journal", url: "https://www.bmj.com" },
-        { name: "Twitter Claims", type: "Social Media", url: "https://twitter.com" },
-      ],
-      summary:
-        "This claim has been thoroughly debunked. The original 1998 study was retracted due to fraud. Multiple large-scale studies involving millions of children found no link between vaccines and autism.",
-    },
-  ],
-};
+type SearchState = "idle" | "loading" | "results" | "empty" | "error";
+
+const suggestedQueries = [
+  "malaria vaccine efficacy",
+  "vitamin A supplementation and pregnancy",
+  "air pollution and childhood asthma",
+];
 
 const Index = () => {
-  const [results, setResults] = useState<VerificationResult[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [claim, setClaim] = useState("");
+  const [searchedClaim, setSearchedClaim] = useState("");
+  const [state, setState] = useState<SearchState>("idle");
+  const [result, setResult] = useState<EvidenceSearchResponse | null>(null);
+  const [message, setMessage] = useState("");
 
-  const handleSearch = useCallback((query: string) => {
-    setIsLoading(true);
-    setTimeout(() => {
-      const res = mockResults[query] || mockResults.default;
-      setResults(res);
-      setIsLoading(false);
-      setHistory((prev) => [
-        { query, timestamp: new Date(), resultCount: res.length },
-        ...prev.filter((h) => h.query !== query).slice(0, 9),
-      ]);
-    }, 1200);
-  }, []);
+  const runSearch = async (value: string) => {
+    const normalized = value.trim();
+    if (normalized.length < 3 || normalized.length > MAX_CLAIM_LENGTH) {
+      setMessage(`Enter between 3 and ${MAX_CLAIM_LENGTH} characters.`);
+      setState("error");
+      return;
+    }
 
-  const handleClearHistory = useCallback(() => setHistory([]), []);
+    setClaim(normalized);
+    setSearchedClaim(normalized);
+    setState("loading");
+    setMessage("");
+    setResult(null);
+
+    try {
+      const response = await fetch("/api/evidence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ claim: normalized }),
+      });
+      const payload = await response.json();
+
+      if (!response.ok) {
+        setMessage(
+          typeof payload?.message === "string"
+            ? payload.message
+            : "Evidence search is temporarily unavailable. No assessment was made.",
+        );
+        setState("error");
+        return;
+      }
+
+      const searchResult = payload as EvidenceSearchResponse;
+      if (!Array.isArray(searchResult.results)) {
+        setMessage("The source returned an unreadable response. No assessment was made.");
+        setState("error");
+        return;
+      }
+      setResult(searchResult);
+      setState(searchResult.results.length ? "results" : "empty");
+    } catch {
+      setMessage("Connection failed. Check your internet connection and try again.");
+      setState("error");
+    }
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void runSearch(claim);
+  };
+
+  const handleSuggestion = (value: string) => {
+    setClaim(value);
+    void runSearch(value);
+  };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <nav className="fixed top-0 inset-x-0 z-50 border-b border-border bg-background">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-4 h-12">
-          <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-primary" />
-            <span className="font-display font-bold text-foreground text-lg">Health Oracle</span>
-          </div>
-          <div className="flex items-center gap-5 text-sm font-body text-muted-foreground">
-            <Link to="/sources" className="hidden sm:inline hover:text-foreground transition-colors">Sources</Link>
-            <Link to="/alerts" className="hidden sm:inline hover:text-foreground transition-colors">Alerts</Link>
-            <Link to="/about" className="hidden sm:inline hover:text-foreground transition-colors">About</Link>
-            <Link to="/contact" className="hidden sm:inline hover:text-foreground transition-colors">Contact</Link>
-          </div>
+    <div className="truthrx-site">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#top" aria-label="TruthRx home">
+            <span className="brand-mark" aria-hidden="true">T</span>
+            <span>TruthRx</span>
+          </a>
+          <nav aria-label="Main navigation" className="main-nav">
+            <a href="#how-it-works">How it works</a>
+            <a href="#scope">Scope</a>
+            <a href="#privacy">Privacy</a>
+          </nav>
         </div>
-      </nav>
+      </header>
 
-      <div className="pt-12">
-        <HeroSearch onSearch={handleSearch} isLoading={isLoading} />
-        <AlertsTicker />
+      <main id="main-content">
+        <section className="hero-section" id="top" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="hero-kicker">Evidence search for public health claims</p>
+            <h1 id="hero-title">Follow the claim to the evidence.</h1>
+            <p className="hero-description">
+              Search biomedical literature related to a public health claim. Inspect the source records yourself; TruthRx does not issue a verdict.
+            </p>
+          </div>
 
-        <div className="py-6">
-          <ResultsDisplay results={results} />
-        </div>
-
-        <SearchHistory history={history} onSelect={handleSearch} onClear={handleClearHistory} />
-        <TrustSources />
-
-        {/* Developer / Creator Info */}
-        <footer className="border-t-2 border-foreground">
-          <div className="max-w-6xl mx-auto px-4 py-10">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div>
-                <h4 className="font-display font-bold text-foreground text-lg mb-2">Health Oracle</h4>
-                <p className="text-sm text-muted-foreground font-body leading-relaxed">
-                  AI-powered health misinformation detection. Cross-references claims against WHO, CDC, PubMed, and verified news sources.
-                </p>
+          <div className="search-panel" id="search">
+            <form onSubmit={handleSubmit} noValidate>
+              <label htmlFor="claim-input">What public claim are you researching?</label>
+              <textarea
+                id="claim-input"
+                name="claim"
+                value={claim}
+                onChange={(event) => setClaim(event.target.value.slice(0, MAX_CLAIM_LENGTH))}
+                placeholder="For example: malaria vaccine efficacy in children"
+                maxLength={MAX_CLAIM_LENGTH}
+                rows={3}
+                aria-describedby="claim-help claim-count"
+              />
+              <div className="field-meta">
+                <span id="claim-help">Use a public claim only. Do not include patient or personal health information.</span>
+                <span id="claim-count" aria-live="polite">{claim.length}/{MAX_CLAIM_LENGTH}</span>
               </div>
-              <div>
-                <h4 className="font-display font-bold text-foreground mb-2">Built By</h4>
-                <p className="text-sm font-body text-foreground font-medium">Hassan Oladipupo Ismail</p>
-                <p className="text-xs text-muted-foreground font-body mt-1">
-                  Digital Health Innovator · Frontend Web Developer
-                </p>
-                <p className="text-xs text-muted-foreground font-body mt-0.5">
-                  Founder, Webibyte &amp; HIT² Lab (Health Tech)
-                </p>
-                <p className="text-xs text-muted-foreground font-body mt-0.5">
-                  Lagos, Nigeria
-                </p>
-                <div className="flex items-center gap-3 mt-3">
-                  <a href="https://github.com/hassanismailtech" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                    <Github className="w-4 h-4" />
-                  </a>
-                  <a href="https://linkedin.com/in/hassanismailtech" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                  <a href="https://medium.com/@hassanismailtech" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                    <Globe className="w-4 h-4" />
-                  </a>
-                </div>
+              <div className="search-actions">
+                <button className="primary-button" type="submit" disabled={state === "loading"}>
+                  {state === "loading" ? "Searching PubMed…" : "Search evidence"}
+                </button>
+                <span className="source-note">Searches PubMed records</span>
               </div>
-              <div>
-                <h4 className="font-display font-bold text-foreground mb-2">Disclaimer</h4>
-                <p className="text-xs text-muted-foreground font-body leading-relaxed">
-                  Health Oracle uses AI to cross-reference claims. Always consult qualified healthcare professionals for medical decisions. This tool is for informational purposes only.
-                </p>
-              </div>
+              <p className="search-disclaimer">
+                A matching publication is not proof that a claim is true or false, and this is not medical advice.
+              </p>
+            </form>
+
+            <div className="suggestions" aria-label="Example searches">
+              <span>Try a search</span>
+              {suggestedQueries.map((query) => (
+                <button key={query} type="button" onClick={() => handleSuggestion(query)} disabled={state === "loading"}>
+                  {query}
+                </button>
+              ))}
             </div>
-            <div className="border-t border-border mt-8 pt-4 text-center">
-              <p className="text-xs text-muted-foreground font-body">
-                © {new Date().getFullYear()} Health Oracle by HassanIsmailTech. All rights reserved.
+          </div>
+        </section>
+
+        <section
+          className={`results-section ${state === "idle" ? "results-idle" : ""}`}
+          aria-label="Evidence search results"
+          aria-live="polite"
+          aria-busy={state === "loading"}
+        >
+          {state === "idle" && (
+            <div className="results-intro">
+              <span className="section-rule" aria-hidden="true" />
+              <p>Source records, dates, and links for a human to review.</p>
+            </div>
+          )}
+          {state === "loading" && (
+            <div className="search-status" role="status">
+              <span className="loading-dot" aria-hidden="true" />
+              Searching PubMed for records related to “{searchedClaim}”
+            </div>
+          )}
+          {state === "error" && (
+            <div className="status-panel status-error" role="alert">
+              <h2 id="results-title">Search unavailable</h2>
+              <p>{message}</p>
+            </div>
+          )}
+          {state === "empty" && (
+            <div className="status-panel" role="status">
+              <h2 id="results-title">No matching PubMed records found</h2>
+              <p>This search returned no records. That does not mean the claim is false or that no evidence exists elsewhere.</p>
+            </div>
+          )}
+          {state === "results" && result && (
+            <div className="results-content">
+              <div className="results-heading">
+                <div>
+                  <p className="results-eyebrow">PubMed search results</p>
+                  <h2 id="results-title">Records related to “{searchedClaim}”</h2>
+                </div>
+                <p className="result-count">{result.count} {result.count === 1 ? "record" : "records"}</p>
+              </div>
+              <ol className="record-list">
+                {result.results.map((record) => (
+                  <li key={record.pmid} className="record-item">
+                    <h3><a href={record.url} target="_blank" rel="noreferrer">{record.title}</a></h3>
+                    <p className="record-meta">
+                      {record.journal} <span aria-hidden="true">·</span> {record.publishedAt}
+                    </p>
+                    {record.authors.length > 0 && <p className="record-authors">{record.authors.join(", ")}</p>}
+                    <a className="record-link" href={record.url} target="_blank" rel="noreferrer">
+                      View PubMed record <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p className="results-caveat">
+                These are bibliographic search matches, not a review of study quality or a conclusion about the claim. Check each record and its context.
               </p>
             </div>
+          )}
+        </section>
+
+        <section className="editorial-section" id="how-it-works" aria-labelledby="how-title">
+          <div className="section-heading">
+            <p className="section-kicker">The workflow</p>
+            <h2 id="how-title">Find sources. Review them in context.</h2>
           </div>
-        </footer>
-      </div>
+          <div className="steps-list">
+            <article className="step-item">
+              <span className="step-number" aria-hidden="true">01</span>
+              <div><h3>Enter a public claim</h3><p>Use the wording that people are discussing. Leave out personal, patient, and private information.</p></div>
+            </article>
+            <article className="step-item">
+              <span className="step-number" aria-hidden="true">02</span>
+              <div><h3>Search PubMed</h3><p>TruthRx sends the text to PubMed through NCBI E-utilities and requests a small set of matching literature records.</p></div>
+            </article>
+            <article className="step-item">
+              <span className="step-number" aria-hidden="true">03</span>
+              <div><h3>Open and assess the sources</h3><p>Read the original records and evaluate their methods, dates, population, and limits. The search does not assess the claim.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section className="scope-section" id="scope" aria-labelledby="scope-title">
+          <div>
+            <p className="section-kicker">Scope and limitations</p>
+            <h2 id="scope-title">A source finder, not a medical authority.</h2>
+          </div>
+          <div className="scope-copy">
+            <p>This prototype searches PubMed bibliographic records. PubMed may not contain public-health guidance, local policy, fact-checks, or every relevant source.</p>
+            <p>TruthRx does not determine whether a claim is true, measure consensus, grade research quality, diagnose, recommend treatment, or replace a qualified health professional.</p>
+            <p>Search results can be incomplete or irrelevant. Inspect the original publication and consult appropriate experts before communicating a health conclusion.</p>
+          </div>
+        </section>
+
+        <section className="privacy-section" id="privacy" aria-labelledby="privacy-title">
+          <div className="privacy-heading">
+            <p className="section-kicker">Privacy</p>
+            <h2 id="privacy-title">Search only public information.</h2>
+          </div>
+          <div className="privacy-copy">
+            <p>TruthRx has no account or saved search history. Your search is sent to the TruthRx endpoint hosted by Vercel and then to NCBI PubMed to retrieve records. The endpoint does not store the claim in an application database. A transient IP-based request limit is used to reduce abuse; hosting and source providers may process request data under their own policies.</p>
+            <p>Do not submit symptoms, patient details, private messages, or confidential material. This notice describes the current prototype; it must be updated if data handling changes.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <a className="brand footer-brand" href="#top"><span className="brand-mark" aria-hidden="true">T</span><span>TruthRx</span></a>
+        <p>Public health evidence search. PubMed records are provided by NCBI; TruthRx does not provide medical advice or claim verdicts.</p>
+        <a href="https://www.linkedin.com/in/hassanismailtech" target="_blank" rel="noreferrer">Contact and corrections</a>
+      </footer>
     </div>
   );
 };
