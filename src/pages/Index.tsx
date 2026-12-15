@@ -1,16 +1,19 @@
 import { FormEvent, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, BookOpenText, CircleHelp, ExternalLink, FileSearch2, ShieldAlert } from "lucide-react";
+import { Link } from "react-router-dom";
 import { EvidenceSearchResponse, MAX_CLAIM_LENGTH } from "@/lib/pubmed-search";
+import { PageMeta } from "./PageMeta";
 import "./Index.css";
 
 type SearchState = "idle" | "loading" | "results" | "empty" | "error";
 
 const suggestedQueries = [
-  "malaria vaccine efficacy",
-  "vitamin A supplementation and pregnancy",
+  "malaria vaccine efficacy in children",
+  "vitamin A supplementation during pregnancy",
   "air pollution and childhood asthma",
 ];
 
-const Index = () => {
+function EvidenceSearch() {
   const [claim, setClaim] = useState("");
   const [searchedClaim, setSearchedClaim] = useState("");
   const [state, setState] = useState<SearchState>("idle");
@@ -38,17 +41,11 @@ const Index = () => {
         body: JSON.stringify({ claim: normalized }),
       });
       const payload = await response.json();
-
       if (!response.ok) {
-        setMessage(
-          typeof payload?.message === "string"
-            ? payload.message
-            : "Evidence search is temporarily unavailable. No assessment was made.",
-        );
+        setMessage(typeof payload?.message === "string" ? payload.message : "Evidence search is temporarily unavailable. No assessment was made.");
         setState("error");
         return;
       }
-
       const searchResult = payload as EvidenceSearchResponse;
       if (!Array.isArray(searchResult.results)) {
         setMessage("The source returned an unreadable response. No assessment was made.");
@@ -68,189 +65,171 @@ const Index = () => {
     void runSearch(claim);
   };
 
-  const handleSuggestion = (value: string) => {
-    setClaim(value);
-    void runSearch(value);
-  };
-
   return (
-    <div className="truthrx-site">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="site-header">
-        <div className="header-inner">
-          <a className="brand" href="#top" aria-label="TruthRx home">
-            <span className="brand-mark" aria-hidden="true">T</span>
-            <span>TruthRx</span>
-          </a>
-          <nav aria-label="Main navigation" className="main-nav">
-            <a href="#how-it-works">How it works</a>
-            <a href="#scope">Scope</a>
-            <a href="#privacy">Privacy</a>
-          </nav>
+    <section className="search-stage" id="search" aria-labelledby="search-title">
+      <div className="search-stage__intro">
+        <p className="eyebrow-line"><span className="status-pin" /> PubMed record search</p>
+        <h2 id="search-title">Start with the claim.</h2>
+        <p>Search for biomedical records related to a public health statement. Open the original source and examine its context.</p>
+        <div className="search-facts">
+          <span><BookOpenText size={17} aria-hidden="true" /> PubMed only</span>
+          <span><FileSearch2 size={17} aria-hidden="true" /> Up to 6 records</span>
+          <span><ShieldAlert size={17} aria-hidden="true" /> No verdict generated</span>
         </div>
-      </header>
+      </div>
 
-      <main id="main-content">
-        <section className="hero-section" id="top" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="hero-kicker">Evidence search for public health claims</p>
-            <h1 id="hero-title">Follow the claim to the evidence.</h1>
-            <p className="hero-description">
-              Search biomedical literature related to a public health claim. Inspect the source records yourself; TruthRx does not issue a verdict.
-            </p>
+      <div className="search-console">
+        <div className="search-console__topline">
+          <span>Evidence search</span>
+          <span className="source-chip">NCBI · PubMed</span>
+        </div>
+        <form onSubmit={handleSubmit} noValidate>
+          <label htmlFor="claim-input">What public claim are you researching?</label>
+          <textarea
+            id="claim-input"
+            name="claim"
+            value={claim}
+            onChange={(event) => setClaim(event.target.value.slice(0, MAX_CLAIM_LENGTH))}
+            placeholder="Enter a short public claim…"
+            maxLength={MAX_CLAIM_LENGTH}
+            rows={3}
+            aria-describedby="claim-help claim-count"
+          />
+          <div className="field-meta">
+            <span id="claim-help">Do not include patient, personal, or private information.</span>
+            <span id="claim-count" aria-live="polite">{claim.length}/{MAX_CLAIM_LENGTH}</span>
           </div>
+          <div className="search-actions">
+            <button className="primary-button" type="submit" disabled={state === "loading"}>
+              {state === "loading" ? "Searching PubMed…" : "Search evidence"}
+              {state !== "loading" && <ArrowUpRight size={17} aria-hidden="true" />}
+            </button>
+            <span className="source-note">The search returns bibliographic matches, not an assessment.</span>
+          </div>
+        </form>
+        <div className="suggestions" aria-label="Example searches">
+          <span>Example searches</span>
+          {suggestedQueries.map((query) => (
+            <button key={query} type="button" onClick={() => { setClaim(query); void runSearch(query); }} disabled={state === "loading"}>
+              {query}<ArrowUpRight size={13} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <p className="search-disclaimer">Live PubMed requests are not enabled while source-contact configuration is pending. For information and research support only; not medical advice.</p>
+      </div>
 
-          <div className="search-panel" id="search">
-            <form onSubmit={handleSubmit} noValidate>
-              <label htmlFor="claim-input">What public claim are you researching?</label>
-              <textarea
-                id="claim-input"
-                name="claim"
-                value={claim}
-                onChange={(event) => setClaim(event.target.value.slice(0, MAX_CLAIM_LENGTH))}
-                placeholder="For example: malaria vaccine efficacy in children"
-                maxLength={MAX_CLAIM_LENGTH}
-                rows={3}
-                aria-describedby="claim-help claim-count"
-              />
-              <div className="field-meta">
-                <span id="claim-help">Use a public claim only. Do not include patient or personal health information.</span>
-                <span id="claim-count" aria-live="polite">{claim.length}/{MAX_CLAIM_LENGTH}</span>
-              </div>
-              <div className="search-actions">
-                <button className="primary-button" type="submit" disabled={state === "loading"}>
-                  {state === "loading" ? "Searching PubMed…" : "Search evidence"}
-                </button>
-                <span className="source-note">Searches PubMed records</span>
-              </div>
-              <p className="search-disclaimer">
-                A matching publication is not proof that a claim is true or false, and this is not medical advice.
-              </p>
-            </form>
-
-            <div className="suggestions" aria-label="Example searches">
-              <span>Try a search</span>
-              {suggestedQueries.map((query) => (
-                <button key={query} type="button" onClick={() => handleSuggestion(query)} disabled={state === "loading"}>
-                  {query}
-                </button>
+      <div className={`results-stage ${state === "idle" ? "results-stage--idle" : ""}`} aria-live="polite" aria-busy={state === "loading"}>
+        {state === "idle" && (
+          <div className="result-placeholder">
+            <div className="placeholder-symbol"><FileSearch2 size={24} aria-hidden="true" /></div>
+            <div><h3>Your source trail starts here.</h3><p>Search a public claim to see the matching PubMed records and links to the originals.</p></div>
+            <ArrowDownRight className="placeholder-arrow" size={24} aria-hidden="true" />
+          </div>
+        )}
+        {state === "loading" && <p className="search-status" role="status"><span className="loading-dot" aria-hidden="true" /> Searching PubMed for “{searchedClaim}”</p>}
+        {state === "error" && <div className="status-panel status-panel--error" role="alert"><h3>Search unavailable</h3><p>{message}</p><p>No assessment was made. You can try again when the service is available.</p></div>}
+        {state === "empty" && <div className="status-panel" role="status"><h3>No matching PubMed records found</h3><p>This search returned no records. That does not mean the claim is false or that no evidence exists elsewhere.</p></div>}
+        {state === "results" && result && (
+          <div className="results-content">
+            <div className="results-heading">
+              <div><p className="results-eyebrow">PubMed search results</p><h3>Records related to “{searchedClaim}”</h3></div>
+              <span className="result-count">{result.count} {result.count === 1 ? "record" : "records"}</span>
+            </div>
+            <ol className="record-list">
+              {result.results.map((record) => (
+                <li key={record.pmid} className="record-item">
+                  <h4><a href={record.url} target="_blank" rel="noreferrer">{record.title}<ExternalLink size={15} aria-hidden="true" /></a></h4>
+                  <p className="record-meta">{record.journal} <span aria-hidden="true">·</span> {record.publishedAt}</p>
+                  {record.authors.length > 0 && <p className="record-authors">{record.authors.join(", ")}</p>}
+                  <a className="record-link" href={record.url} target="_blank" rel="noreferrer">Open PubMed record <ArrowUpRight size={15} aria-hidden="true" /></a>
+                </li>
               ))}
-            </div>
+            </ol>
+            <p className="results-caveat">These are bibliographic search matches, not a review of study quality or a conclusion about the claim. Read each source in context.</p>
+            <p className="retrieved-at">Search completed {new Date(result.searchedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · Source: PubMed / NCBI</p>
           </div>
-        </section>
-
-        <section
-          className={`results-section ${state === "idle" ? "results-idle" : ""}`}
-          aria-label="Evidence search results"
-          aria-live="polite"
-          aria-busy={state === "loading"}
-        >
-          {state === "idle" && (
-            <div className="results-intro">
-              <span className="section-rule" aria-hidden="true" />
-              <p>Source records, dates, and links for a human to review.</p>
-            </div>
-          )}
-          {state === "loading" && (
-            <div className="search-status" role="status">
-              <span className="loading-dot" aria-hidden="true" />
-              Searching PubMed for records related to “{searchedClaim}”
-            </div>
-          )}
-          {state === "error" && (
-            <div className="status-panel status-error" role="alert">
-              <h2 id="results-title">Search unavailable</h2>
-              <p>{message}</p>
-            </div>
-          )}
-          {state === "empty" && (
-            <div className="status-panel" role="status">
-              <h2 id="results-title">No matching PubMed records found</h2>
-              <p>This search returned no records. That does not mean the claim is false or that no evidence exists elsewhere.</p>
-            </div>
-          )}
-          {state === "results" && result && (
-            <div className="results-content">
-              <div className="results-heading">
-                <div>
-                  <p className="results-eyebrow">PubMed search results</p>
-                  <h2 id="results-title">Records related to “{searchedClaim}”</h2>
-                </div>
-                <p className="result-count">{result.count} {result.count === 1 ? "record" : "records"}</p>
-              </div>
-              <ol className="record-list">
-                {result.results.map((record) => (
-                  <li key={record.pmid} className="record-item">
-                    <h3><a href={record.url} target="_blank" rel="noreferrer">{record.title}</a></h3>
-                    <p className="record-meta">
-                      {record.journal} <span aria-hidden="true">·</span> {record.publishedAt}
-                    </p>
-                    {record.authors.length > 0 && <p className="record-authors">{record.authors.join(", ")}</p>}
-                    <a className="record-link" href={record.url} target="_blank" rel="noreferrer">
-                      View PubMed record <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              <p className="results-caveat">
-                These are bibliographic search matches, not a review of study quality or a conclusion about the claim. Check each record and its context.
-              </p>
-            </div>
-          )}
-        </section>
-
-        <section className="editorial-section" id="how-it-works" aria-labelledby="how-title">
-          <div className="section-heading">
-            <p className="section-kicker">The workflow</p>
-            <h2 id="how-title">Find sources. Review them in context.</h2>
-          </div>
-          <div className="steps-list">
-            <article className="step-item">
-              <span className="step-number" aria-hidden="true">01</span>
-              <div><h3>Enter a public claim</h3><p>Use the wording that people are discussing. Leave out personal, patient, and private information.</p></div>
-            </article>
-            <article className="step-item">
-              <span className="step-number" aria-hidden="true">02</span>
-              <div><h3>Search PubMed</h3><p>TruthRx sends the text to PubMed through NCBI E-utilities and requests a small set of matching literature records.</p></div>
-            </article>
-            <article className="step-item">
-              <span className="step-number" aria-hidden="true">03</span>
-              <div><h3>Open and assess the sources</h3><p>Read the original records and evaluate their methods, dates, population, and limits. The search does not assess the claim.</p></div>
-            </article>
-          </div>
-        </section>
-
-        <section className="scope-section" id="scope" aria-labelledby="scope-title">
-          <div>
-            <p className="section-kicker">Scope and limitations</p>
-            <h2 id="scope-title">A source finder, not a medical authority.</h2>
-          </div>
-          <div className="scope-copy">
-            <p>This prototype searches PubMed bibliographic records. PubMed may not contain public-health guidance, local policy, fact-checks, or every relevant source.</p>
-            <p>TruthRx does not determine whether a claim is true, measure consensus, grade research quality, diagnose, recommend treatment, or replace a qualified health professional.</p>
-            <p>Search results can be incomplete or irrelevant. Inspect the original publication and consult appropriate experts before communicating a health conclusion.</p>
-          </div>
-        </section>
-
-        <section className="privacy-section" id="privacy" aria-labelledby="privacy-title">
-          <div className="privacy-heading">
-            <p className="section-kicker">Privacy</p>
-            <h2 id="privacy-title">Search only public information.</h2>
-          </div>
-          <div className="privacy-copy">
-            <p>TruthRx has no account or saved search history. Your search is sent to the TruthRx endpoint hosted by Vercel and then to NCBI PubMed to retrieve records. The endpoint does not store the claim in an application database. A transient IP-based request limit is used to reduce abuse; hosting and source providers may process request data under their own policies.</p>
-            <p>Do not submit symptoms, patient details, private messages, or confidential material. This notice describes the current prototype; it must be updated if data handling changes.</p>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <a className="brand footer-brand" href="#top"><span className="brand-mark" aria-hidden="true">T</span><span>TruthRx</span></a>
-        <p>Public health evidence search. PubMed records are provided by NCBI; TruthRx does not provide medical advice or claim verdicts.</p>
-        <a href="https://www.linkedin.com/in/hassanismailtech" target="_blank" rel="noreferrer">Contact and corrections</a>
-      </footer>
-    </div>
+        )}
+      </div>
+    </section>
   );
-};
+}
+
+function EvidencePath() {
+  return (
+    <section className="evidence-path section-frame" aria-labelledby="path-title">
+      <div className="section-rail"><span>Current workflow</span></div>
+      <div className="section-main">
+        <div className="section-heading-row">
+          <div><p className="eyebrow-line">From wording to source record</p><h2 id="path-title">A search is a starting point.</h2></div>
+          <Link className="text-link" to="/methodology">Read the method <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div className="path-diagram" aria-label="TruthRx search process">
+          <article className="path-step"><span className="path-step__index">01</span><div className="path-step__icon"><FileSearch2 size={21} aria-hidden="true" /></div><h3>Enter a public claim</h3><p>Use a short statement. Leave out private or patient information.</p></article>
+          <span className="path-connector" aria-hidden="true" />
+          <article className="path-step path-step--active"><span className="path-step__index">02</span><div className="path-step__icon"><BookOpenText size={21} aria-hidden="true" /></div><h3>Search PubMed</h3><p>TruthRx requests a small set of matching literature records.</p></article>
+          <span className="path-connector" aria-hidden="true" />
+          <article className="path-step"><span className="path-step__index">03</span><div className="path-step__icon"><ExternalLink size={21} aria-hidden="true" /></div><h3>Review the original</h3><p>Open each source and consider its methods, date, and context.</p></article>
+        </div>
+        <p className="path-boundary"><CircleHelp size={17} aria-hidden="true" /> A matching record does not tell you whether the claim is accurate.</p>
+      </div>
+    </section>
+  );
+}
+
+const Index = () => (
+  <main id="main-content" className="home-page">
+    <PageMeta title="TruthRx — Find the sources behind health claims" description="Search public health claims against PubMed records. Follow source links and review the evidence in context; TruthRx does not issue claim verdicts." path="/" />
+    <section className="home-hero" aria-labelledby="hero-title">
+      <div className="home-hero__copy">
+        <p className="hero-context"><span className="hero-context__mark" aria-hidden="true" /> Evidence discovery for public health</p>
+        <h1 id="hero-title">Follow health claims to the source.</h1>
+        <p className="hero-lead">Search biomedical literature related to a public health statement. See the record, open the source, and understand what this search can—and cannot—tell you.</p>
+        <div className="hero-actions">
+          <a className="primary-button" href="#search">Search a claim <ArrowDownRight size={17} aria-hidden="true" /></a>
+          <Link className="secondary-button" to="/methodology">Explore the method <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <p className="hero-limit">A source finder, not a medical authority or truth detector.</p>
+      </div>
+      <div className="hero-visual" aria-label="Illustration of a health claim linked to a PubMed source record">
+        <div className="hero-visual__caption"><span>WORKFLOW DIAGRAM</span><span>QUERY → SOURCE</span></div>
+        <div className="source-sheet source-sheet--back"><span className="sheet-rule sheet-rule--short" /><span className="sheet-rule" /><span className="sheet-rule sheet-rule--medium" /><span className="sheet-rule" /></div>
+        <div className="source-sheet source-sheet--middle"><span className="sheet-label">PUBLIC CLAIM</span><strong>What does the literature say?</strong><span className="sheet-rule sheet-rule--medium" /><span className="sheet-rule" /></div>
+        <div className="source-sheet source-sheet--front">
+          <div className="record-top"><BookOpenText size={18} aria-hidden="true" /><span>PUBMED RECORD</span><span className="record-live-dot" /></div>
+          <h2>Source metadata, made inspectable.</h2>
+          <div className="sheet-rule sheet-rule--long" /><div className="sheet-rule sheet-rule--medium" />
+          <div className="record-footer"><span>Journal · Date · Authors</span><ArrowUpRight size={15} aria-hidden="true" /></div>
+        </div>
+        <div className="visual-side-note"><span>Evidence is a path.</span><span>Every result points outward.</span></div>
+      </div>
+    </section>
+
+    <div className="home-band" aria-label="Current product boundaries">
+          <div><strong>One source in scope</strong><span>PubMed via NCBI E-utilities</span></div>
+          <div><strong>Source-linked records</strong><span>Bibliographic matches, not a verdict</span></div>
+          <div><strong>Privacy by default</strong><span>No account or saved search history</span></div>
+    </div>
+
+    <EvidenceSearch />
+    <EvidencePath />
+
+    <section className="scope-band" aria-labelledby="scope-title">
+      <div className="scope-band__label"><span className="scope-mark" aria-hidden="true">!</span><span>Scope matters</span></div>
+      <div className="scope-band__copy"><h2 id="scope-title">A search match is not a conclusion.</h2><p>TruthRx currently retrieves bibliographic records from PubMed. It does not assess whether a claim is true, grade study quality, calculate consensus, or give medical advice.</p><Link className="light-link" to="/limitations">See the limitations <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+    </section>
+
+      <section className="source-feature section-frame" aria-labelledby="source-title">
+      <div className="section-rail"><span>Source of record</span></div>
+      <div className="section-main source-feature__main">
+        <div className="source-feature__copy"><p className="eyebrow-line">Connected today</p><h2 id="source-title">One source. Clearly named.</h2><p>Every search in this prototype goes to PubMed, a database of biomedical literature maintained by the U.S. National Library of Medicine at the National Institutes of Health.</p><Link className="text-link" to="/sources">About PubMed and NCBI <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className="source-tile"><div className="source-tile__top"><BookOpenText size={22} aria-hidden="true" /><span>SEARCH SOURCE</span></div><strong>PubMed</strong><p>Biomedical literature records</p><div className="source-tile__bottom"><span>NCBI · NLM · NIH</span><span>Contact setup pending</span></div></div>
+      </div>
+    </section>
+
+    <section className="closing-cta" aria-labelledby="closing-title">
+      <div className="closing-cta__index">TRUTHRX / EVIDENCE SEARCH</div><div><h2 id="closing-title">Start with a source. Keep the context.</h2><p>Search a public claim and follow the results to their original records.</p></div><a className="closing-cta__button" href="#search">Search PubMed <ArrowUpRight size={17} aria-hidden="true" /></a>
+    </section>
+  </main>
+);
 
 export default Index;

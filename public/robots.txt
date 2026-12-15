@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://truthrx.tech/sitemap.xml
+Sitemap: https://www.truthrx.tech/sitemap.xml
