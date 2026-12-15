@@ -34,7 +34,7 @@ Check `git status`, current branch, latest commit, DNS, and Vercel's latest depl
 - DNS lookup returned apex A record `216.198.79.1`. Vercel's project domain list did not yet include `truthrx.tech` when last inspected. Domain assignment, TLS, and public access remain unverified.
 - No local `.vercel/project.json` is present. Vercel CLI is unavailable in this workspace; use the connected Vercel tools or dashboard.
 - The user is setting up a `truthrx.tech` email alias and asked us to hold off on it as NCBI's developer contact. Do not invent a contact address or call NCBI until `NCBI_CONTACT_EMAIL` is supplied and configured server-side. The endpoint currently returns an explicit 503 without that setting.
-- `npm ci` is blocked because the existing `package-lock.json` is out of sync with `package.json`; Vercel prioritizes the present Bun lockfile. Use Bun from the checked-in `bun.lock` for local verification and reconcile/remove stale lockfiles as part of release hygiene.
+- Bun is the canonical package manager because Vercel prioritizes the checked-in `bun.lock`. The stale npm lock and obsolete binary Bun lock have been removed; use `bun install --frozen-lockfile` for a clean install.
 
 ## Product scope for the launch slice
 
